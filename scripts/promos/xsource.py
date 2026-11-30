@@ -21,8 +21,8 @@ STATE = os.path.join(ROOT, "data", "x-status.json")
 CACHE = os.path.join(ROOT, "data", "x-cache.json")
 # X обмежує частоту запитів (429), тож за один запуск (кожні 30 хв) оновлюємо лише кілька акаунтів по черзі,
 # а для решти беремо збережені пости. Так кожен акаунт оновлюється приблизно раз на 2 години.
-PER_RUN = 2
-PAUSE = 15
+PER_RUN = 4
+PAUSE = 4
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36",
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"}
 DEEP_EVERY = timedelta(hours=12)
@@ -32,7 +32,7 @@ MAX_AGE = timedelta(days=21)
 NITTER = ["nitter.tiekoetter.com", "xcancel.com", "nitter.net", "nitter.poast.org", "nitter.privacydev.net",
           "lightbrd.com", "nitter.space", "nuku.trabun.org", "nitter.kuuro.net", "nitter.catsarch.com",
           "nitter.privacyredirect.com", "nitter.tux.pizza", "nitter.lucabased.xyz"]
-METHODS = ["syndication"] + [f"nitter:{h}" for h in NITTER]
+METHODS = ["fxtwitter", "syndication"] + [f"nitter:{h}" for h in NITTER]
 
 
 def _get(url, timeout=12):
@@ -69,6 +69,25 @@ def _syndication(handle):
     return out
 
 
+def _fxtwitter(handle):
+    """Відкритий API FxTwitter (сервіс для вбудовування постів X)."""
+    d = json.loads(_get(f"https://api.fxtwitter.com/2/profile/{handle}/statuses"))
+    res = d.get("results") or []
+    if not res:
+        raise ValueError(f"порожня відповідь (code {d.get('code')})")
+    out = []
+    for t in res:
+        if not t.get("id") or not t.get("created_timestamp"):
+            continue
+        text = t.get("text") or ""
+        own = ((t.get("author") or {}).get("screen_name") or "").lower() == handle.lower()
+        media = (t.get("media") or {}).get("photos") or []
+        out.append(dict(id=str(t["id"]), text=text, published=datetime.fromtimestamp(t["created_timestamp"], UTC),
+                        links=re.findall(r"https?://[^\s)]+", text), image=media[0].get("url") if media else None,
+                        retweet=bool(t.get("reposted_by")) or not own or bool(t.get("replying_to"))))
+    return out
+
+
 def _nitter(host, handle):
     s = _get(f"https://{host}/{handle}/rss")
     items = re.findall(r"<item>(.*?)</item>", s, re.S)
@@ -95,6 +114,8 @@ def _nitter(host, handle):
 
 
 def _run(method, handle):
+    if method == "fxtwitter":
+        return _fxtwitter(handle)
     if method == "syndication":
         return _syndication(handle)
     if method.startswith("nitter:"):
@@ -127,7 +148,7 @@ def state():
 
 _cache = None
 _fetched = 0
-_blocked = False
+_blocked = set()  # способи, що відповіли «забагато запитів» у цьому запуску
 
 
 def _cache_load():
@@ -193,23 +214,23 @@ def _due(handle, handles):
 def posts(handle, handles=()):
     """Свіжі власні пости акаунта (без ретвітів). Пробує способи по черзі, запамʼятовує робочий.
     Якщо зараз не черга цього акаунта або X обмежив запити, повертає збережені пости."""
-    global _fetched, _blocked
+    global _fetched
     st = state()
     acc = st["accounts"].setdefault(handle, {})
-    if _blocked or _fetched >= PER_RUN or (handles and not _due(handle, handles)):
+    if _fetched >= PER_RUN or (handles and not _due(handle, handles)):
         return _from_cache(handle)
     if _fetched:
         time.sleep(PAUSE)
     _fetched += 1
     acc["tried"] = _now()
     errors = []
-    for m in st["order"][:6]:
+    for m in [m for m in st["order"] if m not in _blocked][:6]:
         try:
             got = _run(m, handle)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{m}: {str(e)[:60]}")
             if "429" in str(e):
-                _blocked = True
+                _blocked.add(m)
             continue
         fresh = [p for p in got if not p["retweet"] and datetime.now(UTC) - p["published"] < MAX_AGE]
         _to_cache(handle, fresh)

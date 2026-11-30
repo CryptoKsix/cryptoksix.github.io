@@ -4,19 +4,15 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with: { ref: work }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet websockets==13.1
       - run: |
-          for h in binance okx bitgetglobal kucoincom BingXOfficial WhiteBit gate Bybit_Official; do curl -s -A "Mozilla/5.0" "https://api.fxtwitter.com/2/profile/$h/statuses" > $h.json; done
-          python3 - <<'PY'
-          import json
-          import glob
-          r=[]
-          for f in glob.glob("*.json"):
-            try: r=json.load(open(f)).get("results") or r
-            except Exception: pass
-            if r: d={"f":f}; break
-          print("KEYS",d,list(r[0].keys()) if r else "none")
-          for x in r[:4]: print("ITEM",json.dumps({k:x.get(k) for k in ("id","text","created_at","created_timestamp","is_retweet","retweet","reposted_by","replying_to","media","quote")},ensure_ascii=False)[:600])
-          for h in "binance okx bitgetglobal kucoincom BingXOfficial WhiteBit gate Bybit_Official".split():
-            try: d=json.load(open(h+".json")); print("ACC",h,d.get("code"),len(d.get("results") or []),(d.get("results") or [{}])[0].get("created_at"))
-            except Exception as e: print("ACC",h,e)
-          PY
+          python3 scripts/promos/parser.py > log.txt 2>&1; grep -E "\[x\]|X @|спільноти|Traceback|Error" log.txt; cat data/status.json; echo
+          python3 -c "
+          import json;d=json.load(open('data/promos.json'));L=d['items']
+          for i in L:
+            if i.get('via')=='x': print('XITEM',i['exchange'],i['title'][:90],i['url'][:60])
+          print('XACC',{k:(v.get('ok'),v.get('method'),v.get('posts')) for k,v in json.load(open('data/x-status.json'))['accounts'].items()})"
