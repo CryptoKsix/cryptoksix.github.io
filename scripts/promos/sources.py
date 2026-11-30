@@ -109,7 +109,11 @@ def fetch_okx():
 def detail_okx(item):
     if "_detail" not in item:
         return ""
-    return html_to_text(http(item["_detail"]))
+    s = http(item["_detail"])
+    og = re.search(r'<meta[^>]+property="og:description"[^>]+content="([^"]*)"', s)
+    m = re.search(r'(?s)<article[^>]*>(.*?)</article>', s)
+    body = html_to_text(m.group(1) if m else s)
+    return (html_to_text(og.group(1)) + "\n" if og else "") + body
 
 # ---------------------------------------------------------------- Bybit
 # Сторінка announcements.bybit.com (Next.js) містить JSON зі списком і датами початку/кінця.
