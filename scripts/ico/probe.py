@@ -1,21 +1,22 @@
-import urllib.request, re, html
-UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36","Accept-Language":"en"}
-GW=re.compile(r"giveaway|give away|airdrop|win\b|winners?|lucky|red packet|reward|prize|quiz|contest|share \$|USDT|retweet|comment|tag \d|first \d+",re.I)
-chs="""binance_announcements Binance_Ukrainian binance_russian BinanceUkr
-Bybit_Announcements BybitEnglish Bybit_Official bybit_news BybitUkraine Bybit_Ukraine bybitukrainian
-OKXAnnouncements OKXOfficial_English okx okx_ua OKXUkraine OKX_Ukrainian
-BitgetAnnouncements Bitget_Announcements bitget_global BitgetGlobal bitget_ukraine Bitget_Ukrainian bitgetukraine
-Kucoin_News KuCoin_Announcements kucoin_exchange KuCoinUkraine kucoin_ukraine Kucoin_Ukrainian
-gateio_ann Gateio_Announcements gate_io gateio gateio_en GateUkraine gateio_ukraine
-BingXAnnouncement BingX_Announcements BingXOfficial bingx_ukraine BingXUkraine
-WhiteBIT whitebit_ua WhiteBIT_ukr MEXC_English""".split()
-for ch in chs:
+import urllib.request, json, gzip, re, time
+UA={"User-Agent":"Mozilla/5.0 Chrome/131.0","Accept":"application/json","Accept-Encoding":"gzip"}
+def get(u):
+    r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25); b=r.read()
+    if r.headers.get("Content-Encoding")=="gzip": b=gzip.decompress(b)
+    return json.loads(b)
+hits=[]
+for cat in [93,49,128,48]:
+  for pg in range(1,9):
     try:
-        t=urllib.request.urlopen(urllib.request.Request("https://t.me/s/"+ch,headers=UA),timeout=20).read().decode("utf-8","replace")
-        posts=re.findall(r'(?s)<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',t)
-        dts=re.findall(r'datetime="([^"]+)"',t)
-        if not posts: print("NONE",ch); continue
-        gw=[re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",p)))[:140] for p in posts if re.search(r"giveaway|give away|lucky|red packet|winners?\b|quiz|contest|retweet",re.sub(r"<[^>]+>"," ",p),re.I)]
-        print("CH",ch,len(posts),dts[0][:10] if dts else "",dts[-1][:10] if dts else "", "gw",len(gw))
-        for g in gw[:4]: print("    ",g)
-    except Exception as e: print("ERR",ch,repr(e)[:80])
+        arts=get(f"https://www.binance.com/bapi/composite/v1/public/cms/article/catalog/list/query?catalogId={cat}&pageNo={pg}&pageSize=50")["data"]["articles"]
+        for a in arts:
+            if re.search(r"leaderboard|simple earn|500,000|\$500K|SXT",a["title"],re.I): hits.append((cat,pg,a["code"],a["title"]))
+    except Exception as e: print("ERR",cat,pg,e); break
+for h in hits:
+    try:
+        d=get("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query?articleCode="+h[2])["data"]
+        body=d.get("body") or ""
+        txt=re.sub(r"\s+"," ",re.sub(r'"[a-zA-Z-]+":|[{}\[\]"]|element|span|color: rgb\([^)]*\)|text ,'," ",body))
+        m=re.search(r"(Promotion|Activity|Campaign|Event) Period[^.]{0,160}",txt)
+        print("HIT",h[0],h[1],time.strftime('%Y-%m-%d',time.gmtime((d.get("publishDate") or 0)/1000)),h[3][:120],"|",m.group(0)[:160] if m else "", "| SXT" if "SXT" in body else "", "| link:"+",".join(set(re.findall(r"activity/[A-Za-z0-9_/-]+",body)))[:200])
+    except Exception as e: print("ERRD",h,e)
