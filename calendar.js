@@ -33,6 +33,8 @@
     <div class="cal-main">
       <div class="cal-day" id="calDay"><div class="sk" style="height:300px"></div></div>
       <aside class="cal-side">
+        <h4>Очікувані виплати</h4>
+        <div id="calPay"></div>
         <h4>Найближчі події</h4>
         <div id="calNext"></div>
         <div class="cal-legend">${Object.values(KINDS).map(k => `<div><i style="background:${k.col}"></i><span><b style="color:var(--ink)">${k.name}.</b> ${k.hint}</span></div>`).join("")}
@@ -83,7 +85,7 @@
     return `<article class="ev ${done ? "done" : ""}" style="--k:${k.col}">
       <div class="ev-time">${esc(time)}${sub ? `<small>${sub}</small>` : ""}</div>
       <div class="ev-body">
-        <div class="ev-top"><span class="ev-kind">${k.name}</span><span class="ev-ex">${logo(e.exchange)}${esc(e.exchange)}</span>${e.prize ? `<span class="ev-prize">${esc(e.prize)}</span>` : ""}</div>
+        <div class="ev-top"><span class="ev-kind">${k.name}</span><span class="ev-ex">${logo(e.exchange)}${esc(e.exchange)}</span>${e.prize ? `<span class="ev-prize">${esc(e.prize)}${e.prize_usd_fmt ? ` (≈ ${esc(e.prize_usd_fmt)})` : ""}</span>` : ""}</div>
         <h4>${esc(e.title)}</h4>
       </div>
       <a class="go" href="${esc(e.url)}" target="_blank" rel="noopener nofollow">Відкрити →</a>
@@ -114,11 +116,21 @@
     }).join("") : `<p style="color:var(--mute);margin:0">Поки нічого не заплановано.</p>`;
   };
 
+  const renderPay = () => {
+    const now = new Date();
+    const pays = st.data.filter(e => e.kind === "payout" && new Date(e.at) >= now && (st.ex === "all" || e.exchange === st.ex)).slice(0, 8);
+    $("#calPay").innerHTML = pays.length ? pays.map(e => {
+      const at = new Date(e.at);
+      const prize = e.prize ? ` · ${esc(e.prize)}${e.prize_usd_fmt ? ` (≈ ${esc(e.prize_usd_fmt)})` : ""}` : "";
+      return `<button class="up" data-day="${dayKey(at)}" style="--k:${KINDS.payout.col}"><small><em>${e.approx ? "орієнт. " : ""}до ${esc(fShort.format(at))}</em> · ${esc(e.exchange)}${prize}</small><span>${esc(e.title)}</span></button>`;
+    }).join("") : `<p style="color:var(--mute);margin:0">Найближчим часом виплат не очікується.</p>`;
+  };
+
   const scrollToDay = (smooth) => {
     const box = $("#calDays"), el = box.querySelector(".cd.on");
     if (el) box.scrollTo({ left: el.offsetLeft - box.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
   };
-  const render = () => { renderDays(); renderBar(); renderDay(); renderNext(); };
+  const render = () => { renderDays(); renderBar(); renderDay(); renderPay(); renderNext(); };
 
   root.addEventListener("click", e => {
     const d = e.target.closest("[data-day]");

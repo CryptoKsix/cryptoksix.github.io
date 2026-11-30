@@ -320,3 +320,72 @@ SOURCE_LINKS = {
     "BingX": "https://bingx.com/en/support/notice-center/",
     "WhiteBIT": "https://whitebit.com/promotions",
 }
+
+# ---------------------------------------------------------------- Ціни токенів (для «≈ $» біля призового фонду)
+# Публічні тікери спотових ринків. Беремо пари до USDT; для кожного токена спершу ціна на тій біржі,
+# що проводить акцію, далі — на інших. Запитів: по одному на біржу за запуск.
+
+def _px_binance():
+    return {d["symbol"][:-4]: float(d["price"]) for d in jget("https://data-api.binance.vision/api/v3/ticker/price")
+            if d["symbol"].endswith("USDT")}
+
+
+def _px_kucoin():
+    t = jget("https://api.kucoin.com/api/v1/market/allTickers")["data"]["ticker"]
+    return {d["symbol"][:-5]: float(d["last"]) for d in t if d["symbol"].endswith("-USDT") and d.get("last")}
+
+
+def _px_bitget():
+    t = jget("https://api.bitget.com/api/v2/spot/market/tickers")["data"]
+    return {d["symbol"][:-4]: float(d["lastPr"]) for d in t if d["symbol"].endswith("USDT") and d.get("lastPr")}
+
+
+def _px_okx():
+    t = jget("https://my.okx.com/api/v5/market/tickers?instType=SPOT")["data"]
+    return {d["instId"][:-5]: float(d["last"]) for d in t if d["instId"].endswith("-USDT") and d.get("last")}
+
+
+def _px_gate():
+    t = jget("https://api.gateio.ws/api/v4/spot/tickers")
+    return {d["currency_pair"][:-5]: float(d["last"]) for d in t if d["currency_pair"].endswith("_USDT") and d.get("last")}
+
+
+def _px_bingx():
+    t = jget(f"https://open-api.bingx.com/openApi/spot/v1/ticker/24hr?timestamp={int(time.time() * 1000)}")["data"]
+    return {d["symbol"][:-5]: float(d["lastPrice"]) for d in t if d["symbol"].endswith("-USDT") and d.get("lastPrice")}
+
+
+PRICE_FEEDS = {"Binance": _px_binance, "KuCoin": _px_kucoin, "Bitget": _px_bitget,
+               "OKX": _px_okx, "Gate": _px_gate, "BingX": _px_bingx}
+
+
+def load_prices():
+    books = {}
+    for name, fn in PRICE_FEEDS.items():
+        try:
+            books[name] = {k: v for k, v in fn().items() if v > 0}
+            print(f"[ok]   ціни {name}: {len(books[name])}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[fail] ціни {name}: {e}")
+    return books
+
+
+STABLE = {"USDT": 1.0, "USDC": 1.0, "FDUSD": 1.0, "USD1": 1.0, "DAI": 1.0, "USDE": 1.0, "PYUSD": 1.0, "TUSD": 1.0}
+
+
+def price_of(token: str, books: dict, prefer: str | None = None):
+    """(ціна, біржа) або None. Ціна береться як медіана з бірж, якщо вони сильно розходяться — з біржі акції."""
+    t = token.upper()
+    if t in STABLE:
+        return STABLE[t], "stable"
+    order = ([prefer] if prefer in books else []) + [n for n in books if n != prefer]
+    found = [(books[n][t], n) for n in order if t in books[n]]
+    if not found:
+        return None
+    if len(found) >= 3:
+        vals = sorted(v for v, _ in found)
+        med = vals[len(vals) // 2]
+        first = found[0]
+        # захист від «чужого» токена з тим самим тікером: беремо біржу акції, лише якщо вона близька до медіани
+        return (first if abs(first[0] - med) / med < 0.25 else (med, "median"))
+    return found[0]

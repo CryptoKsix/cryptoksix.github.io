@@ -209,7 +209,26 @@ def fmt_num(v: float) -> str:
 
 
 def extract_prize(title: str, text: str = ""):
-    """Найбільша сума з заголовка (або з першого абзацу тексту)."""
+    raw = extract_prize_raw(title, text)
+    if not raw:
+        return None
+    v, unit = raw
+    return f"{fmt_num(v)} $" if unit == "$" else f"{fmt_num(v)} {unit}"
+
+
+def fmt_usd(v: float) -> str:
+    """Коротко: $1.2 млн, $350 тис., $12 400."""
+    if v >= 1_000_000:
+        return "$" + f"{v / 1_000_000:.1f}".rstrip("0").rstrip(".") + " млн"
+    if v >= 100_000:
+        return "$" + f"{round(v / 1000):,}".replace(",", " ") + " тис."
+    if v >= 100:
+        return "$" + f"{round(v / 10) * 10:,}".replace(",", " ")
+    return "$" + f"{v:.0f}" if v >= 1 else "<$1"
+
+
+def extract_prize_raw(title: str, text: str = ""):
+    """Найбільша сума з заголовка (або з першого абзацу тексту): (значення, '$' або тікер)."""
     for src in (title, (text or "")[:1200]):
         best = None
         for m in RE_PRIZE_USD.finditer(src):
@@ -217,7 +236,7 @@ def extract_prize(title: str, text: str = ""):
             if v >= 100 and (not best or v > best[0]):
                 best = (v, "$")
         if best:
-            return f"{fmt_num(best[0])} $"
+            return best
         for m in RE_PRIZE_TOKEN.finditer(src):
             tok = m.group(3)
             if tok in SKIP_TOKENS:
@@ -226,7 +245,7 @@ def extract_prize(title: str, text: str = ""):
             if v >= 10 and (not best or (tok in ("USDT", "USDC") and best[1] not in ("USDT", "USDC")) or v > best[0]):
                 best = (v, tok)
         if best:
-            return f"{fmt_num(best[0])} {best[1]}"
+            return best
     return None
 
 # ---------- Тип акції ----------

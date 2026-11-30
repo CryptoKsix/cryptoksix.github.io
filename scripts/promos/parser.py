@@ -15,9 +15,9 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from sources import SOURCES, SOURCE_LINKS  # noqa: E402
+from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
-                      extract_payouts, first_sentence, looks_like_promo, summary_uk, clean)
+                      extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
 
 UTC = timezone.utc
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -64,7 +64,7 @@ def build_events(items, now, prev_events, failed):
             return
         ev.append({"id": f"{it['id']}:{kind}", "promo": it["id"], "exchange": it["exchange"], "kind": kind,
                    "at": at, "approx": approx, "title": it["title"], "type": it["type"],
-                   "prize": it.get("prize"), "url": it["url"]})
+                   "prize": it.get("prize"), "prize_usd_fmt": it.get("prize_usd_fmt"), "url": it["url"]})
 
     for it in items:
         if it["type"] == "rewards":
@@ -81,8 +81,10 @@ def build_events(items, now, prev_events, failed):
         if it.get("winners"):
             add(it, "winners", it["winners"])
     seen = {e["id"] for e in ev}
-    # біржі, які зараз не відповіли, — залишаємо їхні старі події
-    ev += [e for e in prev_events if e["exchange"] in failed and e["id"] not in seen and lo <= parse_iso(e["at"]) <= hi]
+    # біржі, які зараз не відповіли, — залишаємо їхні старі події;
+    # а майбутні виплати й переможців тримаємо, навіть якщо акція вже зникла зі списку біржі
+    ev += [e for e in prev_events if e["id"] not in seen and lo <= parse_iso(e["at"]) <= hi and
+           (e["exchange"] in failed or (e["kind"] in ("payout", "winners") and parse_iso(e["at"]) >= now))]
     ev.sort(key=lambda e: (e["at"], EVENT_KINDS.index(e["kind"])))
     return ev
 
@@ -162,6 +164,17 @@ def main():
         list(ex.map(load_detail, need))
     print(f"Завантажено деталей: {len(need)}")
 
+    # ---- ціни токенів для «≈ $»
+    books = load_prices()
+
+    def usd_of(raw, exchange):
+        if not raw or raw[1] == "$":
+            return None
+        p = price_of(raw[1], books, prefer=exchange)
+        if not p:
+            return None
+        return round(raw[0] * p[0], 2)
+
     # ---- нормалізація
     out = []
     for r in items:
@@ -176,6 +189,8 @@ def main():
         payout = next(((dt, ap) for k, dt, ap in pays if k == "payout" and (not end or abs((dt - end).total_seconds()) > 3600)), None)
         winners = next(((dt, ap) for k, dt, ap in pays if k == "winners"), None)
         prize = extract_prize(r["title"], text)
+        prize_raw = extract_prize_raw(r["title"], text)
+        prize_usd = usd_of(prize_raw, r["exchange"])
         desc = r.get("desc") or first_sentence(text, r["title"])
         if desc and clean(desc).lower() == clean(r["title"]).lower():
             desc = first_sentence(text, r["title"]) if text else ""
@@ -190,6 +205,8 @@ def main():
             "summary": summary_uk(kind, r["title"], text, prize),
             "excerpt": clean(desc, 240),
             "prize": prize,
+            "prize_usd": prize_usd,
+            "prize_usd_fmt": fmt_usd(prize_usd) if prize_usd and prize_raw[1] not in ("USDT", "USDC") else None,
             "start": iso(start),
             "deadline": iso(end),
             "published": iso(r["published"]),

@@ -58,7 +58,8 @@
     <button class="pill ghost pr-more" id="prMore" hidden>Показати ще</button>
     <div class="pr-src" id="prSrc"></div>`;
 
-  const prizeValue = p => {
+  const prizeValue = (p, usd) => {
+    if (usd) return usd;
     if (!p) return 0;
     const m = p.match(/([\d\s.]+)\s*(млн)?/);
     if (!m) return 0;
@@ -74,7 +75,7 @@
       (st.type === "all" || it.type === st.type) &&
       (!q || (it.title + " " + it.exchange + " " + it.summary + " " + (it.excerpt || "")).toLowerCase().includes(q)));
     if (st.sort === "deadline") a = a.slice().sort((x, y) => (x.deadline ? +new Date(x.deadline) : 9e15) - (y.deadline ? +new Date(y.deadline) : 9e15));
-    else if (st.sort === "prize") a = a.slice().sort((x, y) => prizeValue(y.prize) - prizeValue(x.prize));
+    else if (st.sort === "prize") a = a.slice().sort((x, y) => prizeValue(y.prize, y.prize_usd) - prizeValue(x.prize, x.prize_usd));
     return a;
   };
 
@@ -98,7 +99,7 @@
     if (it.status === "upcoming" && it.start) dlHtml = `<div class="pc-fact soon"><b>Старт</b><span>${esc(fmt.format(new Date(it.start)))}</span></div>`;
     else if (dl) dlHtml = `<div class="pc-fact ${it.status === "ending" ? "hot" : ""}" title="${esc(fmt.format(new Date(dl)))}"><b>Дедлайн · ${esc(left(dl))}</b><span>до ${esc(fmt.format(new Date(dl)))}</span></div>`;
     else dlHtml = `<div class="pc-fact"><b>Дедлайн</b><span>див. умови</span></div>`;
-    const prize = it.prize ? `<div class="pc-fact"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}</span></div>`
+    const prize = it.prize ? `<div class="pc-fact"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}</span>${it.prize_usd_fmt ? `<small class="usd" title="За курсом на момент оновлення">(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</div>`
       : `<div class="pc-fact"><b>Опубліковано</b><span>${esc(fmtDay.format(new Date(it.published)))}</span></div>`;
     return `<article class="pc">
       <div class="pc-top"><span class="pc-ex">${logo(it.exchange)}${esc(it.exchange)}</span>${isNew ? '<span class="pc-new">Нове</span>' : ""}</div>
