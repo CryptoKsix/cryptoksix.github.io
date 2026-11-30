@@ -42,10 +42,39 @@
     "nitter:nitter.tiekoetter.com: порожня стрічка"
    ]
   },
-  "bitgetglobal": {},
-  "kucoincom": {},
-  "gate": {},
-  "BingXOfficial": {},
+  "bitgetglobal": {
+   "tried": "2026-11-30T18:22:11Z",
+   "ok": true,
+   "method": "syndication",
+   "posts": 0,
+   "at": "2026-11-30T18:22:11Z",
+   "errors": []
+  },
+  "kucoincom": {
+   "tried": "2026-11-30T18:22:17Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 12,
+   "at": "2026-11-30T18:22:17Z",
+   "errors": []
+  },
+  "gate": {
+   "tried": "2026-11-30T18:23:07Z",
+   "ok": false,
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: порожня стрічка",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ]
+  },
+  "BingXOfficial": {
+   "tried": "2026-11-30T18:23:18Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 20,
+   "at": "2026-11-30T18:23:18Z",
+   "errors": []
+  },
   "WhiteBit": {}
  },
  "deep_checked": "2026-11-30T18:18:21Z",
@@ -112,6 +141,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 2,
+ "ok": 5,
  "total": 8
 }
