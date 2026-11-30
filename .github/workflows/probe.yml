@@ -7,17 +7,28 @@ jobs:
       - run: |
           A="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
           g(){ curl -s -m 25 -A "$A" -H 'Accept: application/json' -H 'clienttype: web' -H 'lang: en' "$@"; }
-          g "https://www.binance.com/bapi/earn/v1/friendly/finance-earn/simple/product/simpleEarnProducts?pageIndex=1&pageSize=100&includeEthStaking=true&includeSolStaking=true" > b1.json
-          g "https://www.binance.com/bapi/earn/v1/friendly/pos/union?pageSize=100&pageIndex=1&status=ALL" > b2.json
+          g "https://www.kucoin.com/_pxapi/pool-staking/v3/products/search?keyword=&lang=en_US" > ku.json
+          g "https://www.okx.com/priapi/v1/earn/onchain-earn/all-products?limit=100" > ok.json
           g -X POST -H 'Content-Type: application/json' -d '{"pageNo":1,"pageSize":100}' "https://www.bitget.com/v1/finance/savings/product/list" > bg.json
-          for u in "https://www.kucoin.com/_pxapi/pool-staking/v3/products/search?keyword=&lang=en_US" "https://www.kucoin.com/_api/pool-staking/v3/products/search?lang=en_US" "https://www.kucoin.com/_api/pool-staking/v4/earn/products/list?lang=en_US" "https://www.kucoin.com/_pxapi/pool-staking/v4/earn/products/search?lang=en_US" "https://www.okx.com/priapi/v1/earn/simple-earn/all-products?limit=20&type=all" "https://www.okx.com/priapi/v1/earn/onchain-earn/all-products?limit=20"; do echo "EP $(g -o /tmp/o -w '%{http_code}' "$u") $(wc -c </tmp/o) $u :: $(head -c 300 /tmp/o)"; done
           python3 - <<'PY'
-          import json
-          b=json.load(open("b1.json"))["data"]["list"]
-          print("B1",len(b),json.dumps(b[0])[:1500])
-          print("B1ASSETS",[(x["asset"],x.get("highestApy"),x.get("duration")) for x in b[:40]])
-          p=json.load(open("b2.json"))["data"]
-          print("B2",len(p),json.dumps(p[0])[:1200])
+          import json,collections
+          k=json.load(open("ku.json"))["data"]
+          print("KU",list(k.keys()),len(k["products"]))
+          print("KU0",json.dumps(k["products"][0])[:2500])
+          o=json.load(open("ok.json"))["data"]
+          print("OK",list(o.keys()),len(o.get("all") or []))
+          print("OK0",json.dumps((o.get("all") or [{}])[0])[:2500])
           d=json.load(open("bg.json"))["data"]
-          print("BG",len(d),json.dumps(d[0])[:2500])
+          c=collections.Counter()
+          for coin in d:
+            for bl in coin["bizLineProductList"]:
+              for p in bl["productList"]:
+                c[(p.get("secondBizLine"),p.get("periodType"),p.get("conditionType"),p.get("lockModel"),bool(p.get("activities")))]+=1
+          print("BGC",c.most_common(30))
+          print("BGKEYS",list(d[0].keys()))
+          for coin in d[:3]:
+            for bl in coin["bizLineProductList"]:
+              for p in bl["productList"]:
+                if p.get("conditionType") or p.get("activities") or p.get("period"):
+                  print("BGX",json.dumps(p)[:900]); break
           PY
