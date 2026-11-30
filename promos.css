@@ -128,3 +128,6 @@
 .pulse small{font-size:11px;color:var(--mute);font-weight:600;white-space:nowrap}
 @media(max-width:1260px) and (min-width:981px){.pulse .pt small{display:none}.pulse{padding-right:10px}}
 @media(max-width:600px){.pulse .pt{display:none}.pulse{padding:0 6px;height:42px}}
+.pc-fact.pay span{color:var(--blue)}
+.pc-fact span.na{color:var(--mute);font-weight:700}
+.pc-fact.win small{font-size:12px;font-weight:800;color:var(--grn)}

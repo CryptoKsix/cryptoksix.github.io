@@ -171,6 +171,19 @@
   const hideTip = () => { tip.hidden = true; };
   addEventListener("scroll", hideTip, { passive: true });
 
+  const payHtml = it => it.payout
+    ? `<div class="pc-fact pay"><b>Виплата нагород</b><span>${it.payout_approx ? "орієнтовно " : ""}до ${esc(fmtDay.format(new Date(it.payout)))}</span></div>`
+    : `<div class="pc-fact"><b>Виплата нагород</b><span class="na">не вказано</span></div>`;
+  const usdShort = v => v >= 1000 ? "$" + Math.round(v).toLocaleString("uk-UA") : v >= 1 ? "$" + (Math.round(v * 10) / 10).toLocaleString("uk-UA") : "$" + v.toFixed(2);
+  const winHtml = it => {
+    const w = it.winners_count;
+    if (!w) return `<div class="pc-fact"><b>Переможців</b><span class="na">не вказано</span></div>`;
+    if (!w.n) return `<div class="pc-fact" title="Призовий пул ділять між усіма, хто виконав умови"><b>Переможців</b><span>усі учасники</span></div>`;
+    const usd = it.prize_usd || (/USDT|USDC|USD|\$/.test(it.prize || "") ? (m => m ? parseFloat(m[1].replace(/\s/g, "").replace(",", ".")) * (m[2] ? 1e6 : 1) : 0)((it.prize || "").match(/([\d\s.,]+)\s*(млн)?/)) : 0);
+    const per0 = w.single && !w.share && usd ? usd / w.n : 0, per = per0 <= 2000 ? per0 : 0; // більші суми зазвичай означають, що цифра не про всіх переможців
+    const num = w.n.toLocaleString("uk-UA");
+    return `<div class="pc-fact win" title="${w.single ? "Кількість переможців з умов акції" : "Найбільша кількість переможців, згадана в умовах (у різних пулах може бути по-різному)"}"><b>Переможців</b><span>${w.single ? "" : "до "}${num}${per >= 0.01 ? ` <small>≈ ${usdShort(per)} кожному</small>` : ""}</span></div>`;
+  };
   const card = it => {
     const [tName, tCol, tIc] = TYPES[it.type] || TYPES.other;
     const isNew = Date.now() - new Date(it.published) < 36e5 * 36;
@@ -196,7 +209,7 @@
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
       <div class="pc-facts">${startHtml}${dlHtml}</div>
-      ${it.payout ? `<div class="pc-pay">Виплата нагород: <b>${it.payout_approx ? "орієнтовно " : ""}до ${esc(fmtDay.format(new Date(it.payout)))}</b></div>` : ""}
+      <div class="pc-facts">${payHtml(it)}${winHtml(it)}</div>
       <div class="pc-go ${info ? "" : "noinfo"}">${info}<a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a>${geoBtn(it)}</div>
       <div class="pc-foot">${uaBadge(it)}<small>${it.via === "telegram" ? "з Telegram біржі" : "Опубліковано " + esc(fmtDay.format(new Date(it.published)))}</small></div>
     </article>`;
