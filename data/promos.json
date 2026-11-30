@@ -1,53 +1,53 @@
 {
- "generated": "2026-11-30T13:25:52Z",
+ "generated": "2026-11-30T13:40:30Z",
  "count": 65,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 30,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 60,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 31,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 40,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
    "count": 9,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 8,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
    "count": 6,
-   "checked": "2026-11-30T13:25:52Z",
+   "checked": "2026-11-30T13:40:30Z",
    "link": "https://whitebit.com/promotions"
   }
  },
@@ -75,6 +75,7 @@
     "generic": true,
     "quote": "The Promotions are open to eligible Binance Affiliates only. Only users in certain regions are eligible to join the Promotions. Users in restricted regions are disqualified from participating in the Binance Referral Program as referrers or referred users."
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -106,6 +107,7 @@
     "generic": true,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -137,6 +139,7 @@
     "generic": true,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -168,6 +171,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-12T16:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -185,8 +189,8 @@
    "summary": "Пройди квіз або прості завдання й отримай нагороду.",
    "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Trust in Binance AI”. Read selected articles to learn more about this topic and participate in this week’s WOTD to grab…",
    "prize": "14 BNB",
-   "prize_usd": 7737.24,
-   "prize_usd_fmt": "$7 740",
+   "prize_usd": 7707.14,
+   "prize_usd_fmt": "$7 710",
    "start": "2026-11-30T00:00:00Z",
    "deadline": "2026-12-06T23:59:00Z",
    "published": "2026-11-30T02:00:05Z",
@@ -201,6 +205,7 @@
     "generic": true,
     "quote": "Disclaimer: This is not available for users in the EEA."
    },
+   "apr": null,
    "payout": "2026-12-20T23:59:00Z",
    "payout_approx": false,
    "winners": null,
@@ -232,6 +237,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-14T13:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -265,6 +271,7 @@
     "generic": true,
     "quote": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on Holiday Shopping"
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -296,6 +303,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -326,6 +334,17 @@
     "note": "Гео-обмежень в умовах не знайдено.",
     "generic": false,
     "quote": ""
+   },
+   "apr": {
+    "min": 3.0,
+    "max": 3.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "потрібен чистий депозит на біржу"
+    ],
+    "lines": [],
+    "label": "3% APR"
    },
    "payout": null,
    "payout_approx": false,
@@ -358,6 +377,7 @@
     "generic": true,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -389,6 +409,7 @@
     "generic": true,
     "quote": "The Promotions are open to eligible Binance Affiliates only. Only users in certain regions are eligible to join the Promotions. Users in restricted regions are disqualified from participating in the Binance Affiliate Program (including the Sub-Affiliate Feature)."
    },
+   "apr": null,
    "payout": "2027-03-21T23:59:00Z",
    "payout_approx": true,
    "winners": null,
@@ -406,8 +427,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate GAIB (GAIB) being listed on KuCoin, we will be launching a campaign to give away a 2,600,000 GAIB prize pool to qualified KuCoin users!",
    "prize": "2.6 млн GAIB",
-   "prize_usd": 38417.6,
-   "prize_usd_fmt": "$38 420",
+   "prize_usd": 38391.6,
+   "prize_usd_fmt": "$38 390",
    "start": "2026-11-27T12:00:00Z",
    "deadline": "2026-12-14T08:00:00Z",
    "published": "2026-11-27T08:50:00Z",
@@ -420,6 +441,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -453,6 +475,7 @@
     "generic": false,
     "quote": "OKX Europe"
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -470,8 +493,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Kinetiq (KNTQ) being listed on KuCoin, we will be launching a campaign to give away a 328,400 KNTQ prize pool to qualified KuCoin users!",
    "prize": "328 400 KNTQ",
-   "prize_usd": 76714.24,
-   "prize_usd_fmt": "$76 710",
+   "prize_usd": 75663.36,
+   "prize_usd_fmt": "$75 660",
    "start": "2026-11-27T09:00:00Z",
    "deadline": "2026-12-15T08:00:00Z",
    "published": "2026-11-27T07:36:00Z",
@@ -484,6 +507,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -514,6 +538,16 @@
     "note": "Гео-обмежень в умовах не знайдено.",
     "generic": false,
     "quote": ""
+   },
+   "apr": {
+    "min": 4.0,
+    "max": 6.0,
+    "kind": "APR",
+    "why": [
+     "частина ставки плаваюча і може змінюватись"
+    ],
+    "lines": [],
+    "label": "від 4 до 6% APR"
    },
    "payout": null,
    "payout_approx": false,
@@ -552,6 +586,7 @@
     "generic": true,
     "quote": "This activity is not open to residents or citizens of the United States, the United Kingdom, the European Economic Area (all member states), Hong Kong, Singapore, or any other jurisdiction on Binance's List of Prohibited Countries. For the avoidance of doubt, any content, posts, entries, or submissions made by users from these jurisdictions will not be counted, considered, or eligible for any rewa"
    },
+   "apr": null,
    "payout": "2026-12-30T23:59:00Z",
    "payout_approx": false,
    "winners": null,
@@ -583,6 +618,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -614,6 +650,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-14T16:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -645,6 +682,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -678,6 +716,7 @@
     "generic": true,
     "quote": "Africa Exclusive: Trade and Earn on Binance P2P"
    },
+   "apr": null,
    "payout": "2026-12-26T23:59:00Z",
    "payout_approx": true,
    "winners": null,
@@ -709,6 +748,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -742,6 +782,7 @@
     "generic": true,
     "quote": "APAC-Exclusive: Buy Crypto with KHQR/Bank Transfers to Receive Binance Pay Vouchers"
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -759,8 +800,8 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 400 BNB in token vouchers!",
    "prize": "400 BNB",
-   "prize_usd": 221064.0,
-   "prize_usd_fmt": "$221 тис.",
+   "prize_usd": 220204.0,
+   "prize_usd_fmt": "$220 тис.",
    "start": "2026-11-26T10:00:00Z",
    "deadline": "2026-12-03T10:00:00Z",
    "published": "2026-11-26T08:00:12Z",
@@ -775,6 +816,7 @@
     "generic": true,
     "quote": "Disclaimer: This is not available for users in the EEA."
    },
+   "apr": null,
    "payout": "2026-12-17T23:59:00Z",
    "payout_approx": false,
    "winners": null,
@@ -792,8 +834,8 @@
    "summary": "Акція біржі: деталі й умови за посиланням. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is excited to launch Phase 3 of the bStocks Recurring Transactions Campaign, giving eligible users more opportunities to explore bStocks through scheduled, automated purchases.",
    "prize": "50 SPCXB",
-   "prize_usd": 6534.5,
-   "prize_usd_fmt": "$6 530",
+   "prize_usd": 6508.5,
+   "prize_usd_fmt": "$6 510",
    "start": "2026-11-26T00:00:00Z",
    "deadline": "2026-12-23T23:59:00Z",
    "published": "2026-11-26T04:00:08Z",
@@ -806,6 +848,7 @@
     "generic": true,
     "quote": ""
    },
+   "apr": null,
    "payout": "2027-01-13T23:59:00Z",
    "payout_approx": true,
    "winners": null,
@@ -823,8 +866,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate VerityAI (VERITY) being listed on KuCoin, we will be launching a campaign to give away a 92,000 VERITY prize pool to qualified KuCoin users!",
    "prize": "92 000 VERITY",
-   "prize_usd": 213900.0,
-   "prize_usd_fmt": "$214 тис.",
+   "prize_usd": 221968.4,
+   "prize_usd_fmt": "$222 тис.",
    "start": "2026-11-26T08:00:00Z",
    "deadline": "2026-12-10T08:00:00Z",
    "published": "2026-11-26T03:35:00Z",
@@ -837,6 +880,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -868,6 +912,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-08T16:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -899,6 +944,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-06T11:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -930,6 +976,7 @@
     "generic": true,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -947,8 +994,8 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 5,000,000 NIGHT (Midnight) in token vouchers!",
    "prize": "5 млн NIGHT",
-   "prize_usd": 256200.0,
-   "prize_usd_fmt": "$256 тис.",
+   "prize_usd": 254050.0,
+   "prize_usd_fmt": "$254 тис.",
    "start": "2026-11-25T10:00:00Z",
    "deadline": "2026-12-02T10:00:00Z",
    "published": "2026-11-25T09:00:19Z",
@@ -963,6 +1010,7 @@
     "generic": true,
     "quote": "Disclaimer: This is not available for users in the EEA."
    },
+   "apr": null,
    "payout": "2026-12-16T23:59:00Z",
    "payout_approx": false,
    "winners": null,
@@ -994,6 +1042,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1025,6 +1074,7 @@
     "generic": false,
     "quote": "This promotion is only available in select regions. Users must use the Join Now button to complete registration before they can participate."
    },
+   "apr": null,
    "payout": "2026-12-09T13:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1056,6 +1106,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1087,6 +1138,7 @@
     "generic": true,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1117,6 +1169,19 @@
     "note": "Гео-обмежень в умовах не знайдено.",
     "generic": true,
     "quote": ""
+   },
+   "apr": {
+    "min": 5.0,
+    "max": 5.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "частина ставки плаваюча і може змінюватись"
+    ],
+    "lines": [
+     "The examples below assume a base APR of 5% for illustration only. The actual effective APR for each week will be published after that week's distribution."
+    ],
+    "label": "5% APR"
    },
    "payout": null,
    "payout_approx": false,
@@ -1149,6 +1214,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1180,6 +1246,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1211,6 +1278,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-10T16:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1244,6 +1312,20 @@
     "generic": true,
     "quote": "Brazil New User Exclusive: Subscribe to USDT Simple Earn to Enjoy 15% APR!"
    },
+   "apr": {
+    "min": 15.0,
+    "max": 15.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "підвищений відсоток для нових користувачів",
+     "частина ставки плаваюча і може змінюватись"
+    ],
+    "lines": [
+     "15% Bonus Tiered APR"
+    ],
+    "label": "15% APR"
+   },
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1274,6 +1356,20 @@
     "note": "Гео-обмежень в умовах не знайдено.",
     "generic": true,
     "quote": ""
+   },
+   "apr": {
+    "min": 35.0,
+    "max": 35.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "підвищений відсоток для нових користувачів",
+     "частина ставки плаваюча і може змінюватись"
+    ],
+    "lines": [
+     "35% Bonus Tiered APR"
+    ],
+    "label": "35% APR"
    },
    "payout": null,
    "payout_approx": false,
@@ -1312,6 +1408,7 @@
     "generic": true,
     "quote": "This activity is not open to residents or citizens of the United States, the United Kingdom, the European Economic Area (all member states), Hong Kong, Singapore, or any other jurisdiction on Binance's List of Prohibited Countries. For the avoidance of doubt, any content, posts, entries, or submissions made by users from these jurisdictions will not be counted, considered, or eligible for any rewa"
    },
+   "apr": null,
    "payout": "2026-12-30T23:59:00Z",
    "payout_approx": false,
    "winners": null,
@@ -1349,6 +1446,7 @@
     "generic": true,
     "quote": "This campaign is not open to residents or citizens of the United States, the United Kingdom, the European Economic Area (all 30 member states), Hong Kong, Singapore, or any other jurisdiction on Binance's List of Prohibited Countries. For the avoidance of doubt, any content, posts, entries, or submissions made by users from these jurisdictions, however submitted or tagged, will not be counted, con"
    },
+   "apr": null,
    "payout": "2026-12-23T08:15:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1380,6 +1478,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-05T16:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1413,6 +1512,16 @@
     "generic": false,
     "quote": "OKX Europe"
    },
+   "apr": {
+    "min": 8.0,
+    "max": 8.0,
+    "kind": "APR",
+    "why": [],
+    "lines": [
+     "Earn 8% APR paid over 3 months when you deposit eligible crypto like BTC, SOL, ETH, XRP and more."
+    ],
+    "label": "8% APR"
+   },
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1444,6 +1553,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1475,6 +1585,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2027-01-01T10:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1508,6 +1619,7 @@
     "generic": false,
     "quote": "[SEA New User Exclusive] Use Bybit P2P. Complete tasks. Win from 30,000 USDT!"
    },
+   "apr": null,
    "payout": "2026-12-28T00:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1539,6 +1651,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1570,6 +1683,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1587,8 +1701,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate infiniFi (INFI) being listed on KuCoin, we will be launching a campaign to give away a 46,000 INFI prize pool to qualified KuCoin users!",
    "prize": "46 000 INFI",
-   "prize_usd": 3100.4,
-   "prize_usd_fmt": "$3 100",
+   "prize_usd": 3192.4,
+   "prize_usd_fmt": "$3 190",
    "start": "2026-11-17T15:30:00Z",
    "deadline": "2026-12-03T08:00:00Z",
    "published": "2026-11-17T13:34:00Z",
@@ -1601,6 +1715,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1632,6 +1747,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-20T15:59:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1663,6 +1779,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1694,6 +1811,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": "2026-12-13T23:59:00Z",
@@ -1725,6 +1843,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1756,6 +1875,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1787,6 +1907,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2027-04-02T10:00:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1820,6 +1941,7 @@
     "generic": false,
     "quote": "OKX Europe"
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1854,6 +1976,7 @@
     "generic": false,
     "quote": "BDT & PKR Exclusive: Spend $1 to Receive 10,000USDT Rewards!"
    },
+   "apr": null,
    "payout": "2026-12-10T02:59:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1885,6 +2008,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -1916,6 +2040,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": "2026-12-09T02:59:00Z",
    "payout_approx": true,
    "winners": null,
@@ -1946,6 +2071,23 @@
     "note": "Гео-обмежень в умовах не знайдено.",
     "generic": false,
     "quote": ""
+   },
+   "apr": {
+    "min": 1.2,
+    "max": 10.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "частина ставки плаваюча і може змінюватись",
+     "потрібен чистий депозит на біржу"
+    ],
+    "lines": [
+     "10% APR . Your estimated combined rate can reach",
+     "10% APR . This promotion covers",
+     "Activity 1: USDT APR boost - up to 10% APR",
+     "Activity 2: BTC APR boost - up to 3% APR"
+    ],
+    "label": "від 1.2 до 10% APR"
    },
    "payout": null,
    "payout_approx": false,
@@ -1978,6 +2120,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -2011,6 +2154,7 @@
     "generic": false,
     "quote": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT"
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -2044,6 +2188,7 @@
     "generic": false,
     "quote": "MENA Demo Arena: Test Strategies, Earn Rewards"
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -2075,6 +2220,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
@@ -2106,6 +2252,7 @@
     "generic": false,
     "quote": ""
    },
+   "apr": null,
    "payout": null,
    "payout_approx": false,
    "winners": null,
