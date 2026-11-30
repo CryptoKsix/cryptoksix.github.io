@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T14:57+00:00",
+ "generated": "2026-11-30T15:02+00:00",
  "count": 16,
  "sources": {
   "ICO Drops": {
@@ -45,6 +45,9 @@
    "investors": [],
    "desc": null,
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "website": "https://bs_2e046d5a.cryptofuturez.care",
     "whitepaper": "https://subbdtoken.com/assets/documents/whitepaper.pdf",
@@ -85,6 +88,11 @@
    "investors": [],
    "desc": "CLIX IDO on KingdomStarter is listed on BSC with a 300,000 USDC community FCFS raise, 3,000,000 CLIX token raise and $0.10 token price. Vesting is 25% unlock at IDO, followed by a 3 month cliff and 75% vesting over 6 months. Commit range is listed as 30-3,750 USDC.",
    "currency": null,
+   "min": "$30",
+   "max": "$3,750",
+   "access": [
+    "FCFS (хто перший)"
+   ],
    "links": {
     "website": "https://clix.money/",
     "whitepaper": "https://docs.clix.money/CLIX_Litepaper_2026.pdf",
@@ -126,6 +134,11 @@
    "investors": [],
    "desc": "HAP distribution on BEP-20 Blockchain Binance coin Platform Kommunitas Hero Arena Play Secure IKO on Kommunitas targets $100,000 at $0.01 per HAP, implying a $10M FDV and $160,000 initial market cap. Last staking and voting is September 14, 2026 at 03:00 UTC; the preparation period begins at 09:00 UTC. Listing and TGE dates are TBA. The round includes a 24-hour refund period.",
    "currency": "USDT on Polygon, BNB Chain or Arbitrum",
+   "min": null,
+   "max": null,
+   "access": [
+    "Стейкінг / утримання токена платформи"
+   ],
    "links": {
     "website": "https://hero-arena.com/",
     "whitepaper": "https://heroarenagame.gitbook.io/docs",
@@ -169,6 +182,11 @@
    "investors": [],
    "desc": "Sproutly IDO on the RWA Inc. Investor Platform starts September 14, 2026 at 12:00 CET and continues until the allocation is fully subscribed. The round targets $50,000 at $0.30 per SEED, implying a $12M FDV and approximately 166,667 tokens for sale. RWA Inc. staking tiers can increase a participant's allocation.",
    "currency": "USD-equivalent contribution through the RWA Inc. investor platform",
+   "min": null,
+   "max": null,
+   "access": [
+    "Стейкінг / утримання токена платформи"
+   ],
    "links": {
     "website": "https://sproutlyrwa.com/",
     "whitepaper": "https://sproutly.gitbook.io/sproutly-greenpaper",
@@ -213,6 +231,12 @@
    ],
    "desc": "The raise target is $1 million, with contributions of $100 to $200,000 per entity in USDC or USDT on Ethereum. KYC/KYB and jurisdiction eligibility checks apply. Oversubscribed allocations are distributed pro rata; unallocated funds are refunded during settlement. Commitments may be increased but cannot be reduced or cancelled. Participants choose Silver ($0.065 per token; $65 million FDV; 100% unlocked at TGE), Gold ($52 million FDV; 20% at TGE and the remainder over 12 months), or Platinum ($39 million FDV; 3-month cliff followed by 12-month linear vesting). The displayed price and valuation refer to Silver. The closing date and TGE date have not been",
    "currency": "USDC, USDT on Ethereum",
+   "min": "$100",
+   "max": "$200,000",
+   "access": [
+    "KYC",
+    "Пропорційний розподіл"
+   ],
    "links": {
     "website": "https://www.allox.ai/",
     "whitepaper": "https://allox.ai/mica-whitepaper",
@@ -253,6 +277,9 @@
    "investors": [],
    "desc": "The EarnBIT team has extended the EBT IEO until March 1, 2027. This update concerns the IEO closing date only; a revised TGE date was not provided with the extension notice. Refer to the official token page for purchase terms.",
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "website": "https://earnbit.com/token",
     "whitepaper": "https://back.earnbit.com/storage/media_library/nvgyLGy6S1AkEOyTtOd9JNxJ2HtX8aLrKN7GiaLr.pdf",
@@ -293,6 +320,9 @@
    "investors": [],
    "desc": null,
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "website": "https://znsconnect.io/",
     "whitepaper": "https://docs.znsconnect.io/",
@@ -338,6 +368,9 @@
    ],
    "desc": "According to information from open sources (including the project's website and tokenomics), an investment round was conducted for this project, but no details, including dates, could be found in open sources. Past Pre-Seed Ended Apr 26, 2024 Raised $2.15 M Raised $2.15 M Investors 6MV (6th Man Ventures)",
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "website": "https://www.opendelta.com/",
     "twitter": "https://twitter.com/opendelta_"
@@ -377,6 +410,9 @@
    "investors": [],
    "desc": "According to information from open sources (including the project's website and tokenomics), an investment round was conducted for this project, but no details, including dates, could be found in open sources. Past Overview",
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "twitter": "https://twitter.com/ICODrops"
    },
@@ -418,6 +454,9 @@
    ],
    "desc": null,
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "twitter": "https://twitter.com/ICODrops"
    },
@@ -456,6 +495,9 @@
    "investors": [],
    "desc": null,
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "website": "https://chatllat.com/",
     "whitepaper": "https://docs.chatllat.com/",
@@ -496,6 +538,9 @@
    "investors": [],
    "desc": null,
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "website": "https://www.antdrop.io/",
     "whitepaper": "https://www.antdrop.io/documentation/whitepaper",
@@ -536,6 +581,9 @@
    "investors": [],
    "desc": null,
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [],
    "links": {
     "website": "https://chainers.io/",
     "whitepaper": "https://docs.chainers.io/chainers-docs",
@@ -582,6 +630,11 @@
    ],
    "desc": "The Anthropic IPO xStocks subscription campaign on Binance Wallet ran November 18, 2026, from 06:00 to 14:00 UTC on BNB Smart Chain. Its announced subscription cap was 500 million USDC, with a 100 USDC minimum. The indicative price range was 70-78 USDC, excluding a 5% xStocks partner fee; it was not a confirmed final price. Update, November 19: Binance announced a full return of all committed USDC after the allocation received fell short of commitments. The obtained tokenized-stock allocation would be distributed free, pro rata, alongside an additional $1M ANTB airdrop to eligible applicants, scheduled by November 20. The subscription cap is not funds raised by Anthropic. These are third-par",
    "currency": "USDC on BNB Smart Chain",
+   "min": null,
+   "max": null,
+   "access": [
+    "Пропорційний розподіл"
+   ],
    "links": {
     "website": "https://www.anthropic.com",
     "twitter": "https://twitter.com/AnthropicAI"
@@ -621,6 +674,11 @@
    "investors": [],
    "desc": "The SLOP auction on Umia opens November 5, 2026 at 17:00 UTC and closes November 10 at 17:00 UTC. The first two days are reserved for eligible verified participants; public bidding starts November 7 at 17:00 UTC. Bids are denominated in USDG on Robinhood Chain. The minimum raise is $400,000, with 45 million SLOP (45% of the 100 million supply) offered. The initial auction price is $0.008889 and the displayed maximum is approximately $0.02196; these are auction bounds, not a fixed final purchase price. Purchased tokens have no vesting. Twenty percent of proceeds seed protocol-owned liquidity. Eligibility and geographical restrictions apply; review the official terms. No completed fundraising",
    "currency": "USDG on Robinhood Chain",
+   "min": null,
+   "max": null,
+   "access": [
+    "Аукціон"
+   ],
    "links": {
     "website": "https://slop.cash/",
     "whitepaper": "https://slop.cash/how-it-works",
@@ -665,6 +723,11 @@
    ],
    "desc": "PREDICT: October 29, 2026, 08:00-10:00 UTC (11:00-13:00 Moscow time). Eligible users must satisfy the Binance Alpha Points requirements. The announcement does not yet disclose the token price, token allocation, raise target, payment asset or exact points threshold. The event portal and full terms will be announced by Binance Wallet. A pre-market price must not be used as the sale price.",
    "currency": null,
+   "min": null,
+   "max": null,
+   "access": [
+    "Binance Alpha Points"
+   ],
    "links": {
     "website": "https://predict.fun/",
     "twitter": "https://x.com/predictdotfun"
