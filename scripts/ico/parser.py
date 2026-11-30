@@ -111,9 +111,9 @@ def parse_detail(page, sale):
         if lb in ("website", "whitepaper", "twitter", "x", "telegram", "token sale", "docs") and lb not in links and "icodrops" not in href:
             links[lb] = href
     j = d.find("breadcrumbs")
-    t = txt(d[j:] if j > 0 else d)
+    t = re.sub(r'\d*">', " ", txt(d[j:] if j > 0 else d))
     t = t.split("Report Issue")[0] + " ||| " + (t.split("Show More", 1)[1][:1500] if "Show More" in t else "")
-    act = re.search(r"Current and Past .*? Activities (.*?)(?:Project Details|\|\|\|)", t)
+    act = re.search(r"Current (?:and Past |Upcoming |Active |Ended )?.*? Activities (.*?)(?:Project Details|\|\|\|)", t)
     acts = act.group(1) if act else t
     info = {"links": links}
     # блок потрібного раунду
@@ -122,7 +122,7 @@ def parse_detail(page, sale):
         k = acts.find(sale + " ")
         if k >= 0:
             rest = acts[k + len(sale):]
-            e = re.search(r"Source: \S+|Additional Links:", rest)
+            e = re.search(r"Source: \S+|Additional Links:| TGE and Distribution | Past TGE ", rest)
             blk = rest[: e.end() if e else 1500]
             src = re.search(r"Source: (\S+)", blk)
             if src:
@@ -147,11 +147,15 @@ def parse_detail(page, sale):
     info["roi"] = f(r"ROI ([\d.]+x)")
     desc = re.sub(r"^.*?(?:Blockchain [A-Z]\w*(?: (?:Chain|Mainnet))?|Platform [A-Z][\w.]*|Pre-Valuation \$[\d.,]+ ?[KMB]? #\d+ Price \$[\d.,]+) ", "", blk, count=1)
     desc = re.split(r"Source: |Additional Links:", desc)[0].strip()
+    desc = re.sub(r"^(?:(?:Accepted Currency .+?(?=;|\. |$)[;.]?|Platform \S+|Blockchain \S+|Distribution:[^.]*\.?)\s*)+", "", desc).strip()
     if len(desc) > 30 and not desc.startswith(("Price", "Goal", "Raised")):
         info["desc"] = desc[:700]
-    vest = re.search(r"((?:Distribution|Vesting|Unlock)[^.]{5,200}\.?)", blk)
+    vest = re.search(r"((?:Distribution|Vesting|Unlock)(?::| is| schedule)[^.]{5,200}(?:\.\d+%[^.]{0,120})*\.?)", blk)
     if vest:
-        info["vesting"] = vest.group(1).strip()
+        info["vesting"] = re.split(r" Source: ", vest.group(1))[0].strip()
+    cur = re.search(r"Accepted Currency (.+?)(?=;| Platform | Blockchain | Distribution|$)", blk)
+    if cur:
+        info["currency"] = cur.group(1).strip()[:80]
     # загальні метрики проєкту
     g = lambda rx: (lambda m: m.group(1) if m else None)(re.search(rx, t))
     info["fdv"] = g(r"FDV (\$[\d.,]+ ?[KMB])")
@@ -168,6 +172,18 @@ def parse_detail(page, sale):
     if len(dts) >= 2:
         info["start"], info["end"] = iso(min(dts[:3])), iso(max(dts[:3]))
     return info
+
+
+def tidy_desc(desc, name, ticker):
+    if not desc:
+        return None
+    cands = [desc.find(x) for x in ([name, ticker, "The ", "According"] if ticker else [name, "The ", "According"]) if x and desc.find(x) >= 0]
+    i = min(cands) if cands else 0
+    d = desc[i:] if i < 200 else desc
+    if not d[:1].isupper() and not d[:1].isdigit():
+        k = re.search(r"[.!?] [A-Z]", d)
+        d = d[k.start() + 2:] if k and k.start() < 200 else d
+    return d.strip() or None
 
 
 def icodrops():
@@ -242,7 +258,7 @@ def icodrops():
             "chain": d.get("chain") or d.get("ecosystem"), "vesting": d.get("vesting"),
             "tge": d.get("tge"), "tge_status": d.get("tge_status"),
             "funding": r["funding"] if r["funding"] not in ("--", "") else (d.get("total_raised")),
-            "investors": r["investors"], "desc": d.get("desc"),
+            "investors": r["investors"], "desc": tidy_desc(d.get("desc"), r["name"], r["ticker"]), "currency": d.get("currency"),
             "links": d.get("links", {}), "sale_url": d.get("source") or d.get("links", {}).get("token sale"),
             "url": r["url"], "via": "ICO Drops",
         })
@@ -283,7 +299,7 @@ def kucoin():
                 "tokens": f"{amt:,.0f} {c.get('token')}" if amt else None, "tokens_pct": None, "valuation": None,
                 "fdv": None, "mcap": None, "roi": None, "chain": None,
                 "vesting": None, "tge": iso(ms("distributeStartTime")), "tge_status": "Розподіл токенів",
-                "funding": None, "investors": [], "desc": f"Підписка за {c.get('subscriptionCurrency') or 'USDT'} на KuCoin Spotlight. Бронювання з {iso(ms('bookStartTime'))[:10] if c.get('bookStartTime') else '—'}.",
+                "currency": c.get("subscriptionCurrency"), "funding": None, "investors": [], "desc": f"Підписка за {c.get('subscriptionCurrency') or 'USDT'} на KuCoin Spotlight. Бронювання з {iso(ms('bookStartTime'))[:10] if c.get('bookStartTime') else '—'}.",
                 "links": {}, "sale_url": "https://www.kucoin.com" + (c.get("link") or "/spotlight-center"),
                 "url": "https://www.kucoin.com/spotlight-center", "via": "KuCoin",
             })
