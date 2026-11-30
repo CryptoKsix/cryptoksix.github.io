@@ -192,7 +192,7 @@
     if (u.lo && u.hi && Math.abs(u.hi - u.lo) > 0.01) v = `від ${f(u.lo)} до ${f(u.hi)}`;
     else if (u.lo || (u.hi && u.lo === u.hi)) v = `≈ ${f(u.lo || u.hi)}`;
     else if (u.hi) v = `до ${f(u.hi)}`;
-    else if (perWinner(it) >= 0.01) { v = `≈ ${f(perWinner(it))}`; sub = "призовий фонд ÷ переможці"; }
+    else if (perWinner(it) >= 0.01) v = `≈ ${f(perWinner(it))}`;
     if (!v && u.cap) sub = `ліміт ${f(u.cap)} на одного`;
     return `<div class="pc-fact wide profit ${v ? "" : "nil"}" title="Орієнтовна винагорода одного учасника за умовами акції"><b>Профіт на одного</b><span>${v ? esc(v) : "не визначено"}${sub ? ` <small>${esc(sub)}</small>` : ""}</span></div>`;
   };
@@ -203,7 +203,7 @@
     const usd = it.prize_usd || (/USDT|USDC|USD|\$/.test(it.prize || "") ? (m => m ? parseFloat(m[1].replace(/\s/g, "").replace(",", ".")) * (m[2] ? 1e6 : 1) : 0)((it.prize || "").match(/([\d\s.,]+)\s*(млн)?/)) : 0);
     const per0 = w.single && !w.share && usd ? usd / w.n : 0, per = per0 <= 2000 ? per0 : 0; // більші суми зазвичай означають, що цифра не про всіх переможців
     const num = w.n.toLocaleString("uk-UA");
-    return `<div class="pc-fact win" title="${w.single ? "Кількість переможців з умов акції" : "Найбільша кількість переможців, згадана в умовах (у різних пулах може бути по-різному)"}"><b>Переможців</b><span>${w.single ? "" : "до "}${num}${per >= 0.01 ? ` <small>≈ ${usdShort(per)} кожному</small>` : ""}</span></div>`;
+    return `<div class="pc-fact win" title="${w.single ? "Кількість переможців з умов акції" : "Найбільша кількість переможців, згадана в умовах (у різних пулах може бути по-різному)"}"><b>Переможців</b><span>${w.single ? "" : "до "}${num}</span></div>`;
   };
   const card = it => {
     const [tName, tCol, tIc] = TYPES[it.type] || TYPES.other;
