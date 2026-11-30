@@ -1,0 +1,11 @@
+name: probe
+on:
+  push:
+    branches: [work]
+    paths: ["scripts/probe/**"]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/probe/run.sh
