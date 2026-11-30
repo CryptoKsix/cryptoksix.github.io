@@ -586,7 +586,7 @@ PER_RX = [
 UPTO_TITLE = re.compile(r"(?:earn|get|win|receive|claim|enjoy)\s+up to\s+" + _AMT, re.I)
 
 
-def _num(m):
+def _amt_num(m):
     v = m.group(1) or m.group(2)
     try:
         return float(v.replace(",", ""))
@@ -599,7 +599,7 @@ def extract_per_user(title: str, text: str) -> dict | None:
     t = text or ""
     for rx in PER_RX:
         for m in rx.finditer(t):
-            v = _num(m)
+            v = _amt_num(m)
             if not v or not 0.1 <= v <= 100000:
                 continue
             ctx = t[max(0, m.start() - 60):m.start() + 10].lower()
@@ -607,7 +607,7 @@ def extract_per_user(title: str, text: str) -> dict | None:
     hi_t = None
     m = UPTO_TITLE.search(title or "")
     if m and not re.search(r"\bshare\b|prize pool|pool", title, re.I):
-        hi_t = _num(m)
+        hi_t = _amt_num(m)
     if not vals and not hi_t:
         return {"lo": None, "hi": None, "cap": max(caps)} if caps else None
     lo = min(vals) if vals else None
