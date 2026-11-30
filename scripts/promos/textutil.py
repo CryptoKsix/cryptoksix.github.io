@@ -617,3 +617,47 @@ def extract_per_user(title: str, text: str) -> dict | None:
     if hi_t and not vals:
         lo = None
     return {"lo": lo, "hi": hi, "cap": max(caps) if caps else None}
+
+
+# ---- мінімальне вкладення: скільки своїх грошей треба, щоб узяти участь (у $, лише стейблкоїни)
+_AMT = r"(?:\$\s?(?P<a1>\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)|(?P<a2>\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s?(?:USDT|USDC|FDUSD|USD|U\b|\$))"
+_LEAD = r"(?:at least|a minimum of|minimum(?: of)?|min\.?|no less than|≥|>=|more than|over|of|cumulative(?:ly)?|total(?: of)?|)\s*"
+MINCOST_DEP = re.compile(r"(?:net |cumulative |first[- ]time |single )?(?:deposit|top[- ]?up|stake|staking|subscribe|subscription|hold|holding|purchase|buy|invest|lock|commit|convert)\w*"
+                         r"(?:\s+\w+){0,4}?\s+" + _LEAD + _AMT, re.I)
+MINCOST_VOL = re.compile(r"(?:(?P<fut>futures|perpetual|contract|derivatives?)\s+)?trad(?:e|ing)(?:\s+volume)?(?:\s+\w+){0,4}?\s+" + _LEAD + _AMT +
+                         r"(?:\s+(?:or more|in|of|worth))?(?:\s+(?:\w+\s+)?(?P<fut2>futures|perpetual|contract|derivatives?))?", re.I)
+MINCOST_VOL3 = re.compile(_LEAD.replace(r"|)\s*", r")\s*") + _AMT + r"\s+(?:in|of)\s+(?:cumulative\s+|total\s+)?(?P<fut>futures |perpetual |contract )?(?:spot\s+)?trading volume", re.I)
+MINCOST_VOL2 = re.compile(r"(?P<fut>futures |perpetual |contract )?trading volume (?:of |reaches |reaching |≥ ?|>= ?)?" + _AMT, re.I)
+
+
+def _usd(m):
+    v = m.group("a1") or m.group("a2")
+    try:
+        return float(v.replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def extract_min_cost(title: str, text: str) -> dict | None:
+    """Найменша сума своїх грошей для участі: {'usd': число, 'by': 'deposit'|'volume'}.
+    Для обсягу торгівлі: спот ≈ сама сума, ф'ючерси ≈ сума / 20 (з плечем потрібна лише маржа)."""
+    t = f"{title}\n{(text or '')[:6000]}"
+    best = None
+    for m in MINCOST_DEP.finditer(t):
+        v = _usd(m)
+        if v and 1 <= v <= 1_000_000 and not (2000 <= v <= 2100 and "," not in (m.group("a1") or m.group("a2"))):
+            ctx = t[max(0, m.start() - 15):m.end()].lower()
+            if re.search(r"reward|prize|pool|\bwin|airdrop|bonus of|voucher|share|get up to|receive", ctx):
+                continue
+            if best is None or v < best["usd"]:
+                best = {"usd": v, "by": "deposit"}
+    for rx in (MINCOST_VOL, MINCOST_VOL2, MINCOST_VOL3):
+        for m in rx.finditer(t):
+            v = _usd(m)
+            if not v or not (1 <= v <= 10_000_000) or (2000 <= v <= 2100 and "," not in (m.group("a1") or m.group("a2"))):
+                continue
+            fut = bool(m.groupdict().get("fut") or m.groupdict().get("fut2"))
+            cost = round(v / 20, 2) if fut else v
+            if best is None or cost < best["usd"]:
+                best = {"usd": cost, "by": "volume_fut" if fut else "volume"}
+    return best

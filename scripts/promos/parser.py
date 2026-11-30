@@ -25,7 +25,7 @@ def ua_geo(g, ua_channel):
     return g
 from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
-                      extract_apr, fmt_apr, work_level, no_deposit, extract_winners, extract_per_user, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
+                      extract_apr, fmt_apr, work_level, no_deposit, extract_min_cost, extract_winners, extract_per_user, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
 
 UTC = timezone.utc
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -226,6 +226,7 @@ def main():
             "type": kind,
             "type_uk": TYPE_UK[kind],
             "free": no_deposit(r["title"], text[:3000], kind),
+            "min_cost": (lambda c: c and dict(c, usd=round(c["usd"], 2)))(extract_min_cost(r["title"], text)),
             "summary": summary_uk(kind, r["title"], text, prize),
             "excerpt": clean(desc, 240),
             "prize": prize,
