@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Security check</title>
+    <link
+      data-n-head="ssr"
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="https://cdn.whitebit.com/static/favicon.ico?v=3"
+      sizes="any"
+      color="#191934"
+    />
+    <link
+      data-n-head="ssr"
+      rel="apple-touch-icon"
+      type="image/png"
+      href="https://cdn.whitebit.com/static/apple-touch-icon.png?v=3"
+    />
+    <link
+      data-n-head="ssr"
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="https://cdn.whitebit.com/static/favicon-16x16.png?v=3"
+    />
+    <link
+      data-n-head="ssr"
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="https://cdn.whitebit.com/static/favicon-32x32.png?v=3"
+    />
+
+    <style>
+      *,
+      *::before {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100vw;
+        min-height: 100vh;
+        color: hsla(215, 23%, 15%, 0.7);
+        font:
+          400 14px / 22px "Arial",
+          sans-serif;
+        text-align: center;
+        background-color: #f2f2f7;
+      }
+
+      .header {
+        padding: 32px 0 16px;
+      }
+
+      .wbt-logo {
+        width: 114px;
+        height: 22px;
+        margin: 0 auto;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        justify-content: center;
+        width: 100%;
+        max-width: 465px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      .logo {
+        width: 60px;
+        height: 48px;
+        margin: 0 auto -8px;
+      }
+
+      .title {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 6px 16px;
+        color: #000;
+        font:
+          700 24px / 34px "Arial",
+          sans-serif;
+        border: 2px solid #fff;
+        border-radius: 100px;
+        overflow: hidden;
+        -webkit-backdrop-filter: blur(7px);
+        backdrop-filter: blur(7px);
+      }
+
+      .description {
+        margin-bottom: 16px;
+      }
+
+      a {
+        color: hsl(215, 70%, 47%);
+      }
+
+      .zone-name-title,
+      #challenge-running,
+      .core-msg {
+        display: none;
+      }
+      @media (min-width: 768px) {
+        .header {
+          padding-top: 40px;
+        }
+
+        .container {
+          max-width: 544px;
+          padding: 0 56px;
+        }
+
+        .wbt-logo {
+          width: 145px;
+          height: 28px;
+        }
+
+        .title {
+          font-size: 32px;
+          line-height: 40px;
+        }
+      }
+    </style>
+  <meta http-equiv="refresh" content="360"></head>
+  <body>
+    <div class="wrapper">
+      <header class="header">
+        <div class="container">
+          <div class="wbt-logo">
+            <svg fill="#191A34" viewBox="0 0 145 28">
+              <path
+                d="m120.938 9.945-4.173-.423v-5.29h-3.616v1.975c0 4.09 1.599 5.501 3.546 6.136h-3.546v4.866c0 4.726 2.295 6.63 6.745 6.63 4.451 0 6.746-1.904 6.746-6.63v-.634c.07-5.643-2.921-6.348-5.702-6.63Zm2.156 10.58h-6.329v-8.112c.695.212 1.46.353 2.156.423l4.173.635v7.053Zm8.553-16.293c-1.112 0-1.877.776-1.877 1.904 0 1.129.765 1.904 1.877 1.904 1.113 0 1.878-.775 1.878-1.904.07-1.128-.695-1.904-1.878-1.904Zm8.694 5.642V6.56h-3.547c0 4.726 2.295 6.63 6.746 6.63H145V9.874h-4.659Zm0 2.892h-3.547v4.443c0 4.726 2.295 6.63 6.746 6.63H145v-3.315h-4.659v-7.758Zm-10.432 11.073h3.616V9.874h-3.616V23.84ZM69.753 9.945l-4.173-.423v-5.29h-3.616v1.975c0 4.09 1.6 5.501 3.547 6.136h-3.547v11.496h3.616V12.413c.696.212 1.46.353 2.156.423l4.173.635V23.84h3.616v-7.264c0-5.643-2.99-6.348-5.772-6.63Zm-15.022 10.58H50.42V9.874h-3.617v7.334c0 4.726 2.295 6.63 6.746 6.63h4.73V9.874H54.73v10.65Zm-12.1-10.65h-3.617v7.334c0 4.726 2.295 6.63 6.746 6.63h1.46v-3.315h-4.659V9.874h.07Zm60.921 0h-6.746v1.762c0 4.726 2.295 6.63 6.746 6.63h6.745v-1.763c0-4.796-2.295-6.63-6.745-6.63Zm3.199 5.36h-6.398v-2.258h6.328v2.258h.07ZM80.811 4.232c-1.113 0-1.878.776-1.878 1.904 0 1.129.765 1.904 1.878 1.904 1.112 0 1.877-.775 1.877-1.904 0-1.128-.765-1.904-1.877-1.904Zm-1.809 19.607h3.617V9.874h-3.617V23.84Zm10.502-11.073h-3.617v4.443c0 4.726 2.295 6.63 6.746 6.63h1.46v-3.315h-4.59v-7.758Zm0-6.207h-3.617c0 4.726 2.295 6.63 6.746 6.63h1.46V9.874h-4.59V6.56Zm10.849 11.214h-3.617c0 4.232 2.295 6.066 6.746 6.066h6.05v-3.315h-9.249v-2.75h.07ZM.844 9.14C.352 10.052 0 11.107 0 12.161h7.385l3.024-3.023H.844Z"
+              />
+              <path
+                d="M13.503 6.116H6.048c-2.25 0-4.22 1.266-5.274 3.023h9.635l3.094-3.023Z"
+              />
+              <path
+                d="M34.602 0h-7.455a6.122 6.122 0 0 0-6.118 6.116h-7.455L19.692 0h-7.455A6.122 6.122 0 0 0 6.12 6.116v10.686c0 6.116 4.993 11.037 11.041 11.037h11.253V6.046L34.603 0ZM20.536 15.888c-.984-.984-.984-2.671 0-3.656l3.657 3.656c-.984 1.055-2.602 1.055-3.657 0Z"
+              />
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="holder">
+          <div class="logo">
+            <svg viewBox="0 0 64 64">
+              <rect width="48" height="47" x="6" y="12" fill="#666895" rx="5" />
+              <path
+                fill="#fff"
+                d="M12.5 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17.5 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM22.5 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"
+              />
+              <rect
+                width="44"
+                height="16"
+                x="14"
+                y="28"
+                fill="#D0D0DC"
+                rx="5"
+              />
+              <path
+                stroke="#181834"
+                stroke-linecap="round"
+                stroke-width="2"
+                d="m23 34 4 4M34 34l4 4M45 34l4 4M27 34l-4 4M38 34l-4 4M49 34l-4 4"
+              />
+            </svg>
+          </div>
+          <h1 class="title">Security check</h1>
+          <div class="description">
+            <p>Checking if the site connection is secure</p>
+            <p>
+              whitebit.com needs to review the security of your connection
+              before proceeding.
+            </p>
+          </div>
+
+          <div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script>(function(){window._cf_chl_opt = {cFPWv: 'g',cH: '8v3wN.wwsaLshsVNbazv5xN5RmO6PjAdOchwpnpcot0-1796040491-1.2.1.1-pzdh2mGdgvVEG6Ws6FDMxG51RbCK_R4ezkPcFIo7dpfUil9z0keBGKk3wBm6groA',cITimeS: '1796040491',cRay: 'a629bc6cc9c98266',cTplC:1,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/en/?__cf_chl_tk=97R0fLbyo4re.VWkuNnxhftCqdYB2mLw.3Y6b.HeOug-1796040491-1.0.1.1-yzyLZuWJ2AVFu9DF0q5M2bRZtIh5ZOLlR.Hq64hPp7g",cvId: '3',cZone: 'blog.whitebit.com',fa:"/en/?__cf_chl_f_tk=97R0fLbyo4re.VWkuNnxhftCqdYB2mLw.3Y6b.HeOug-1796040491-1.0.1.1-yzyLZuWJ2AVFu9DF0q5M2bRZtIh5ZOLlR.Hq64hPp7g",md: '4gvAstgg.f57Fv1N9XBKevhgRtoNvz0PxcOKj76dHjc-1796040491-1.2.1.1-qCxORybMy4G7Sgu7VNjrXg_8ScOPc6RWejlCRL0oeX5Vky2ZwvpvkoGGJJbzv3StNZozGbmYdzS1Qu4xPxD8fJtjWTR1JTgZ8Hk4HqAlFJheOnqqiWHdwF..jnjVnSZ2H4yAnsHsz1uXdh.iIGSYypva.MaHKynYyd1s733S8Nn5kxXOcs2GyhO3SmyCo1G.p3jLpkd0_0JJq64i6PEk8B0ysRtTbVGGX2ZDZe6PQGEfdybrxwaPvsJ14MhZIHWR2v_.dT.Kmvx.I7gUd7dA2AJzqQJIINnxTIABGgFINUMmCbR7KE89ysKxP9mMa7clssRs1BGfrb2S4MktfMk20zSawCq1V_cQlsF3GOxPENTq1MzDtiSNG1d3Ioyz4XvbijEJcIpyklibrQtH8Lkc_iTiHELTaWvNNq9JwoajXCy.PNNtAUhfG3gHqAezPlkdHU6uftlQx8wjbI8M_VljBWVVCGUNA5gfrtfhs76aGC3vXgb4gPDfEICDQTYSLgfSD_o8wJHmjYNt82rJ2.ne77G9SdAQqpuSLVQ3mTW3kKYMfHdF1YDRDqdW7MMVF2rjVCx8uQN8NNR97DwxMzx9u3rAHS89XLgGjwIvg83Uzhl54j0._It8uNN3rgl..sbtkXB5dbuQuqrkFdBhZhjZtNOhLM3jihZmTbA8IwxCDa1ogV728wV7vWeg2fQ_ZMwzWAJnMzCQPlHtV1bJnpdn8VlZN.RLdnF4r1nwy1eANdzpZv7iA_j2zt_afUuHmuXi_FkRFvcDD015e0DAgbM_ZsAxzSjcQizfY88HgT3tfPMHSKbVOBJGrb3t7omwot1J.x5lAmhMuQdKwJQEHKabwoXZKNSRwjvKhJN5g87JwFGANApdytvoH0.h7CwLPFSp4Wot7Md7EVU2iJW7yGohc8xQak8om8NKdryLCvzO8VAWEUjapfe44BU8BpLQuJyn3yu02yCbpxd3plsaZfIFTQFxIbIsOA87CJXGr6fECQuJUnabfzSTW9QUbu0TJkwUQa3eIUnzEEvV7NLWMOWRxYFWr3KdHnZQL.jcqDPV06Xj4YFhN95WBjBL8R_DSL8eoqbKtJFQpj1mPvDHSh0GIqVYYUi5Qr7aJDXoLVX2Sq2C82JE0utf3.mp3B8l9Djie1j8vUGWJE8X9WeE8D1Nz887UG0hD.dgyr3Jj5ZEni9ioESr02zOqtxq7LOVcSAX',mdrd: 'T6EcaZLonx13mEk_lnsLf1clEBbvHq08MPtXBY.GNfg-1796040491-1.2.1.1-PzfWSpC5UhiTpn4xe.Hk9qbsmR6cJA_78Tg0F5TIitgKACb_0XTRXIj3Aodi5ng0ycE45Q41lqfQS7I7Ypzmmn1kVdLxtDivedKUTOD.BtkRw.MGIC5LMjKNB94QGjRtoa4Cf_fDo6qbNaKv.37Tgl7D1eH_ej0_NH7AdMW1GdTGAVmQuBGX3rFtp0Q1hK.4uR_Gx2WGPO2a3Oojz7mpWmghU0VIXCQw.EEKCsJBGbd32RuUdF.17a6ExvGPZ1tGplDIunkmWwsqG8A8SvHvsvLvDciZVEu.EeEmMhAY2dhse.65Bwqd6Zll55eRF5D_QsUkYq55P5I5.wLIamyiPv0QR49DpPNyJHlCgrsjSCY',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a629bc6cc9c98266';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/en/?__cf_chl_rt_tk=97R0fLbyo4re.VWkuNnxhftCqdYB2mLw.3Y6b.HeOug-1796040491-1.0.1.1-yzyLZuWJ2AVFu9DF0q5M2bRZtIh5ZOLlR.Hq64hPp7g"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
