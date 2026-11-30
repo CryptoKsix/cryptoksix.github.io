@@ -4,22 +4,13 @@ def get(u):
     r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25); b=r.read()
     if r.headers.get("Content-Encoding")=="gzip": b=gzip.decompress(b)
     return b.decode("utf-8","replace")
-strip=lambda t: re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>","",t,flags=re.S)
 txt=lambda s: re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",s))).strip()
-sales=[]
-for cat in ["active-ico","upcoming-ico"]:
-    t=strip(get("https://icodrops.com/category/%s/"%cat))
-    cards=re.findall(r'class="All-Projects__item" href="([^"]+)"(.*?)</a>\s*(?=<a class="All-Projects__item"|</div>)',t,re.S)
-    if not cards: cards=[(m.group(1),t[m.end():m.end()+3000]) for m in re.finditer(r'href="(/[a-z0-9-]+/)"[^>]*x-data="projectCardLinkControl',t)]
-    print("CAT",cat,len(cards))
-    for h,c in cards:
-        nm=txt(re.search(r'Project-Card__name[^>]*>(.*?)</span>',c,re.S).group(1)) if 'Project-Card__name' in c else ''
-        ty=re.search(r'data-go-to-sale="([^"]+)"',c); tm=re.search(r'Platform-Time__time">(.*?)</time>',c,re.S)
-        cat2=re.search(r'Project-Card__type">(.*?)</div>',c,re.S)
-        print("  ",h,"|",nm,"|",ty and ty.group(1),"|",tm and txt(tm.group(1)),"|",cat2 and txt(cat2.group(1)))
-        if ty and re.search(r"ICO|IDO|IEO|Sale|Launch",ty.group(1)): sales.append(h)
-for h in sales[:2]:
-    d=strip(get("https://icodrops.com"+h))
-    print("DCLS",collections.Counter(re.findall(r'class="([^"]+)"',d)).most_common(120))
-    j=d.find("<main"); print("DTXT",h,txt(d[j:])[:7000])
-    k=d.find("Sale"); print("DRAW",re.sub(r"\s+"," ",d[j:j+15000]))
+raw=get("https://icodrops.com/")
+print("APIS",sorted(set(re.findall(r'["\'](/(?:api|ajax)[^"\']{0,80})["\']',raw)))[:40])
+print("FETCHES",sorted(set(re.findall(r'fetch\(\s*[`"\']([^`"\']+)',raw)))[:40])
+cat=get("https://icodrops.com/category/active-ico/")
+print("CATLEN",len(cat),"cards",cat.count("Project-Card"),"rows",collections.Counter(re.findall(r'class="([A-Z][\w-]*(?:Row|Table|Item|Line)[\w-]*)"',cat)).most_common(20))
+i=cat.find('Project'); j=cat.find('<main'); print("CATMAIN",re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<svg.*?</svg>","",cat[j:],flags=re.S))[:6000])
+d=get("https://icodrops.com/gno-land/"); d2=re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>","",d,flags=re.S)
+j=d2.find("<main"); print("DTXT",txt(d2[j:])[:6000])
+print("DCLS",collections.Counter(re.findall(r'class="([^"]+)"',d2)).most_common(100))
