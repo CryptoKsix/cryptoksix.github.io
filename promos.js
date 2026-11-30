@@ -140,22 +140,25 @@
     const [tName, tCol, tIc] = TYPES[it.type] || TYPES.other;
     const isNew = Date.now() - new Date(it.published) < 36e5 * 36;
     const dl = it.deadline;
-    let dlHtml;
-    if (it.status === "upcoming" && it.start) dlHtml = `<div class="pc-fact soon"><b>Старт</b><span>${esc(fmt.format(new Date(it.start)))}</span></div>`;
-    else if (dl) dlHtml = `<div class="pc-fact ${it.status === "ending" ? "hot" : ""}" title="${esc(fmt.format(new Date(dl)))}"><b>Дедлайн · ${esc(left(dl))}</b><span>до ${esc(fmt.format(new Date(dl)))}</span></div>`;
-    else dlHtml = `<div class="pc-fact"><b>Дедлайн</b><span>див. умови</span></div>`;
-    const prize = it.prize ? `<div class="pc-fact"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}</span>${it.prize_usd_fmt ? `<small class="usd" title="За курсом на момент оновлення">(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</div>`
-      : `<div class="pc-fact"><b>Опубліковано</b><span>${esc(fmtDay.format(new Date(it.published)))}</span></div>`;
+    const now = Date.now();
+    const st0 = it.start ? new Date(it.start) : null;
+    const startHtml = st0 && +st0 > now
+      ? `<div class="pc-fact soon"><b>Старт · через ${esc(left(it.start))}</b><span>${esc(fmt.format(st0))}</span></div>`
+      : `<div class="pc-fact"><b>Старт</b><span>${st0 ? esc(fmt.format(st0)) : "вже триває"}</span></div>`;
+    const dlHtml = dl
+      ? `<div class="pc-fact ${it.status === "ending" ? "hot" : ""}" title="${esc(fmt.format(new Date(dl)))}"><b>Дедлайн · ${esc(left(dl))}</b><span>до ${esc(fmt.format(new Date(dl)))}</span></div>`
+      : `<div class="pc-fact"><b>Дедлайн</b><span>не вказано</span></div>`;
+    const prize = it.prize ? `<div class="pc-fact wide"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}${it.prize_usd_fmt ? ` <small class="usd in" title="За курсом на момент оновлення">(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</span></div>` : "";
     return `<article class="pc">
       <div class="pc-top"><span class="pc-ex">${logo(it.exchange)}${esc(it.exchange)}</span>${isNew ? '<span class="pc-new">Нове</span>' : ""}</div>
       <span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>
       <h3>${esc(it.title)}</h3>
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
-      <div class="pc-facts">${prize}${dlHtml}</div>
+      <div class="pc-facts">${prize}${startHtml}${dlHtml}</div>
       ${it.payout ? `<div class="pc-pay">Виплата нагород: <b>${it.payout_approx ? "орієнтовно " : ""}до ${esc(fmtDay.format(new Date(it.payout)))}</b></div>` : ""}
       <div class="pc-go"><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a>${geoBtn(it)}</div>
-      <div class="pc-foot">${uaBadge(it)}<small>${it.via === "telegram" ? "з Telegram біржі" : "опубл. " + esc(fmtDay.format(new Date(it.published)))}</small></div>
+      <div class="pc-foot">${uaBadge(it)}<small>${it.via === "telegram" ? "з Telegram біржі" : "Опубліковано " + esc(fmtDay.format(new Date(it.published)))}</small></div>
     </article>`;
   };
 

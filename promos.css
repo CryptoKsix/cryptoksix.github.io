@@ -74,3 +74,5 @@
 @media(max-width:600px){.gp-cols{grid-template-columns:1fr}.geo-pop{padding:18px}#prUa{flex:1}}
 @media(prefers-reduced-motion:reduce){.geo-pop{animation:none}}
 .gp-head .logo{display:grid!important;place-items:center;flex:none;line-height:1}
+.pc-fact.wide{grid-column:1/-1}.pc-fact small.usd.in{display:inline;font-size:12.5px;margin:0}
+.pc-foot{flex-wrap:wrap;row-gap:4px}.pc-foot small{margin-left:auto}

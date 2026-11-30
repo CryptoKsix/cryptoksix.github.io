@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "7,37 * * * *"     # кожні 30 хвилин (час UTC)
   workflow_dispatch: {}
-  push:
-    branches: [geo]   # тимчасово: перевірка на гілці
-    paths: ["scripts/promos/**"]
 
 permissions:
   contents: write
