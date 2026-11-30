@@ -162,10 +162,15 @@ def parse_detail(page, sale):
     info["mcap"] = g(r"Market Cap (\$[\d.,]+ ?[KMB])")
     info["total_raised"] = g(r"Total Raised (\$[\d.,]+ ?[KMB])")
     info["ecosystem"] = g(r"Ecosystem ([A-Z]\w+)")
-    tge = re.search(r"TGE and Distribution (?:Token Launch )?(Upcoming|Launched|Today)? ?((?:[A-Z][a-z]{2} \d{1,2}, \d{4})|\d+ Days ago)?", t)
+    tge = re.search(r"TGE and Distribution (?:Token Launch )?(Upcoming|Launched|Today)? ?((?:[A-Z][a-z]{2} \d{1,2}, \d{4})|\d+ Days ago|Q\d, \d{4})?", t)
     if tge:
         info["tge_status"] = tge.group(1)
-        info["tge"] = iso(pdate(tge.group(2) or "")) if tge.group(2) and "ago" not in tge.group(2) else None
+        g2 = tge.group(2) or ""
+        info["tge"] = iso(pdate(g2)) if g2 and "ago" not in g2 and not g2.startswith("Q") else None
+        info["tge_q"] = g2.replace(",", "") if g2.startswith("Q") else None
+    # опис TGE з блоку активностей (там пишуть «scheduled for…», «expected…»)
+    tt = re.search(r"TGE and Distribution (?:Upcoming|Launched|Today)[^.]{0,40}?((?:[A-Z][\w.]+ )?(?:TGE|token launch|listing)[^|]{10,300}?\.)", acts)
+    info["tge_txt"] = tt.group(1).strip() if tt else None
     # точні дати продажу з опису
     dts = [pdate(x) for x in re.findall(r"[A-Z][a-z]+ \d{1,2},? \d{4}", info.get("desc", ""))]
     dts = [x for x in dts if x]
@@ -203,6 +208,78 @@ ACCESS = [(r"\bKYC\b|verification", "KYC"), (r"whitelist|allowlist", "Whitelist"
 
 def access_tags(text):
     return [name for rx, name in ACCESS if re.search(rx, text or "", re.I)]
+
+
+EXCHANGES = ["Binance", "Coinbase", "OKX", "Bybit", "Bitget", "KuCoin", "Gate", "MEXC", "HTX", "BingX", "Kraken", "Upbit", "Bithumb", "WhiteBIT",
+             "Uniswap", "PancakeSwap", "Raydium", "Jupiter", "Meteora", "Aerodrome", "Hyperliquid", "Binance Alpha"]
+LIST_RX = re.compile(r"list(?:ed|ing|s)? on ((?:[A-Z][\w.]+)(?:,? (?:and )?[A-Z][\w.]+){0,4})", re.I)
+CONFIRM_RX = re.compile(r"scheduled|confirmed|officially|will (?:be )?(?:launch|list|go live|open trading)|announced|opens trading", re.I)
+GUESS_RX = re.compile(r"expected|estimated|tentative|approximately|around|planned|plans|likely|no exact date|TBA|TBD|not provided", re.I)
+
+
+def listing_info(item, d):
+    """{'date', 'q', 'state': confirmed|approx|done|None, 'where'}"""
+    txt = " ".join(x for x in (d.get("tge_txt"), d.get("desc")) if x)
+    ex = []
+    for sent in re.split(r"(?<=[.!?]) ", txt):
+        if re.search(r"\blist|\btrading (?:opens|starts)|\bTGE\b", sent, re.I):
+            ex += [e for e in EXCHANGES if re.search(r"\b" + re.escape(e) + r"\b", sent, re.I) and e not in ex]
+    where = ", ".join(ex) or None
+    if d.get("tge_status") == "Launched":
+        return {"date": d.get("tge"), "q": None, "state": "done", "where": where}
+    if d.get("tge"):
+        conf = bool(CONFIRM_RX.search(d.get("tge_txt") or "")) and not GUESS_RX.search(d.get("tge_txt") or "")
+        return {"date": d["tge"], "q": None, "state": "confirmed" if conf else "approx", "where": where}
+    if d.get("tge_q"):
+        return {"date": None, "q": d["tge_q"], "state": "approx", "where": where}
+    return {"date": None, "q": None, "state": None, "where": where}
+
+
+def premarkets():
+    """TICKER -> [{'venue','price'}] з премаркетів бірж і Whales Market."""
+    out = {}
+    add = lambda t, v, p: out.setdefault(t.upper(), []).append({"venue": v, "price": p})
+    def safe(name, fn):
+        try:
+            fn(); print(f"премаркет {name}: ок")
+        except Exception as e:
+            print(f"премаркет {name}: помилка {e!r}"[:200])
+    def okx():
+        ins = json.loads(get("https://www.okx.com/api/v5/public/instruments?instType=SWAP"))["data"]
+        pm = {x["instId"] for x in ins if x.get("ruleType") == "pre_market"}
+        if not pm:
+            return
+        tk = {x["instId"]: x for x in json.loads(get("https://www.okx.com/api/v5/market/tickers?instType=SWAP"))["data"]}
+        for i in pm:
+            last = float(tk.get(i, {}).get("last") or 0)
+            add(i.split("-")[0], "OKX Pre-Market", last or None)
+    def gate():
+        for x in json.loads(get("https://api.gateio.ws/api/v4/futures/usdt/contracts")):
+            if x.get("is_pre_market"):
+                add(x["name"].split("_")[0], "Gate Pre-Market", float(x.get("last_price") or 0) or None)
+    def kucoin():
+        for x in json.loads(get("https://api-futures.kucoin.com/api/v1/contracts/active"))["data"]:
+            if "PRE" in str(x.get("marketStage") or "").upper():
+                add(x.get("baseCurrency") or x["symbol"].replace("USDTM", ""), "KuCoin Pre-Market", float(x.get("lastTradePrice") or 0) or None)
+    def whales():
+        d = json.loads(get("https://api.whales.market/v2/tokens?type=pre_market&take=100&page=1"))["data"]["list"]
+        for x in d:
+            if x.get("category") == "pre_market" and x.get("status") in ("active", "pending") and x.get("symbol"):
+                p = x.get("last_price") or x.get("price")
+                add(x["symbol"], "Whales Market", float(p) if p else None)
+    for n, f in (("OKX", okx), ("Gate", gate), ("KuCoin", kucoin), ("Whales", whales)):
+        safe(n, f)
+    return out
+
+
+def spot_prices():
+    sys.path.insert(0, os.path.join(ROOT, "scripts", "promos"))
+    try:
+        from sources import load_prices
+        return load_prices()
+    except Exception as e:
+        print("спот-ціни: помилка", e)
+        return {}
 
 
 def tidy_desc(desc, name, ticker):
@@ -287,7 +364,7 @@ def icodrops():
             "tokens": d.get("tokens"), "tokens_pct": d.get("tokens_pct"), "valuation": d.get("valuation"),
             "fdv": d.get("fdv"), "mcap": d.get("mcap"), "roi": d.get("roi") if status == "ended" else None,
             "chain": d.get("chain") or d.get("ecosystem"), "vesting": d.get("vesting"),
-            "tge": d.get("tge"), "tge_status": d.get("tge_status"),
+            "tge": d.get("tge"), "tge_status": d.get("tge_status"), "listing": listing_info(r, d),
             "funding": r["funding"] if r["funding"] not in ("--", "") else (d.get("total_raised")),
             "investors": r["investors"], "desc": (lambda x: None if x and d.get("vesting") and (x in d["vesting"] or len(x) < 40) else x)(tidy_desc(d.get("desc"), r["name"], r["ticker"])), "currency": d.get("currency"),
             "min": limits(d.get("desc", ""))[0], "max": limits(d.get("desc", ""))[1], "access": access_tags(d.get("desc", "")),
@@ -331,6 +408,7 @@ def kucoin():
                 "tokens": f"{amt:,.0f} {c.get('token')}" if amt else None, "tokens_pct": None, "valuation": None,
                 "fdv": None, "mcap": None, "roi": None, "chain": None,
                 "vesting": None, "tge": iso(ms("distributeStartTime")), "tge_status": "Розподіл токенів",
+                "listing": {"date": iso(ms("distributeEndTime") or ms("distributeStartTime")), "q": None, "state": "confirmed", "where": "KuCoin"},
                 "currency": c.get("subscriptionCurrency"), "min": (f"{float(c['orderThreshold']):g} {(c.get('subscriptionCurrency') or 'USDT').split(',')[0]}" if c.get("orderThreshold") else None), "max": None, "access": ["KYC"], "funding": None, "investors": [], "desc": f"Підписка за {c.get('subscriptionCurrency') or 'USDT'} на KuCoin Spotlight. Бронювання з {iso(ms('bookStartTime'))[:10] if c.get('bookStartTime') else '—'}.",
                 "links": {}, "sale_url": "https://www.kucoin.com" + (c.get("link") or "/spotlight-center"),
                 "url": "https://www.kucoin.com/spotlight-center", "via": "KuCoin",
@@ -367,6 +445,23 @@ def main():
             print(f"{name}: помилка {e!r}")
             status[name] = {"ok": False, "count": 0, "link": link}
             items += [it for it in prev.get("items", []) if it.get("via") == name.split()[0] or it.get("via") == name]
+    # премаркет і спот
+    pms, books = premarkets(), spot_prices()
+    for it in items:
+        t = (it.get("ticker") or "").upper()
+        it["premarket"] = pms.get(t) if t and len(t) >= 2 else None
+        spot = []
+        if t and (it["status"] == "ended" or (it.get("listing") or {}).get("state") == "done"):
+            for ex, b in books.items():
+                if t in b:
+                    spot.append({"venue": ex, "price": b[t]})
+        it["spot"] = spot or None
+        if spot and it.get("listing") and it["listing"].get("state") != "done":
+            it["listing"]["state"] = "done"
+        # токен ще на премаркеті і без споту — значить, лістингу ще не було
+        if it["premarket"] and not spot and (it.get("listing") or {}).get("state") == "done":
+            it["listing"]["state"] = None
+
     # завершені: лише за останні 45 днів
     items = [it for it in items if it["status"] != "ended" or (it.get("end") and datetime.fromisoformat(it["end"]) > NOW - timedelta(days=45))]
     order = {"active": 0, "upcoming": 1, "ended": 2}
