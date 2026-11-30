@@ -94,7 +94,7 @@ def icodrops_list():
             "sale": g(r'data-go-to-sale="([^"]+)"'), "when": g(r'Platform-Time__time">(.*?)</time>'),
             "category": g(r'Project-Card__type">(.*?)</div>'), "funding": g(r'Tvl-Investors__value">(.*?)</span>'),
             "logo": (re.search(r'Project-Card__avt" data-src="([^"]+)"', c) or [None, None])[1],
-            "investors": list(dict.fromkeys(re.findall(r'data-tooltip-text="([^"]+)"', c)))[:6],
+            "investors": [v for v in dict.fromkeys(re.findall(r'data-tooltip-text="([^"]+)"', c)) if not re.search(r"traded on the market|token is", v, re.I)][:6],
         })
     # якщо розмітка секцій не знайшлася: на головній по 20 карток на секцію
     if rows and not sections:
@@ -282,6 +282,32 @@ def spot_prices():
         return {}
 
 
+# ---- фільтр якості: лише продажі, які варті уваги інвестора
+MAJOR_RX = re.compile(r"binance|bybit|\bokx\b|bitget|kucoin|\bgate\b|coinlist|\becho\b|sonar|legion|buidlpad|coinbase|kraken|metadao|"
+                      r"hyperliquid|upbit|bithumb|mexc|\bhtx\b|bingx|cookie launchpad|kaito", re.I)
+VC_RX = re.compile(r"a16z|6th man|6mv|anagram|susquehanna|andreessen|paradigm|polychain|binance labs|yzi labs|coinbase ventures|multicoin|pantera|sequoia|dragonfly|"
+                   r"framework|jump (crypto|trading)|galaxy|animoca|okx ventures|hack vc|delphi|electric capital|placeholder|variant|"
+                   r"spartan|hashed|founders fund|lightspeed|brevan howard|mechanism|robot ventures|1kx|blockchain capital|"
+                   r"dao5|nascent|haun|standard crypto|kraken ventures|bybit ventures|gsr|wintermute|amber group|circle ventures|"
+                   r"arrington|fenbushi|hashkey|ribbit|tiger global|consensys|digital currency group|dcg|maven 11|pantera|"
+                   r"sino global|foresight|bitget wallet|mirana|ethereal|nomad capital|cms holdings", re.I)
+
+
+def quality(it):
+    """(чи показувати, чому)"""
+    where = " ".join(str(it.get(k) or "") for k in ("platform", "sale", "via"))
+    major = bool(MAJOR_RX.search(where)) or it.get("via") == "KuCoin"
+    vcs = [v for v in it.get("investors") or [] if VC_RX.search(v)]
+    funding = money((it.get("funding") or "").replace(" ", "")) or 0
+    strong = major or bool(vcs) or funding >= 10e6
+    if not strong:
+        return False, "невідома платформа і немає сильних інвесторів"
+    if it["status"] in ("active", "upcoming") and not (it.get("start") and it.get("end")):
+        return False, "немає точних дат старту і дедлайну"
+    why = ("великий майданчик" if major else "") or (f"інвестори: {', '.join(vcs[:3])}" if vcs else f"залучено {it.get('funding')}")
+    return True, why
+
+
 def tidy_desc(desc, name, ticker):
     if not desc:
         return None
@@ -461,6 +487,17 @@ def main():
         # токен ще на премаркеті і без споту — значить, лістингу ще не було
         if it["premarket"] and not spot and (it.get("listing") or {}).get("state") == "done":
             it["listing"]["state"] = None
+
+    # фільтр якості: сумнівні продажі прибираємо зовсім
+    kept = []
+    for it in items:
+        ok, why = quality(it)
+        if ok:
+            it["why"] = why
+            kept.append(it)
+        else:
+            print(f"  відкинуто {it['name']} ({it['sale']}): {why}")
+    items = kept
 
     # завершені: лише за останні 45 днів
     items = [it for it in items if it["status"] != "ended" or (it.get("end") and datetime.fromisoformat(it["end"]) > NOW - timedelta(days=45))]
