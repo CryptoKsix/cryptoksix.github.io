@@ -424,3 +424,69 @@ def extract_payouts(text: str, end, published):
         if k not in best or dt > best[k][0]:
             best[k] = (dt, approx)
     return [(k, v[0], v[1]) for k, v in best.items()]
+
+# ---------- Дохідність (APR/APY) для Earn / стейкінгу ----------
+
+RE_PCT = re.compile(r"(?<![\d.])(\d{1,3}(?:\.\d{1,2})?)\s?%")
+RE_APR = re.compile(r"\b(APR|APY)\b", re.I)
+PCT_SKIP = re.compile(r"fee|discount|cashback|cash back|rebate|commission|off\b|bonus share|probability|ratio|"
+                      r"tax|slippage|liquidat|margin|leverage|price|drop|chance", re.I)
+
+
+def extract_apr(title: str, text: str):
+    """Дохідність: {'min','max','kind','why','lines'} або None."""
+    text = text or ""
+    lines = [l.strip() for l in text.split("\n") if l.strip()][:500]
+    vals, ctx, kind = [], [], None
+
+    def take(line, weight_ok=True):
+        nonlocal kind
+        if PCT_SKIP.search(line) and not RE_APR.search(line):
+            return
+        for m in RE_PCT.finditer(line):
+            v = float(m.group(1))
+            if 0.1 <= v <= 500:
+                vals.append(v)
+        k = RE_APR.search(line)
+        if k:
+            kind = kind or k.group(1).upper()
+
+    if RE_APR.search(title) and RE_PCT.search(title):
+        take(title)
+    for i, line in enumerate(lines):
+        if RE_APR.search(line):
+            if RE_PCT.search(line):
+                take(line)
+                if len(ctx) < 4 and len(line) < 220:
+                    ctx.append(line)
+            elif len(line) < 60:  # заголовок колонки таблиці: дивимося наступні рядки
+                for nxt in lines[i + 1:i + 30]:
+                    if len(nxt) < 30 and RE_PCT.search(nxt):
+                        take(nxt)
+                    elif len(nxt) > 120:
+                        break
+    if not vals:
+        return None
+    lo, hi = min(vals), max(vals)
+    t = (title + " " + text[:4000]).lower()
+    why = []
+    if re.search(r"tier|threshold|subscription amount|up to [\d,]+ (usdt|usdc)|first [\d,]+|amount", t):
+        why.append("залежить від суми внеску: підвищений відсоток діє лише на певну суму")
+    if re.search(r"new users?|newcomer", t):
+        why.append("підвищений відсоток для нових користувачів")
+    if re.search(r"locked (products?|savings|staking|earn)|\b\d+[- ]day (locked|term|product)", t):
+        why.append("залежить від строку блокування")
+    if re.search(r"variable|real-time|floating|estimated", t):
+        why.append("частина ставки плаваюча і може змінюватись")
+    if re.search(r"net deposit", t):
+        why.append("потрібен чистий депозит на біржу")
+    return {"min": lo, "max": hi, "kind": kind or "APR", "why": why[:3], "lines": ctx}
+
+
+def fmt_apr(a) -> str | None:
+    if not a:
+        return None
+    f = lambda v: (f"{v:.2f}".rstrip("0").rstrip("."))
+    if abs(a["max"] - a["min"]) < 0.01:
+        return f"{f(a['max'])}% {a['kind']}"
+    return f"від {f(a['min'])} до {f(a['max'])}% {a['kind']}"

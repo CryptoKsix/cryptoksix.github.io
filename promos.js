@@ -20,8 +20,8 @@
   const PAGE = 24;
   const st = { ex: "all", type: "all", sort: "new", q: "", ua: false, shown: PAGE, data: null };
   const UA = {
-    yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить, крім окупованих територій"],
-    likely: ["ok2", "UA ✓", "Обмежень для України в умовах не знайдено"], unknown: ["mid", "UA ?", "Біржа не уточнює регіони"],
+    yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить"],
+    likely: ["ok", "UA ✓", "Україна підходить"], unknown: ["mid", "UA ?", "Україна: не вказано"],
     no: ["bad", "UA ✗", "Україна не підходить"],
   };
 
@@ -100,7 +100,7 @@
 
   const uaBadge = it => {
     const u = UA[it.geo?.ua] || UA.unknown;
-    return `<span class="ua ${u[0]}" title="${esc(it.geo?.note || u[2])}"><b>${u[1]}</b> ${esc(u[2])}</span>`;
+    return `<span class="ua ${u[0]}" title="${esc(it.geo?.note || "")}"><b>${u[1]}</b> ${esc(u[2])}</span>`;
   };
   const geoBtn = it => `<button class="geo-btn" type="button" data-geo="${esc(it.id)}" aria-haspopup="dialog">Гео</button>`;
 
@@ -123,18 +123,43 @@
       <p class="gp-fine">Визначено автоматично з умов акції${g.generic ? ". Біржа також попереджає, що акція може бути доступна не в усіх країнах" : ""}. Перед участю звір умови на сторінці акції.</p>`;
     pop.hidden = false;
   };
+  const pinGeo = on => pop.classList.toggle("pinned", on);
   const hideGeo = () => { pop.hidden = true; };
-  root.addEventListener("mouseover", e => { const b = e.target.closest(".geo-btn"); if (b && matchMedia("(hover:hover)").matches) showGeo(b.dataset.geo); });
-  root.addEventListener("mouseout", e => { const b = e.target.closest(".geo-btn"); if (b && !b.contains(e.relatedTarget) && matchMedia("(hover:hover)").matches) hideGeo(); });
+  const hover = () => matchMedia("(hover:hover)").matches;
+  root.addEventListener("mouseover", e => {
+    const b = e.target.closest(".geo-btn"); if (b && hover()) { pinGeo(false); showGeo(b.dataset.geo); }
+    const a = e.target.closest("[data-apr]"); if (a) showTip(a);
+  });
+  root.addEventListener("mouseout", e => {
+    const b = e.target.closest(".geo-btn"); if (b && !b.contains(e.relatedTarget) && hover() && !pop.classList.contains("pinned")) hideGeo();
+    const a = e.target.closest("[data-apr]"); if (a && !a.contains(e.relatedTarget)) hideTip();
+  });
   root.addEventListener("focusin", e => { const b = e.target.closest(".geo-btn"); if (b) showGeo(b.dataset.geo); });
   root.addEventListener("focusout", e => { if (e.target.closest(".geo-btn")) hideGeo(); });
   document.addEventListener("click", e => {
     const b = e.target.closest(".geo-btn");
-    if (b) { if (pop.hidden || !matchMedia("(hover:hover)").matches) showGeo(b.dataset.geo); return; }
-    if (!e.target.closest(".geo-pop")) hideGeo();
+    if (b) { showGeo(b.dataset.geo); pinGeo(true); return; }
+    const a = e.target.closest("[data-apr]"); if (a) { showTip(a); return; }
+    if (!e.target.closest(".geo-pop")) { hideGeo(); pinGeo(false); }
+    hideTip();
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") hideGeo(); });
   addEventListener("hashchange", hideGeo);
+
+  const tip = document.createElement("div");
+  tip.className = "apr-tip"; tip.hidden = true; document.body.appendChild(tip);
+  const showTip = el => {
+    const it = st.data.items.find(x => x.id === el.dataset.apr); const a = it && it.apr; if (!a) return;
+    tip.innerHTML = `<b>${esc(a.label)}</b>${a.why && a.why.length ? `<ul>${a.why.map(w => `<li>${esc(w[0].toUpperCase() + w.slice(1))}</li>`).join("")}</ul>` : "<p>Деталі ставки дивись в умовах акції.</p>"}${a.lines && a.lines[0] ? `<q lang="en">${esc(a.lines[0])}</q>` : ""}`;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = Math.min(320, innerWidth - 24);
+    tip.style.width = w + "px";
+    tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left)) + "px";
+    const h = tip.offsetHeight;
+    tip.style.top = (r.top > h + 16 ? r.top - h - 8 : r.bottom + 8) + "px";
+  };
+  const hideTip = () => { tip.hidden = true; };
+  addEventListener("scroll", hideTip, { passive: true });
 
   const card = it => {
     const [tName, tCol, tIc] = TYPES[it.type] || TYPES.other;
@@ -146,18 +171,23 @@
       ? `<div class="pc-fact soon"><b>Старт · через ${esc(left(it.start))}</b><span>${esc(fmt.format(st0))}</span></div>`
       : `<div class="pc-fact"><b>Старт</b><span>${st0 ? esc(fmt.format(st0)) : "вже триває"}</span></div>`;
     const dlHtml = dl
-      ? `<div class="pc-fact ${it.status === "ending" ? "hot" : ""}" title="${esc(fmt.format(new Date(dl)))}"><b>Дедлайн · ${esc(left(dl))}</b><span>до ${esc(fmt.format(new Date(dl)))}</span></div>`
+      ? `<div class="pc-fact ${it.status === "ending" ? "hot" : ""}"><b>Дедлайн · ${esc(left(dl))}</b><span>до ${esc(fmt.format(new Date(dl)))}</span></div>`
       : `<div class="pc-fact"><b>Дедлайн</b><span>не вказано</span></div>`;
-    const prize = it.prize ? `<div class="pc-fact wide"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}${it.prize_usd_fmt ? ` <small class="usd in" title="За курсом на момент оновлення">(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</span></div>` : "";
+    const apr = it.apr && it.apr.label;
+    let info = "";
+    if (apr && (it.type === "earn" || !it.prize))
+      info = `<div class="pc-info apr" data-apr="${esc(it.id)}" tabindex="0"><b>Дохідність ⓘ</b><span>${esc(apr)}</span></div>`;
+    else if (it.prize)
+      info = `<div class="pc-info"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}</span>${it.prize_usd_fmt ? `<small>(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</div>`;
     return `<article class="pc">
       <div class="pc-top"><span class="pc-ex">${logo(it.exchange)}${esc(it.exchange)}</span>${isNew ? '<span class="pc-new">Нове</span>' : ""}</div>
       <span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>
       <h3>${esc(it.title)}</h3>
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
-      <div class="pc-facts">${prize}${startHtml}${dlHtml}</div>
+      <div class="pc-facts">${startHtml}${dlHtml}</div>
       ${it.payout ? `<div class="pc-pay">Виплата нагород: <b>${it.payout_approx ? "орієнтовно " : ""}до ${esc(fmtDay.format(new Date(it.payout)))}</b></div>` : ""}
-      <div class="pc-go"><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a>${geoBtn(it)}</div>
+      <div class="pc-go ${info ? "" : "noinfo"}">${info}<a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a>${geoBtn(it)}</div>
       <div class="pc-foot">${uaBadge(it)}<small>${it.via === "telegram" ? "з Telegram біржі" : "Опубліковано " + esc(fmtDay.format(new Date(it.published)))}</small></div>
     </article>`;
   };

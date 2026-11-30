@@ -76,3 +76,31 @@
 .gp-head .logo{display:grid!important;place-items:center;flex:none;line-height:1}
 .pc-fact.wide{grid-column:1/-1}.pc-fact small.usd.in{display:inline;font-size:12.5px;margin:0}
 .pc-foot{flex-wrap:wrap;row-gap:4px}.pc-foot small{margin-left:auto}
+
+/* Компактна картка */
+.pc{padding:16px 16px 14px;gap:9px}
+.pc h3{font-size:16px}
+.pc .sum{font-size:14px;line-height:1.45}
+.pc .ex-txt{font-size:12.5px}
+.pc-facts{grid-template-columns:1fr 1fr;gap:6px;margin-top:0}
+.pc-fact{padding:7px 10px}
+.pc-fact b{font-size:10.5px}
+.pc-fact span{font-size:13.5px}
+.pc-go{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:stretch;margin-top:2px}
+.pc-go.noinfo{grid-template-columns:auto auto;justify-content:start}
+.pc-go .pill{height:auto;min-height:44px;padding:0 14px;font-size:13.5px;justify-content:center}
+.geo-btn{height:auto;min-height:44px;margin:0;padding:0 14px;font-size:13.5px}
+.pc-info{background:var(--soft);border-radius:12px;padding:6px 10px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.pc-info b{font-size:10.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.pc-info span{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-info small{font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.pc-info.apr{cursor:help;background:color-mix(in srgb,#b69cff 18%,transparent);outline:1px solid color-mix(in srgb,#b69cff 45%,transparent)}
+.pc-info.apr span{color:#d6c8ff;white-space:normal}
+.pc-foot{padding-top:8px}
+.geo-pop:not(.pinned){pointer-events:none}
+.apr-tip{position:fixed;z-index:85;background:#151821;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;box-shadow:0 20px 50px rgba(0,0,0,.55);pointer-events:none;font-size:13.5px}
+.apr-tip b{display:block;font:800 15px Unbounded,sans-serif;color:#d6c8ff;margin-bottom:6px}
+.apr-tip ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.apr-tip p{margin:0;color:var(--mute)}
+.apr-tip q{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+@media(max-width:420px){.pc-go{grid-template-columns:1fr 1fr}.pc-info{grid-column:1/-1}}
