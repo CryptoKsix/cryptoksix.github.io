@@ -10,8 +10,12 @@
   const API = "https://abacus.jasoncameron.dev", NS = "cryptoksix-github-io", KEY = "visits";
   let fresh = false;
   try { fresh = !sessionStorage.getItem("ck_visit"); if (fresh) sessionStorage.setItem("ck_visit", "1"); } catch (e) { fresh = false; }
-  fetch(`${API}/${fresh ? "hit" : "get"}/${NS}/${KEY}`)
-    .then(r => r.ok ? r.json() : fetch(`${API}/hit/${NS}/${KEY}`).then(x => x.json()))
-    .then(d => { if (d && d.value != null) el.querySelector("b").textContent = Number(d.value).toLocaleString("uk-UA"); else el.remove(); })
-    .catch(() => el.remove());
+  const b = el.querySelector("b");
+  const show = d => { if (d && d.value != null) { b.textContent = Number(d.value).toLocaleString("uk-UA"); return true; } return false; };
+  const get = path => fetch(`${API}/${path}/${NS}/${KEY}`, { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  // око видно завжди; якщо сервіс недоступний (наприклад, блокувальник реклами), показуємо «—»
+  get(fresh ? "hit" : "get")
+    .catch(() => get("hit"))
+    .then(d => { if (!show(d)) b.textContent = "—"; })
+    .catch(() => { b.textContent = "—"; el.title = "Лічильник тимчасово недоступний"; });
 })();
