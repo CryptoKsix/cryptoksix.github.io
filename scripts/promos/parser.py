@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from geo import extract_geo  # noqa: E402
 from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
                       extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
@@ -143,7 +144,7 @@ def main():
         if c:
             r.setdefault("text", c.get("text", ""))
             continue
-        if r.get("end") or r.get("text") or r.get("no_detail"):
+        if r.get("text") or r.get("no_detail"):
             continue
         detail = SOURCES[r["exchange"]][1]
         if detail:
@@ -211,6 +212,7 @@ def main():
             "deadline": iso(end),
             "published": iso(r["published"]),
             "url": r["url"],
+            "geo": extract_geo(r["title"], text, r["url"]),
             "payout": iso(payout[0]) if payout else None,
             "payout_approx": bool(payout and payout[1]),
             "winners": iso(winners[0]) if winners else None,

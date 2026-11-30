@@ -18,7 +18,12 @@
     other: ["Акція", "#9aa0ad", "📣"],
   };
   const PAGE = 24;
-  const st = { ex: "all", type: "all", sort: "new", q: "", shown: PAGE, data: null };
+  const st = { ex: "all", type: "all", sort: "new", q: "", ua: false, shown: PAGE, data: null };
+  const UA = {
+    yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить, крім окупованих територій"],
+    likely: ["ok2", "UA ✓", "Обмежень для України в умовах не знайдено"], unknown: ["mid", "UA ?", "Біржа не уточнює регіони"],
+    no: ["bad", "UA ✗", "Україна не підходить"],
+  };
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => "&#" + m.charCodeAt(0) + ";");
   const fmt = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -45,6 +50,7 @@
       <div class="pr-row">
         <div class="pr-row scroll" id="prType"></div>
         <div class="pr-tools">
+          <button class="chip" id="prUa" aria-pressed="false" title="Показати лише акції, де Україна підходить">UA ✓ Тільки для України</button>
           <input id="prQ" type="search" placeholder="Пошук акції" autocomplete="off" aria-label="Пошук акції">
           <select id="prSort" aria-label="Сортування">
             <option value="new">Спершу нові</option>
@@ -73,6 +79,7 @@
     let a = st.data.items.filter(it =>
       (st.ex === "all" || it.exchange === st.ex) &&
       (st.type === "all" || it.type === st.type) &&
+      (!st.ua || ["yes", "partial", "likely"].includes(it.geo?.ua)) &&
       (!q || (it.title + " " + it.exchange + " " + it.summary + " " + (it.excerpt || "")).toLowerCase().includes(q)));
     if (st.sort === "deadline") a = a.slice().sort((x, y) => (x.deadline ? +new Date(x.deadline) : 9e15) - (y.deadline ? +new Date(y.deadline) : 9e15));
     else if (st.sort === "prize") a = a.slice().sort((x, y) => prizeValue(y.prize, y.prize_usd) - prizeValue(x.prize, x.prize_usd));
@@ -90,6 +97,44 @@
     $("#prType").innerHTML = `<button class="chip ${st.type === "all" ? "on" : ""}" data-type="all">Усі типи</button>` +
       Object.keys(TYPES).filter(tcount).map(t => `<button class="chip ${st.type === t ? "on" : ""}" data-type="${t}">${TYPES[t][2]} ${TYPES[t][0]} <small>${tcount(t)}</small></button>`).join("");
   };
+
+  const uaBadge = it => {
+    const u = UA[it.geo?.ua] || UA.unknown;
+    return `<span class="ua ${u[0]}" title="${esc(it.geo?.note || u[2])}"><b>${u[1]}</b> ${esc(u[2])}</span>`;
+  };
+  const geoBtn = it => `<button class="geo-btn" type="button" data-geo="${esc(it.id)}" aria-haspopup="dialog">Гео</button>`;
+
+  // віконце «Гео»: з'являється поверх сторінки, поки курсор на кнопці (на телефоні — по натисканню)
+  const pop = document.createElement("div");
+  pop.className = "geo-pop"; pop.setAttribute("role", "dialog"); pop.hidden = true;
+  document.body.appendChild(pop);
+  const showGeo = id => {
+    const it = st.data.items.find(x => x.id === id); if (!it) return;
+    const g = it.geo || {}, u = UA[g.ua] || UA.unknown;
+    const list = (arr) => arr && arr.length ? `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+    pop.innerHTML = `
+      <div class="gp-head">${logo(it.exchange)}<div><b>${esc(it.exchange)}</b><span>${esc(it.title)}</span></div></div>
+      <div class="gp-ua ${u[0]}"><b>${u[1]}</b><div><strong>${esc(u[2])}</strong><span>${esc(g.note || "")}</span></div></div>
+      <div class="gp-cols">
+        <div><h5>Для кого акція</h5>${g.only && g.only.length ? list(g.only) : `<p>Усі регіони, де працює ${esc(it.exchange)}</p>`}</div>
+        <div><h5>Недоступно для</h5>${g.excluded && g.excluded.length ? list(g.excluded) : `<p>${g.only && g.only.length ? "Усіх інших регіонів" : "Окремого списку в умовах немає"}</p>`}</div>
+      </div>
+      ${g.quote ? `<blockquote lang="en">«${esc(g.quote)}»</blockquote>` : ""}
+      <p class="gp-fine">Визначено автоматично з умов акції${g.generic ? ". Біржа також попереджає, що акція може бути доступна не в усіх країнах" : ""}. Перед участю звір умови на сторінці акції.</p>`;
+    pop.hidden = false;
+  };
+  const hideGeo = () => { pop.hidden = true; };
+  root.addEventListener("mouseover", e => { const b = e.target.closest(".geo-btn"); if (b && matchMedia("(hover:hover)").matches) showGeo(b.dataset.geo); });
+  root.addEventListener("mouseout", e => { const b = e.target.closest(".geo-btn"); if (b && !b.contains(e.relatedTarget) && matchMedia("(hover:hover)").matches) hideGeo(); });
+  root.addEventListener("focusin", e => { const b = e.target.closest(".geo-btn"); if (b) showGeo(b.dataset.geo); });
+  root.addEventListener("focusout", e => { if (e.target.closest(".geo-btn")) hideGeo(); });
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".geo-btn");
+    if (b) { if (pop.hidden || !matchMedia("(hover:hover)").matches) showGeo(b.dataset.geo); return; }
+    if (!e.target.closest(".geo-pop")) hideGeo();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideGeo(); });
+  addEventListener("hashchange", hideGeo);
 
   const card = it => {
     const [tName, tCol, tIc] = TYPES[it.type] || TYPES.other;
@@ -109,7 +154,8 @@
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
       <div class="pc-facts">${prize}${dlHtml}</div>
       ${it.payout ? `<div class="pc-pay">Виплата нагород: <b>${it.payout_approx ? "орієнтовно " : ""}до ${esc(fmtDay.format(new Date(it.payout)))}</b></div>` : ""}
-      <div class="pc-go"><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a><small>${it.via === "telegram" ? "з Telegram біржі" : esc(fmtDay.format(new Date(it.published)))}</small></div>
+      <div class="pc-go"><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a>${geoBtn(it)}</div>
+      <div class="pc-foot">${uaBadge(it)}<small>${it.via === "telegram" ? "з Telegram біржі" : "опубл. " + esc(fmtDay.format(new Date(it.published)))}</small></div>
     </article>`;
   };
 
@@ -132,7 +178,9 @@
     if (ex) { st.ex = ex.dataset.ex; st.type = "all"; st.shown = PAGE; render(); return; }
     const ty = e.target.closest("[data-type]");
     if (ty) { st.type = ty.dataset.type; st.shown = PAGE; render(); return; }
-    if (e.target.closest("#prMore")) { st.shown += PAGE; render(); }
+    if (e.target.closest("#prMore")) { st.shown += PAGE; render(); return; }
+    const ub = e.target.closest("#prUa");
+    if (ub) { st.ua = !st.ua; ub.classList.toggle("on", st.ua); ub.setAttribute("aria-pressed", st.ua); st.shown = PAGE; render(); }
   });
   root.addEventListener("input", e => {
     if (e.target.id === "prQ") { st.q = e.target.value; st.shown = PAGE; render(); }

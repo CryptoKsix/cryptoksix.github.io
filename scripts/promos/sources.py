@@ -141,6 +141,23 @@ def fetch_bybit():
                     tags=a.get("topics") or []))
     return out
 
+def detail_bybit(item):
+    s = http(item["url"])
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', s, re.S)
+    if m:  # повний текст статті лежить у JSON сторінки
+        try:
+            d = json.loads(m.group(1))["props"]["pageProps"]
+            art = d.get("articleEntity") or d.get("article") or {}
+            body = art.get("content") or art.get("body") or ""
+            if isinstance(body, dict):
+                body = json.dumps(body)
+            if body:
+                return html_to_text(body if "<" in body else body.replace("\\n", "\n"))
+        except Exception:  # noqa: BLE001
+            pass
+    m = re.search(r'(?s)<article[^>]*>(.*?)</article>', s)
+    return html_to_text(m.group(1) if m else s)
+
 # ---------------------------------------------------------------- Bitget
 # Розділ довідкового центру «Ongoing competitions and promotions».
 
@@ -302,7 +319,7 @@ def telegram(channel: str, exchange: str, prefer_domains=()):
 SOURCES = {
     "Binance": (fetch_binance, detail_binance),
     "OKX": (fetch_okx, detail_okx),
-    "Bybit": (fetch_bybit, None),
+    "Bybit": (fetch_bybit, detail_bybit),
     "Bitget": (fetch_bitget, detail_bitget),
     "KuCoin": (fetch_kucoin, detail_kucoin),
     "Gate": (fetch_gate, None),
