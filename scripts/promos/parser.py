@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import extract_geo  # noqa: E402
 from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
-                      extract_apr, fmt_apr, work_level, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
+                      extract_apr, fmt_apr, work_level, no_deposit, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
 
 UTC = timezone.utc
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -205,6 +205,7 @@ def main():
             "title": clean(r["title"], 180),
             "type": kind,
             "type_uk": TYPE_UK[kind],
+            "free": no_deposit(r["title"], text[:3000], kind),
             "summary": summary_uk(kind, r["title"], text, prize),
             "excerpt": clean(desc, 240),
             "prize": prize,
@@ -243,6 +244,8 @@ def main():
     out = [it for it in out if fresh(it)]
     for it in out:
         it["work"] = work_level(it)
+        if "free" not in it:
+            it["free"] = no_deposit(it["title"], it.get("excerpt", ""), it["type"])
     for it in out:
         st, dl = parse_iso(it.get("start")), parse_iso(it.get("deadline"))
         it["status"] = ("upcoming" if st and st > now else
@@ -273,6 +276,12 @@ def main():
         for s in d.get("sources", {}).values():
             s.pop("checked", None)
         return d
+
+    # маленький файл-«пульс»: коли парсер перевіряв біржі востаннє (для лічильника на сайті)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(os.path.join(os.path.dirname(OUT), "status.json"), "w", encoding="utf-8") as f:
+        json.dump({"checked": iso(now), "every_min": 30, "count": len(out),
+                   "ok": sum(1 for v in status.values() if v.get("ok")), "total": len(status)}, f, ensure_ascii=False)
 
     prev_gen = parse_iso(prev.get("generated"))
     prev_cal = load(CAL, {}).get("events")

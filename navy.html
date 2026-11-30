@@ -6,8 +6,8 @@
 <link rel="icon" href="logo.png">
 <meta property="og:image" content="logo.png">
 <title>CryptoKsix, темно-синій</title>
-<link rel="stylesheet" href="promos.css?v=202611301432">
-<link rel="stylesheet" href="calendar.css?v=202611301432">
+<link rel="stylesheet" href="promos.css?v=202611301447">
+<link rel="stylesheet" href="calendar.css?v=202611301447">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: дружній і яскравий, як світанок, без зайвого тексту
@@ -143,18 +143,26 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   .fc{width:84%}
 }
 .card .ic svg{stroke:#0b0b0b}@media(prefers-reduced-motion:reduce){.lg,.fc,.sun,.sun::after,.page{animation:none}}
+
+/* шапка: яскравіше меню, два рядки для довгого пункту, Telegram під ніком */
+header nav a{color:#e8ebf2;font-weight:700}
+header nav a:hover,header nav a.on{color:#fff}
+header nav a.two{font-size:13.5px;line-height:1.15;padding:6px 12px;text-align:left;display:flex;align-items:center}
+.nick .nk{display:flex;flex-direction:column;line-height:1.05}
+.nick .nk small{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:700 11.5px Manrope,sans-serif;color:#2aabee;letter-spacing:.02em}
+.nick .nk small svg{width:13px;height:13px;fill:#2aabee}
+.nick:hover .nk small{color:#5cc3f5}
 </style>
 </head>
 <body>
 <div id="loader"><div class="ld"><img class="lg" src="logo.png" alt="" width="120" height="120"><b>CryptoKsix</b><small>Завантаження <span id="pct">0</span>%</small></div></div>
 
-<div class="promo"><a href="#bonus">Виводні $ за реєстрацію по моєму посиланню →</a></div>
 <header>
   <div class="top">
-    <a class="nick" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener" title="Мій Telegram-канал"><img src="logo.png" alt="Логотип CryptoKsix" width="44" height="44">CryptoKsix</a>
+    <a class="nick" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener" title="Мій Telegram-канал"><img src="logo.png" alt="Логотип CryptoKsix" width="44" height="44"><span class="nk"><b>CryptoKsix</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.6-1.4zM9.9 14.6l-.4 4-1.6-5 9.8-6.2-7.8 7.2z"/></svg>Telegram</small></span></a>
     <nav id="nav">
       <a href="#home" class="homebtn" aria-label="Головна" title="Головна"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
-      <a href="#bonus">Виводні $ за реєстрацію</a>
+      <a href="#bonus" class="two">Виводні $<br>за реєстрацію</a>
       <a href="#abuse">Абуз</a>
       <a href="#cards">Криптокарти</a>
       <a href="#promo">Промки</a>
@@ -163,7 +171,6 @@ h2{font-size:clamp(28px,3.6vw,44px)}
     </nav>
     <div class="right">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Пошук" autocomplete="off"><div class="results" id="results"></div></label>
-      <a class="pill" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">Telegram</a>
     </div>
   </div>
 </header>
@@ -215,6 +222,11 @@ h2{font-size:clamp(28px,3.6vw,44px)}
     <div class="ph"><div><h2>Промки</h2><p class="sub">Свіжі акції бірж для ворку: аірдропи, Candybomb, квізи, завдання для нових і турніри з невеликим порогом входу. Решта акцій за кнопкою «Показати все». Оновлюється автоматично кожні 30 хвилин.</p></div><div class="pr-meta" id="promoUpdated"></div></div>
     <div id="promoFeed"></div>
   </section>
+
+  <section class="page" id="p-ico">
+    <div class="ph"><div><h2>ICO</h2><p class="sub">Публічні продажі токенів: ICO, IDO, IEO, лаунчпади бірж. Коротко про головне для інвестора: дати, платформа, скільки збирають, ціна і оцінка, вестинг. Натисни на картку, щоб побачити більше. Оновлюється автоматично.</p></div><div class="pr-meta" id="icoUpdated"></div></div>
+    <div id="icoFeed"></div>
+  </section>
 </main>
 <div class="toast" id="toast"></div>
 <div style="position:fixed;right:14px;bottom:14px;z-index:30;display:flex;gap:4px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px;font-size:13px;font-weight:700"><a href="index.html" style="padding:6px 12px;border-radius:99px;text-decoration:none;">Чорний</a><a href="navy.html" style="padding:6px 12px;border-radius:99px;text-decoration:none;background:#fff;color:#000">Темно-синій</a></div>
@@ -243,7 +255,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   $("resGrid").innerHTML=cards(RES,"Відкрити");
   $("guideGrid").innerHTML=cards(GUIDES,"Читати");
 
-  const PAGES=["home","bonus","abuse","cards","promo","calendar","guides"];
+  const PAGES=["home","bonus","abuse","cards","promo","calendar","ico","guides"];
   let pendingEx=null;
   const show=()=>{
     const h=location.hash.slice(1);const id=PAGES.includes(h)?h:"home";
@@ -279,7 +291,8 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*8));$("pct").textContent=p;if(p>=100){clearInterval(t);setTimeout(()=>$("loader").classList.add("done"),300)}},60);
 }
 </script>
-<script src="promos.js?v=202611301432" defer></script>
-<script src="calendar.js?v=202611301432" defer></script>
+<script src="promos.js?v=202611301447" defer></script>
+<script src="pulse.js?v=202611301447" defer></script>
+<script src="calendar.js?v=202611301447" defer></script>
 </body>
 </html>
