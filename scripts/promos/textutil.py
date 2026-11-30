@@ -1,0 +1,317 @@
+"""Розбір тексту: очищення HTML, пошук дат і дедлайнів, призового фонду, типу акції."""
+import html as _html
+import re
+from datetime import datetime, timedelta, timezone
+
+UTC = timezone.utc
+
+# ---------- HTML -> текст ----------
+
+def html_to_text(s: str) -> str:
+    if not s:
+        return ""
+    s = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", s)
+    s = re.sub(r"(?is)<!--.*?-->", " ", s)
+    s = re.sub(r"(?i)<br\s*/?>|</(p|li|h\d|tr|div|section|td|th)>", "\n", s)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = _html.unescape(s).replace("\xa0", " ").replace("​", "")
+    s = re.sub(r"[ \t]+", " ", s)
+    s = re.sub(r" *\n *", "\n", s)
+    return re.sub(r"\n{2,}", "\n", s).strip()
+
+
+def clean(s: str, limit: int = 0) -> str:
+    s = re.sub(r"\s+", " ", _html.unescape(s or "")).strip()
+    if limit and len(s) > limit:
+        s = s[: limit - 1].rsplit(" ", 1)[0].rstrip(",.;:—-") + "…"
+    return s
+
+# ---------- Дати ----------
+
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+MON = r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
+TIME = r"(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(AM|PM|am|pm)?"
+
+RE_ISO = re.compile(r"(?<!\d)(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T,]+(\d{1,2}):(\d{2})(?::\d{2})?)?")
+RE_MDY = re.compile(MON + r"\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(20\d{2}))?", re.I)
+RE_DMY = re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+" + MON + r"(?:,?\s*(20\d{2}))?", re.I)
+RE_TZ = re.compile(r"\(?\s*(?:UTC|GMT)\s*([+-]\s*\d{1,2})?(?::?(\d{2}))?\s*\)?", re.I)
+RE_TIME_NEAR = re.compile(r"(?<![\d.])(\d{1,2})(?::(\d{2}))(?::\d{2})?\s*(AM|PM|am|pm)?|(?<![\d.:])(\d{1,2})\s*(AM|PM|am|pm)\b")
+
+
+def _tz_offset(line: str) -> timedelta:
+    m = RE_TZ.search(line)
+    if not m or not m.group(1):
+        return timedelta(0)
+    h = int(m.group(1).replace(" ", ""))
+    mins = int(m.group(2) or 0) * (1 if h >= 0 else -1)
+    return timedelta(hours=h, minutes=mins)
+
+
+def _hm(h, mi, ampm):
+    h = int(h)
+    mi = int(mi or 0)
+    if ampm:
+        ampm = ampm.lower()
+        if ampm == "pm" and h < 12:
+            h += 12
+        if ampm == "am" and h == 12:
+            h = 0
+    if h > 23 or mi > 59:
+        return None
+    return h, mi
+
+
+def find_dates(line: str, ref: datetime):
+    """Повертає список (datetime UTC, має_час) у порядку появи в рядку."""
+    out = []
+    off = _tz_offset(line)
+    taken = []
+
+    def add(pos_end, y, mo, d, hm, pos_start):
+        try:
+            dt = datetime(y, mo, d, *(hm or (0, 0)), tzinfo=UTC) - off
+        except ValueError:
+            return
+        taken.append((pos_start, pos_end))
+        out.append((pos_start, dt, bool(hm)))
+
+    for m in RE_ISO.finditer(line):
+        hm = _hm(m.group(4), m.group(5), None) if m.group(4) else None
+        if not hm:
+            hm = _time_around(line, m.start(), m.end())
+        add(m.end(), int(m.group(1)), int(m.group(2)), int(m.group(3)), hm, m.start())
+
+    def overlaps(a, b):
+        return any(not (b <= s or a >= e) for s, e in taken)
+
+    for rx, order in ((RE_MDY, "mdy"), (RE_DMY, "dmy")):
+        for m in rx.finditer(line):
+            if overlaps(m.start(), m.end()):
+                continue
+            if order == "mdy":
+                mo, d, y = m.group(1), m.group(2), m.group(3)
+            else:
+                d, mo, y = m.group(1), m.group(2), m.group(3)
+            mo = MONTHS.get(mo[:3].lower())
+            d = int(d)
+            if not mo or not 1 <= d <= 31:
+                continue
+            if y:
+                y = int(y)
+            else:  # рік не вказаний: найближчий до дати публікації
+                y = ref.year
+                try:
+                    if datetime(y, mo, d, tzinfo=UTC) < ref - timedelta(days=60):
+                        y += 1
+                except ValueError:
+                    continue
+            hm = _time_around(line, m.start(), m.end())
+            add(m.end(), y, mo, d, hm, m.start())
+    out.sort(key=lambda x: x[0])
+    return [(dt, has_t) for _, dt, has_t in out]
+
+
+def _time_around(line, s, e):
+    after = line[e:e + 16]
+    before = line[max(0, s - 16):s]
+    for chunk in (after, before):
+        m = RE_TIME_NEAR.search(chunk)
+        if m:
+            if m.group(1):
+                hm = _hm(m.group(1), m.group(2), m.group(3))
+            else:
+                hm = _hm(m.group(4), 0, m.group(5))
+            if hm:
+                return hm
+    return None
+
+
+PERIOD_KW = re.compile(
+    r"(promotion|activity|campaign|event|competition|tournament|task|subscription|trading|staking|registration|airdrop|claim)?\s*"
+    r"(period|duration|time\s*frame|timeline|dates?|time)\s*[:：]|"
+    r"\b(ends?|ending|until|deadline|valid until|available until|through|runs? (?:from|until))\b", re.I)
+SKIP_KW = re.compile(r"(distribut|credited|airdropp?ed to|snapshot|listing time|opening time|deposit opens|withdrawals? open|"
+                     r"review|within \w+ (days|weeks)|after the (campaign|promotion|event) ends)", re.I)
+
+
+def extract_period(text: str, published: datetime):
+    """Шукає період акції у тексті. Повертає (start, end) у UTC або (None, None)."""
+    if not text:
+        return None, None
+    ends, starts = [], []
+    lines = [l for l in text.split("\n") if l.strip()]
+    for i, line in enumerate(lines[:400]):
+        if not PERIOD_KW.search(line) or SKIP_KW.search(line):
+            continue
+        chunk = line if len(line) > 25 else line + " " + " ".join(lines[i + 1:i + 3])
+        ds = find_dates(chunk, published)
+        if not ds:
+            continue
+        if len(ds) >= 2:
+            starts.append(ds[0])
+            ends.append(ds[-1])
+        elif re.search(r"\b(ends?|until|deadline|through|by)\b", chunk, re.I):
+            ends.append(ds[0])
+        else:
+            starts.append(ds[0])
+    lo = published - timedelta(days=30)
+    hi = published + timedelta(days=400)
+    ends = [e for e in ends if lo <= e[0] <= hi]
+    starts = [s for s in starts if lo <= s[0] <= hi]
+    end = None
+    if ends:
+        dt, has_t = max(ends, key=lambda x: x[0])
+        end = dt if has_t else dt + timedelta(hours=23, minutes=59)
+    start = min(starts, key=lambda x: x[0])[0] if starts else None
+    if start and end and start > end:
+        start = None
+    return start, end
+
+# ---------- Призовий фонд ----------
+
+NUM = r"(\d{1,3}(?:[,\s]\d{3})+|\d+(?:\.\d+)?)\s*(K|M|million|thousand)?"
+RE_PRIZE_USD = re.compile(r"\$\s?" + NUM, re.I)
+RE_PRIZE_TOKEN = re.compile(NUM + r"\s+(?:worth of\s+|in\s+)?([A-Z][A-Z0-9]{1,9})\b")
+SKIP_TOKENS = {"UTC", "GMT", "AM", "PM", "APR", "APY", "VIP", "KYC", "API", "P2P", "NFT", "AI", "ID", "PDT", "EST", "HKT", "SGT"}
+
+
+def _num(n, mult):
+    v = float(re.sub(r"[,\s]", "", n))
+    if mult:
+        m = mult.lower()
+        v *= 1_000 if m in ("k", "thousand") else 1_000_000
+    return v
+
+
+def fmt_num(v: float) -> str:
+    if v >= 1_000_000 and v % 100_000 == 0:
+        s = f"{v / 1_000_000:.1f}".rstrip("0").rstrip(".")
+        return f"{s} млн"
+    return f"{int(v):,}".replace(",", " ") if v == int(v) else f"{v:,.2f}".replace(",", " ")
+
+
+def extract_prize(title: str, text: str = ""):
+    """Найбільша сума з заголовка (або з першого абзацу тексту)."""
+    for src in (title, (text or "")[:1200]):
+        best = None
+        for m in RE_PRIZE_USD.finditer(src):
+            v = _num(m.group(1), m.group(2))
+            if v >= 100 and (not best or v > best[0]):
+                best = (v, "$")
+        if best:
+            return f"{fmt_num(best[0])} $"
+        for m in RE_PRIZE_TOKEN.finditer(src):
+            tok = m.group(3)
+            if tok in SKIP_TOKENS:
+                continue
+            v = _num(m.group(1), m.group(2))
+            if v >= 10 and (not best or (tok in ("USDT", "USDC") and best[1] not in ("USDT", "USDC")) or v > best[0]):
+                best = (v, tok)
+        if best:
+            return f"{fmt_num(best[0])} {best[1]}"
+    return None
+
+# ---------- Тип акції ----------
+
+# (тип, сильні ознаки, слабкі ознаки). Заголовок важить утричі більше за текст.
+TYPES = [
+    ("rewards", r"\b(winners?|results?)\b.*\b(announce|list|are out)|rewards? (have|has) been|have been distributed|distribution (is )?complete|reward distribution|announcement of (the )?winners|winners? list", None),
+    ("competition", r"competition|tournament|championship|leaderboard|showdown|\bleague\b|battle|\barena\b|trading challenge|challenge round|wsot|trading festival", r"\brace\b|\bpk\b|\brank"),
+    ("airdrop", r"airdrop|candy ?bomb|launchpool|hodler|megadrop|launchpad|giveaway|\bclaim\b|lucky draw|mystery box|red packet|jumpstart|poolx", r"voucher|\bdrop\b|trade to (share|earn|win)|share (up to )?\$?\d|split|prize pool|booster"),
+    ("quiz", r"quiz|word of the day|learn (&|and) earn|\bquest\b|check-?in|puzzle", r"\btasks?\b|\bguess\b"),
+    ("earn", r"\bapr\b|\bapy\b|staking|savings|dual investment|\bvault\b", r"\bearn\b|\bstake\b|yield|lending|wealth"),
+    ("newuser", r"new users?|newcomer|first deposit|welcome (bonus|gift)", None),
+    ("referral", r"invite|referral|refer (a )?friend", None),
+    ("cashback", r"cashback|cash back|fee (discount|rebate)|zero[- ]fee|0 fee|rebate", None),
+]
+TYPES = [(k, re.compile(a, re.I), re.compile(b, re.I) if b else None) for k, a, b in TYPES]
+
+
+def classify(title: str, text: str = "") -> str:
+    head = (text or "")[:800]
+    if TYPES[0][1].search(title):
+        return "rewards"
+    best, best_score = "other", 0
+    for i, (key, strong, weak) in enumerate(TYPES[1:]):
+        score = 0
+        if strong.search(title):
+            score += 6
+        elif weak and weak.search(title):
+            score += 2
+        if strong.search(head):
+            score += 3
+        elif weak and weak.search(head):
+            score += 1
+        if score > best_score:
+            best, best_score = key, score
+    return best
+
+
+PROMO_RX = re.compile(
+    r"campaign|promo|competition|tournament|airdrop|giveaway|reward|prize|\bwin\b|bonus|cashback|\bapr\b|\bapy\b|"
+    r"quiz|claim|voucher|share (up to )?\$?\d|launchpool|jumpstart|challenge|festival|carnival|lucky|pool|"
+    r"leaderboard|candybomb|megadrop|hodler|\bearn\b|giveaway|gift|\bdraw\b|showdown|arena", re.I)
+NOT_PROMO_RX = re.compile(
+    r"delist|maintenance|suspen|will list\b|lists? |listing of|dividend|api (update|change)|migration|upgrade|removal|"
+    r"notice of|adjust|contract swap|network|hard ?fork|rebrand|terminat|discontinu|wallet support|"
+    r"winners?\b|results?\b|distribution|careers?|openings", re.I)
+
+
+def looks_like_promo(title: str, text: str = "") -> bool:
+    t = title + " " + (text or "")[:300]
+    return bool(PROMO_RX.search(t)) and not NOT_PROMO_RX.search(title)
+
+# ---------- Короткий опис українською ----------
+
+TYPE_UK = {
+    "competition": "Торговий турнір",
+    "airdrop": "Аірдроп / клейм",
+    "rewards": "Нагороди нараховано",
+    "earn": "Earn / стейкінг",
+    "quiz": "Квіз / завдання",
+    "newuser": "Для нових користувачів",
+    "referral": "Запроси друга",
+    "cashback": "Кешбек / знижка",
+    "other": "Акція",
+}
+
+WHAT_UK = {
+    "competition": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком.",
+    "airdrop": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
+    "rewards": "Біржа підбила підсумки акції: перевір акаунт, нагороди вже нараховані або нараховуються.",
+    "earn": "Поклади монети в Earn або стейкінг і отримуй підвищений відсоток.",
+    "quiz": "Пройди квіз або прості завдання й отримай нагороду.",
+    "newuser": "Бонус для нових користувачів: зареєструйся, пройди KYC і виконай умови.",
+    "referral": "Запрошуй друзів і отримуй бонуси за їхню реєстрацію та торгівлю.",
+    "cashback": "Повертай частину комісій або витрат завдяки акції.",
+    "other": "Акція біржі: деталі й умови за посиланням.",
+}
+
+
+def summary_uk(kind: str, title: str, text: str, prize: str | None) -> str:
+    parts = [WHAT_UK.get(kind, WHAT_UK["other"])]
+    t = (title + " " + (text or "")[:1500]).lower()
+    extra = []
+    if prize and kind != "rewards":
+        extra.append(f"Призовий фонд: {prize}.")
+    if re.search(r"new users?|newcomer", t) and kind != "newuser":
+        extra.append("Є окремі нагороди для нових користувачів.")
+    if re.search(r"\bkyc\b|identity verification|verified users", t):
+        extra.append("Потрібна верифікація (KYC).")
+    if re.search(r"register|\[join now\]|join now|sign up for the (campaign|event)|enroll", t) and kind not in ("rewards",):
+        extra.append("Не забудь натиснути «Join / Register» на сторінці акції.")
+    return " ".join(parts + extra[:3])
+
+
+def first_sentence(text: str, title: str = "", limit: int = 220) -> str:
+    """Перше змістовне речення з тексту оголошення (оригінал, англійською)."""
+    for line in (text or "").split("\n"):
+        l = line.strip()
+        if len(l) < 40 or l.lower().startswith(("this is a general announcement", "dear", "fellow", "hi ", "hello")):
+            continue
+        if title and l.startswith(title[:30]):
+            continue
+        return clean(l, limit)
+    return ""

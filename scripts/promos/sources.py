@@ -1,0 +1,303 @@
+"""Джерела промо-акцій бірж.
+
+Кожна функція fetch_* повертає список «сирих» записів (dict):
+  id, exchange, title, url, published (datetime UTC)
+  та за можливості: text (повний текст), start, end (datetime), image, desc, curated (bool)
+curated=True означає, що джерело саме по собі є розділом акцій біржі
+(тоді ми не перевіряємо ключові слова), інакше запис проходить фільтр looks_like_promo.
+
+Для деяких бірж ще є fetch_detail_* — отримання повного тексту оголошення,
+щоб знайти дедлайн. Деталі кешуються, тож кожна сторінка завантажується один раз.
+"""
+import json
+import re
+import time
+import urllib.request
+from datetime import datetime, timezone
+from urllib.parse import urljoin
+
+from textutil import html_to_text, clean
+
+UTC = timezone.utc
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+
+def http(url: str, tries: int = 3, timeout: int = 25, headers: dict | None = None) -> str:
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9",
+                "Accept": "application/json, text/html;q=0.9, */*;q=0.8", **(headers or {})})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"{url}: {last}")
+
+
+def jget(url: str, **kw):
+    return json.loads(http(url, **kw))
+
+
+def ms(v) -> datetime:
+    v = int(v)
+    if v > 10**12:
+        v /= 1000
+    return datetime.fromtimestamp(v, UTC)
+
+# ---------------------------------------------------------------- Binance
+# Офіційний CMS-API сторінки оголошень binance.com:
+#   93  — Latest Activities (акції, турніри, квізи, Alpha-івенти)
+#   128 — Crypto Airdrop (HODLer Airdrops тощо)
+
+def fetch_binance():
+    out = []
+    for cat, size in ((93, 30), (128, 10)):
+        d = jget("https://www.binance.com/bapi/composite/v1/public/cms/article/list/query"
+                 f"?type=1&catalogId={cat}&pageNo=1&pageSize={size}")
+        for c in d["data"]["catalogs"]:
+            for a in c["articles"]:
+                out.append(dict(
+                    id=f"binance-{a['code']}", exchange="Binance", title=a["title"],
+                    url=f"https://www.binance.com/en/support/announcement/detail/{a['code']}",
+                    published=ms(a["releaseDate"]), curated=True, _code=a["code"]))
+    return out
+
+
+def _binance_walk(n, out):
+    if n.get("node") == "text":
+        out.append(n.get("text", ""))
+    for c in n.get("child") or []:
+        _binance_walk(c, out)
+    if n.get("tag") in ("p", "li", "h1", "h2", "h3", "h4", "tr", "td", "th", "br", "div"):
+        out.append("\n")
+
+
+def detail_binance(item):
+    d = jget("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query"
+             f"?articleCode={item['_code']}")["data"]
+    try:
+        o = []
+        _binance_walk(json.loads(d["body"]), o)
+        return html_to_text("".join(o))
+    except Exception:  # noqa: BLE001
+        return html_to_text(d.get("body") or "")
+
+# ---------------------------------------------------------------- OKX
+# Публічний API OKX v5 /support/announcements (дзеркало my.okx.com віддає повний набір типів),
+# плюс офіційний Telegram-канал @OKXAnnouncements, куди OKX публікує кампанії.
+
+def fetch_okx():
+    out = []
+    for ann in ("announcements-jumpstart", "announcements-earn-and-loan", "announcements-others"):
+        d = jget(f"https://my.okx.com/api/v5/support/announcements?annType={ann}")
+        for block in d.get("data", []):
+            for a in block.get("details", []):
+                slug = a["url"].rstrip("/").split("/")[-1]
+                out.append(dict(
+                    id=f"okx-{slug}", exchange="OKX", title=a["title"],
+                    url=f"https://www.okx.com/help/{slug}",
+                    published=ms(a.get("businessPTime") or a["pTime"]),
+                    curated=(ann == "announcements-jumpstart"), _detail=a["url"]))
+    out += telegram("OKXAnnouncements", "OKX", prefer_domains=("okx.com",))
+    return out
+
+
+def detail_okx(item):
+    if "_detail" not in item:
+        return ""
+    return html_to_text(http(item["_detail"]))
+
+# ---------------------------------------------------------------- Bybit
+# Сторінка announcements.bybit.com (Next.js) містить JSON зі списком і датами початку/кінця.
+
+def fetch_bybit():
+    out = []
+    for cat, pages in (("latest_activities", (1, 2)), ("Web3", (1,))):
+        for p in pages:
+            s = http(f"https://announcements.bybit.com/en/?category={cat}&page={p}")
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', s, re.S)
+            if not m:
+                raise RuntimeError("bybit: немає __NEXT_DATA__")
+            data = json.loads(m.group(1))["props"]["pageProps"]["articleInitEntity"]["list"]
+            for a in data:
+                end = a.get("end_date_timestamp")
+                start = a.get("start_date_timestamp")
+                out.append(dict(
+                    id=f"bybit-{a['objectID']}", exchange="Bybit", title=a["title"],
+                    url=urljoin("https://announcements.bybit.com/en/", a["url"].lstrip("/")),
+                    published=ms(a.get("publish_time") or a["date_timestamp"]),
+                    start=ms(start) if start else None,
+                    end=ms(end) if end and int(end) > int(start or 0) else None,
+                    desc=clean(a.get("description") or ""), image=a.get("thumbnail_url"),
+                    curated=(cat == "latest_activities"),
+                    tags=a.get("topics") or []))
+    return out
+
+# ---------------------------------------------------------------- Bitget
+# Розділ довідкового центру «Ongoing competitions and promotions».
+
+BITGET_SECTION = "https://www.bitget.com/support/sections/4413154768537"
+
+
+def fetch_bitget():
+    s = http(BITGET_SECTION)
+    out = []
+    for m in re.finditer(
+            r'href="/support/articles/(\d+)"[^>]*>(.*?)</a>.*?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', s, re.S):
+        aid, title, date = m.groups()
+        out.append(dict(
+            id=f"bitget-{aid}", exchange="Bitget", title=clean(html_to_text(title)),
+            url=f"https://www.bitget.com/support/articles/{aid}",
+            # дата на сторінці в UTC+8
+            published=datetime.strptime(date, "%Y-%m-%d %H:%M").replace(tzinfo=UTC) - _h(8),
+            curated=True))
+    if not out:
+        raise RuntimeError("bitget: не знайдено статей у розділі")
+    return out
+
+
+def _h(n):
+    from datetime import timedelta
+    return timedelta(hours=n)
+
+
+def detail_bitget(item):
+    s = http(item["url"])
+    m = re.search(r'(?s)<article[^>]*>(.*?)</article>', s) or re.search(r'(?s)class="[^"]*ArticleDetails[^"]*"[^>]*>(.*)', s)
+    return html_to_text(m.group(1) if m else s)
+
+# ---------------------------------------------------------------- KuCoin
+# Офіційний API: GET /api/v3/announcements?annType=activities
+
+def fetch_kucoin():
+    d = jget("https://api.kucoin.com/api/v3/announcements?annType=activities&lang=en_US&pageSize=50")
+    return [dict(
+        id=f"kucoin-{a['annId']}", exchange="KuCoin", title=a["annTitle"], url=a["annUrl"],
+        published=ms(a["cTime"]), desc=clean(a.get("annDesc") or ""), curated=True)
+        for a in d["data"]["items"]]
+
+
+def detail_kucoin(item):
+    s = http(item["url"])
+    m = re.search(r'(?s)<article[^>]*>(.*?)</article>', s)
+    return html_to_text(m.group(1) if m else s)
+
+# ---------------------------------------------------------------- BingX
+# Офіційний API: GET /openApi/content/v1/announcement?contentType=LatestPromotions (текст уже всередині)
+
+def fetch_bingx():
+    out = []
+    for page in (1, 2):
+        d = jget("https://open-api.bingx.com/openApi/content/v1/announcement"
+                 f"?contentType=LatestPromotions&language=en-us&page={page}")
+        items = d.get("data") or []
+        if isinstance(items, dict):
+            items = items.get("list") or []
+        for a in items:
+            aid = a["url"].rstrip("/").split("/")[-1]
+            out.append(dict(
+                id=f"bingx-{aid}", exchange="BingX", title=a["title"], url=a["url"],
+                published=datetime.fromisoformat(a["releaseTime"]).astimezone(UTC),
+                text=html_to_text(a.get("content") or ""), curated=True))
+        if len(items) < 8:
+            break
+    return out
+
+# ---------------------------------------------------------------- Gate
+# Сайт gate.com блокує запити з серверів GitHub, тому беремо офіційний
+# WebSocket-канал оголошень Gate (wss://api.gateio.ws/ws/v4/ann). Після підписки він
+# одразу надсилає останнє оголошення і далі — нові. Ми слухаємо його певний час і
+# накопичуємо історію між запусками (див. parser.py, «stateful» джерела).
+
+def fetch_gate(listen_seconds: int = 45):
+    try:
+        import asyncio
+        import websockets  # type: ignore
+    except ImportError:
+        raise RuntimeError("gate: немає пакета websockets")
+
+    got = []
+
+    async def run():
+        async with websockets.connect("wss://api.gateio.ws/ws/v4/ann", open_timeout=20) as ws:
+            await ws.send(json.dumps({"time": int(time.time()), "channel": "announcement.summary_all",
+                                      "event": "subscribe", "payload": ["en"]}))
+            end = time.time() + listen_seconds
+            while time.time() < end:
+                try:
+                    msg = await asyncio.wait_for(ws.recv(), timeout=max(1, end - time.time()))
+                except asyncio.TimeoutError:
+                    break
+                d = json.loads(msg)
+                r = d.get("result") or {}
+                if d.get("event") == "update" and r.get("title"):
+                    got.append(r)
+
+    asyncio.run(run())
+    out = []
+    for r in got:
+        url = (r.get("origin_url") or "").replace("www.gate.io/article", "www.gate.com/announcements/article")
+        aid = url.rstrip("/").split("/")[-1]
+        out.append(dict(
+            id=f"gate-{aid}", exchange="Gate", title=clean(r["title"]), url=url,
+            published=ms(r.get("published_at") or time.time()),
+            text=html_to_text(r.get("brief") or ""), curated=False, stateful=True))
+    return out
+
+# ---------------------------------------------------------------- WhiteBIT
+# Сайт whitebit.com закритий антибот-перевіркою, тому джерело — офіційний канал @WhiteBIT.
+
+def fetch_whitebit():
+    return telegram("WhiteBIT", "WhiteBIT", prefer_domains=("whitebit.com",))
+
+# ---------------------------------------------------------------- Telegram (публічний веб-перегляд каналу)
+
+def telegram(channel: str, exchange: str, prefer_domains=()):
+    s = http(f"https://t.me/s/{channel}")
+    out = []
+    for block in s.split('<div class="tgme_widget_message_wrap')[1:]:
+        post = re.search(r'data-post="([^"]+)"', block)
+        txt = re.search(r'(?s)<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', block)
+        dt = re.search(r'datetime="([^"]+)"', block)
+        if not (post and txt and dt):
+            continue
+        raw = txt.group(1)
+        text = html_to_text(raw)
+        links = [l for l in re.findall(r'href="(https?://[^"]+)"', raw) if "t.me/" not in l]
+        link = next((l for l in links if any(d in l for d in prefer_domains)), None) or f"https://t.me/{post.group(1)}"
+        lines = [l.strip(" •-–—📣📢🎉🔥✅👉⚡️🚀💰🏆🎁") for l in text.split("\n") if l.strip()]
+        title = clean(lines[0] if lines else text, 140)
+        img = re.search(r"background-image:url\('([^']+)'\)", block.split("tgme_widget_message_text")[0])
+        out.append(dict(
+            id=f"{exchange.lower()}-tg-{post.group(1).split('/')[-1]}", exchange=exchange,
+            title=title, url=link, published=datetime.fromisoformat(dt.group(1)).astimezone(UTC),
+            text="\n".join(lines[1:]), curated=False, via="telegram",
+            image=img.group(1) if img else None))
+    return out
+
+
+SOURCES = {
+    "Binance": (fetch_binance, detail_binance),
+    "OKX": (fetch_okx, detail_okx),
+    "Bybit": (fetch_bybit, None),
+    "Bitget": (fetch_bitget, detail_bitget),
+    "KuCoin": (fetch_kucoin, detail_kucoin),
+    "Gate": (fetch_gate, None),
+    "BingX": (fetch_bingx, None),
+    "WhiteBIT": (fetch_whitebit, None),
+}
+
+SOURCE_LINKS = {
+    "Binance": "https://www.binance.com/en/support/announcement/list/93",
+    "OKX": "https://www.okx.com/help/section/announcements-latest-events",
+    "Bybit": "https://announcements.bybit.com/en/?category=latest_activities",
+    "Bitget": BITGET_SECTION,
+    "KuCoin": "https://www.kucoin.com/announcement/activities",
+    "Gate": "https://www.gate.com/announcements/activity",
+    "BingX": "https://bingx.com/en/support/notice-center/",
+    "WhiteBIT": "https://whitebit.com/promotions",
+}
