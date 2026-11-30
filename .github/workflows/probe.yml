@@ -1,0 +1,17 @@
+name: probe
+on: { push: { branches: [work], paths: ['.github/workflows/probe.yml'] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 60
+          npm i -q playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          cat > t.js <<'JS'
+          const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
+          await p.goto('https://cryptoksix.github.io/?x='+Date.now()+'#home',{waitUntil:'networkidle'});await p.waitForTimeout(4000);
+          console.log('SRC',await p.evaluate(()=>[...document.scripts].map(s=>s.src).filter(s=>s.includes('visits')).join()));
+          console.log('VIS',await p.evaluate(()=>{const e=document.querySelector('.visits');if(!e)return 'none';const r=e.getBoundingClientRect();return e.textContent+' '+JSON.stringify(r)+' '+getComputedStyle(e).display}));
+          await b.close()})();
+          JS
+          node t.js
