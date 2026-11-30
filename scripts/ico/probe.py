@@ -12,6 +12,6 @@ for cat in [93,48,49,128]:
         if not arts: break
         for a in arts:
             if "SXT" in a["title"] or "Space and Time" in a["title"] or ("Earn with" in a["title"] and "ETH" in a["title"]):
-                print("HIT",cat,pg,time.strftime('%Y-%m-%d',time.gmtime(a["releaseDate"]/1000)),a["code"],a["title"])
-        if pg%20==0: print("..",cat,pg,time.strftime('%Y-%m-%d',time.gmtime(arts[-1]["releaseDate"]/1000)))
+                print("HIT",cat,pg,time.strftime('%Y-%m-%d',time.gmtime((a.get("releaseDate") or 0)/1000)),a["code"],a["title"])
+        if pg%20==0: print("..",cat,pg,time.strftime('%Y-%m-%d',time.gmtime((arts[-1].get("releaseDate") or 0)/1000)))
     except Exception as e: print("ERR",cat,pg,repr(e)[:100]); break
