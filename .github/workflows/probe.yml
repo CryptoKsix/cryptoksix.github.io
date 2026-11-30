@@ -7,15 +7,9 @@ jobs:
       - run: |
           cat > t.py <<'PY'
           import re,urllib.request,html
-          C="""binance_ukraine BinanceUkraine binanceukraine binance_ua BinanceUkrainian binance_ukrainian
-          Bybit_Ukraine bybit_ukraine BybitUkraine Bybit_Ukrainian bybitukrainian bybit_ua Bybit_UA BybitUkrainianOfficial
-          okx_ukraine OKXUkraine okxukrainian OKX_UA okx_ua OKX_Ukrainian okxua
-          bitget_ukraine Bitget_UA bitget_ua BitgetUkraine
-          kucoin_ukraine KuCoinUkraine kucoin_ua KucoinUkrainian Kucoin_Ukrainian kucoinua
-          gateio_ukraine gate_ukraine Gateio_UA gate_ua gateio_ua GateUkraine Gate_Ukrainian
-          BingX_Ukraine bingx_ukraine BingXUkraine bingx_ua BingXUkrainian BingX_UA BingXUkrainianOfficial
-          WhiteBIT_UA whitebit_ua whitebitukraine WhiteBIT_Ukraine WhiteBITUkraine whitebit_official_ua
-          mexc_ukraine MEXC_UA mexcukraine htx_ukraine HTX_Ukraine bitget_ukr bybit_ukr""".split()
+          C="""BinanceUA_official binance_uk Binance_Ukrainian_Official binanceua BinanceUA binance_ukr BybitUkrainian bybit_ukrainian_official Bybit_Ukraine_Official bybitua BybitUA
+          WhiteBIT_Ukrainian WhiteBITua whitebit_news_ua WhiteBIT_news whitebit_news BingXUA bingx_ukr BingX_Ukrainian bingxua KuCoin_UA_Official kucoinukraine_official
+          gateio_ukrainian Gate_UA_Official GateioUkraine MEXC_Ukrainian mexc_ua MEXCUkraine mexc_ukrainian htx_ua OKxUkraine okx_ukraine_chat""".split()
           for c in C:
             try:
               s=urllib.request.urlopen(urllib.request.Request("https://t.me/s/"+c,headers={"User-Agent":"Mozilla/5.0"}),timeout=20).read().decode()
@@ -29,3 +23,12 @@ jobs:
             print("OK",c,"|",t,"|",sub,ver,"|",dts[-1][:10] if dts else "-",n,"|",d)
           PY
           python3 t.py
+          cat > u.py <<'PY'
+          import re,urllib.request
+          U="https://www.binance.com/en/community https://www.binance.com/uk-UA/community https://www.bybit.com/uk-UA/ https://bingx.com/uk-ua/about/ https://www.kucoin.com/community https://www.gate.com/community https://www.mexc.com/uk-UA/community https://whitebit.com/ua https://www.bitget.com/uk/support/articles/12560603790327 https://www.okx.com/uk/community".split()
+          for u in U:
+            try: s=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0","Accept-Language":"uk"}),timeout=25).read().decode("utf-8","ignore")
+            except Exception as e: print("UERR",u,e); continue
+            L=sorted(set(re.findall(r't\.me/[A-Za-z0-9_+]+',s))); print("URL",u,len(s),[l for l in L if re.search("ua|ukr|Ukr|UA",l)] or L[:40])
+          PY
+          python3 u.py
