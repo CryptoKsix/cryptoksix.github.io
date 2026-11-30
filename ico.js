@@ -185,7 +185,7 @@
     $("#icKind").innerHTML = `<button class="chip ${st.kind === "all" ? "on" : ""}" data-kind="all">Усі типи <small>${pool.length}</small></button>` +
       kinds.map(k => `<button class="chip ${st.kind === k ? "on" : ""}" data-kind="${esc(k)}" title="${esc(KIND[k][1])}"><span class="dot" style="background:${KIND[k][0]}"></span>${esc(k)} <small>${pool.filter(i => i.kind === k).length}</small></button>`).join("");
     const a = list();
-    $("#icGrid").innerHTML = a.length ? a.map(card).join("") : `<div class="pr-empty">Тут поки порожньо. Спробуй іншу вкладку або тип.</div>`;
+    $("#icGrid").innerHTML = a.length ? a.map(card).join("") : `<div class="pr-empty ic-empty">${st.kind !== "all" || st.q ? "За цим фільтром нічого немає." : st.status === "ended" ? "За останні 45 днів вартих уваги продажів не було." : `<b>Зараз немає ICO, вартих уваги.</b><br>Показую лише продажі на великих майданчиках (Binance, Bybit, OKX, Bitget, KuCoin, Gate, CoinList, Echo/Sonar, Legion, Buidlpad) або з сильними інвесторами, і тільки з точними датами старту та дедлайну. Щойно зʼявиться такий продаж, він автоматично буде тут.`}</div>`;
   };
   root.addEventListener("click", e => {
     const s = e.target.closest("[data-st]");
@@ -201,9 +201,8 @@
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => {
       st.data = d;
-      if (!d.items.some(i => i.status === "active")) st.status = d.items.some(i => i.status === "upcoming") ? "upcoming" : "ended";
       const upd = document.getElementById("icoUpdated");
-      if (upd && d.generated) upd.innerHTML = `<i></i>Оновлено ${esc(tfmt.format(new Date(d.generated)))} · ${d.items.filter(i => i.status !== "ended").length} активних і майбутніх`;
+      if (upd && d.generated) upd.innerHTML = `<i></i>Оновлено ${esc(tfmt.format(new Date(d.generated)))} · ${(n => n ? n + " вартих уваги зараз" : "поки немає вартих уваги")(d.items.filter(i => i.status !== "ended").length)}`;
       $("#icSrc").innerHTML = "Джерела: " + Object.entries(d.sources || {}).map(([n, s]) =>
         `<a href="${esc(s.link)}" target="_blank" rel="noopener" class="${s.ok ? "" : "bad"}">${s.ok ? "✓" : "⚠"} ${esc(n)}</a>`).join("");
       render();
