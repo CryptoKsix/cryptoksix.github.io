@@ -34,8 +34,8 @@ MON = r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 TIME = r"(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(AM|PM|am|pm)?"
 
 RE_ISO = re.compile(r"(?<!\d)(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T,]+(\d{1,2}):(\d{2})(?::\d{2})?)?")
-RE_MDY = re.compile(MON + r"\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(20\d{2}))?", re.I)
-RE_DMY = re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+" + MON + r"(?:,?\s*(20\d{2}))?", re.I)
+RE_MDY = re.compile(MON + r"\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:\s*,?\s*(20\d{2}))?", re.I)
+RE_DMY = re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+" + MON + r"(?:\s*,?\s*(20\d{2}))?", re.I)
 RE_TZ = re.compile(r"\(?\s*(?:UTC|GMT)\s*([+-]\s*\d{1,2})?(?::?(\d{2}))?\s*\)?", re.I)
 RE_TIME_NEAR = re.compile(r"(?<![\d.])(\d{1,2})(?::(\d{2}))(?::\d{2})?\s*(AM|PM|am|pm)?|(?<![\d.:])(\d{1,2})\s*(AM|PM|am|pm)\b")
 
@@ -136,11 +136,19 @@ SKIP_KW = re.compile(r"(distribut|credited|airdropp?ed to|snapshot|listing time|
                      r"review|within \w+ (days|weeks)|after the (campaign|promotion|event) ends)", re.I)
 
 
+CUT_RX = re.compile(r"\n(related articles|you may also like|disclaimer|risk warning|more announcements|latest articles)\b", re.I)
+STRONG_KW = re.compile(r"(period|duration|time\s*frame|timeline)\b", re.I)
+
+
 def extract_period(text: str, published: datetime):
-    """Шукає період акції у тексті. Повертає (start, end) у UTC або (None, None)."""
+    """Шукає період акції у тексті. Повертає (start, end) у UTC або (None, None).
+    Рядки з «period/duration» мають пріоритет над «until/through/ends»."""
     if not text:
         return None, None
-    ends, starts = [], []
+    m = CUT_RX.search(text)
+    if m and m.start() > 200:
+        text = text[:m.start()]
+    found = {True: ([], []), False: ([], [])}  # strong -> (starts, ends)
     lines = [l for l in text.split("\n") if l.strip()]
     for i, line in enumerate(lines[:400]):
         if not PERIOD_KW.search(line) or SKIP_KW.search(line):
@@ -149,6 +157,8 @@ def extract_period(text: str, published: datetime):
         ds = find_dates(chunk, published)
         if not ds:
             continue
+        strong = bool(STRONG_KW.search(line))
+        starts, ends = found[strong]
         if len(ds) >= 2:
             starts.append(ds[0])
             ends.append(ds[-1])
@@ -158,16 +168,22 @@ def extract_period(text: str, published: datetime):
             starts.append(ds[0])
     lo = published - timedelta(days=30)
     hi = published + timedelta(days=400)
-    ends = [e for e in ends if lo <= e[0] <= hi]
-    starts = [s for s in starts if lo <= s[0] <= hi]
-    end = None
-    if ends:
-        dt, has_t = max(ends, key=lambda x: x[0])
-        end = dt if has_t else dt + timedelta(hours=23, minutes=59)
-    start = min(starts, key=lambda x: x[0])[0] if starts else None
-    if start and end and start > end:
-        start = None
-    return start, end
+    for strong in (True, False):
+        starts, ends = found[strong]
+        ends = [e for e in ends if lo <= e[0] <= hi]
+        starts = [s for s in starts if lo <= s[0] <= hi]
+        if not ends and not starts:
+            continue
+        end = None
+        if ends:
+            dt, has_t = max(ends, key=lambda x: x[0])
+            end = dt if has_t else dt + timedelta(hours=23, minutes=59)
+        start = min(starts, key=lambda x: x[0])[0] if starts else None
+        if start and end and start > end:
+            start = None
+        if end or strong:
+            return start, end
+    return None, None
 
 # ---------- Призовий фонд ----------
 
@@ -231,7 +247,7 @@ TYPES = [(k, re.compile(a, re.I), re.compile(b, re.I) if b else None) for k, a, 
 
 def classify(title: str, text: str = "") -> str:
     head = (text or "")[:800]
-    if TYPES[0][1].search(title):
+    if TYPES[0][1].search(title) or re.search(r"(meet|announc\w*) the winners|winners of", title + " " + head[:200], re.I):
         return "rewards"
     best, best_score = "other", 0
     for i, (key, strong, weak) in enumerate(TYPES[1:]):
@@ -249,19 +265,23 @@ def classify(title: str, text: str = "") -> str:
     return best
 
 
+# Для «загальних» джерел (Telegram-канали, розділ «Інше») — сильні ознаки акції.
 PROMO_RX = re.compile(
-    r"campaign|promo|competition|tournament|airdrop|giveaway|reward|prize|\bwin\b|bonus|cashback|\bapr\b|\bapy\b|"
-    r"quiz|claim|voucher|share (up to )?\$?\d|launchpool|jumpstart|challenge|festival|carnival|lucky|pool|"
-    r"leaderboard|candybomb|megadrop|hodler|\bearn\b|giveaway|gift|\bdraw\b|showdown|arena", re.I)
+    r"campaign|promotion|promo\b|competition|tournament|championship|airdrop|giveaway|prize|cashback|bonus|voucher|"
+    r"quiz|\bclaim\b|leaderboard|lucky draw|reward pool|rewards? worth|share (up to )?[$€]?\d|win (up to )?[$€]?\d|"
+    r"\d+(\.\d+)?% (total |base )?apr|launchpool|jumpstart|candy ?bomb|megadrop|hodler|spend (&|and) win|"
+    r"(meet|announc\w*) the winners|winners of|trading festival", re.I)
 NOT_PROMO_RX = re.compile(
-    r"delist|maintenance|suspen|will list\b|lists? |listing of|dividend|api (update|change)|migration|upgrade|removal|"
-    r"notice of|adjust|contract swap|network|hard ?fork|rebrand|terminat|discontinu|wallet support|"
-    r"winners?\b|results?\b|distribution|careers?|openings", re.I)
+    r"delist|maintenance|suspen|will list\b|listing of|dividend|api (update|change)|migration|upgrade|removal|"
+    r"notice of|adjust|contract swap|hard ?fork|rebrand|terminat|discontinu|careers?|openings|vacanc|"
+    r"we'?re live|livestream|\bama\b|dictionary|now supports|update android", re.I)
 
 
 def looks_like_promo(title: str, text: str = "") -> bool:
-    t = title + " " + (text or "")[:300]
-    return bool(PROMO_RX.search(t)) and not NOT_PROMO_RX.search(title)
+    if NOT_PROMO_RX.search(title):
+        return False
+    return bool(PROMO_RX.search(title + " " + (text or "")[:400]))
+
 
 # ---------- Короткий опис українською ----------
 
@@ -294,8 +314,6 @@ def summary_uk(kind: str, title: str, text: str, prize: str | None) -> str:
     parts = [WHAT_UK.get(kind, WHAT_UK["other"])]
     t = (title + " " + (text or "")[:1500]).lower()
     extra = []
-    if prize and kind != "rewards":
-        extra.append(f"Призовий фонд: {prize}.")
     if re.search(r"new users?|newcomer", t) and kind != "newuser":
         extra.append("Є окремі нагороди для нових користувачів.")
     if re.search(r"\bkyc\b|identity verification|verified users", t):
@@ -309,9 +327,12 @@ def first_sentence(text: str, title: str = "", limit: int = 220) -> str:
     """Перше змістовне речення з тексту оголошення (оригінал, англійською)."""
     for line in (text or "").split("\n"):
         l = line.strip()
-        if len(l) < 40 or l.lower().startswith(("this is a general announcement", "dear", "fellow", "hi ", "hello")):
+        if len(l) < 40 or l.lower().startswith(("this is a general announcement", "dear", "fellow", "hi ", "hello",
+                                                "disclaimer", "note:", "please note", "*", "activity :", "activity:")):
             continue
         if title and l.startswith(title[:30]):
+            continue
+        if re.match(r"^[\w ]{0,30}(period|duration|time)\s*[:：]", l, re.I):
             continue
         return clean(l, limit)
     return ""

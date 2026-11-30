@@ -6,6 +6,7 @@
 <link rel="icon" href="logo.png">
 <meta property="og:image" content="logo.png">
 <title>CryptoKsix, темно-синій</title>
+<link rel="stylesheet" href="promos.css">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: дружній і яскравий, як світанок, без зайвого тексту
@@ -204,9 +205,8 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   </section>
 
   <section class="page" id="p-promo">
-    <div class="ph"><div><h2>Промки</h2><p class="sub">Промокоди на бонуси. Натисни «Копіювати» і встав при реєстрації.</p></div></div>
-    <div class="grid" id="promoGrid"></div>
-    <p class="note">Коди тут для прикладу: заміниш на свої.</p>
+    <div class="ph"><div><h2>Промки</h2><p class="sub">Свіжі акції бірж в одному місці: турніри, аірдропи, нагороди й earn. Тип, призовий фонд, дедлайн і посилання на саму акцію. Оновлюється автоматично щогодини.</p></div><div class="pr-meta" id="promoUpdated"></div></div>
+    <div id="promoFeed"></div>
   </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -223,7 +223,6 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   const IC={bot:'<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',tg:'<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',tool:'<path d="M14 7a4 4 0 1 0 3 3l4 4-3 3-4-4a4 4 0 0 1-3-3"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>'};
   const SOFT=[["key","Абуз 1","Тут коротко опишеш першу схему: що треба зробити і скільки можна отримати."],["chart","Абуз 2","Друга схема. Коротко: кроки та результат."],["bell","Абуз 3","Третя схема. Коротко: кроки та результат."]];
   const RES=[["tool","Криптокарта 1","Яка картка, де замовити, який кешбек."],["shield","Криптокарта 2","Яка картка, де замовити, який кешбек."],["chat","Криптокарта 3","Яка картка, де замовити, який кешбек."]];
-  const PROMO=[["Binance","PROMO1","Що дає цей промокод."],["Bybit","PROMO2","Що дає цей промокод."],["Bitget","PROMO3","Що дає цей промокод."]];
   const GUIDES=[["key","Як зареєструватись","Покроково: реєстрація і верифікація на біржі."],["shield","Безпека акаунта","2FA, паролі і як не втратити гроші."],["book","Перша угода","Як купити першу монету за 5 хвилин."]];
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"']/g,m=>"&#"+m.charCodeAt(0)+";");
@@ -236,7 +235,6 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   $("softGrid").innerHTML=cards(SOFT,"Детальніше");
   $("resGrid").innerHTML=cards(RES,"Відкрити");
   $("guideGrid").innerHTML=cards(GUIDES,"Читати");
-  $("promoGrid").innerHTML=PROMO.map(([n,c,d],k)=>`<div class="card" style="--c:${COLS[k%4]}"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="code"><span>${esc(c)}</span><button data-copy="${esc(c)}">Копіювати</button></div></div>`).join("");
 
   const PAGES=["home","bonus","abuse","cards","promo","guides"];
   let pendingEx=null;
@@ -260,7 +258,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   });
   $("exList").addEventListener("scroll",()=>{let best=null,top=1e9;for(const a of $("exList").children){const d=Math.abs(a.getBoundingClientRect().top-$("exList").getBoundingClientRect().top);if(d<top){top=d;best=a.id.slice(3)}}for(const b of $("exTabs").children)b.classList.toggle("on",b.dataset.ex===best)});
 
-  const INDEX=[...EX.map(e=>[e.n,"Виводні $","bonus",e.id]),...SOFT.map(s=>[s[1],"Абуз","abuse"]),...RES.map(s=>[s[1],"Криптокарти","cards"]),...PROMO.map(p=>["Промокод "+p[0],"Промки","promo"]),...GUIDES.map(s=>[s[1],"Гайди","guides"]),["Бонус за реєстрацію","Виводні $","bonus"]];
+  const INDEX=[...EX.map(e=>[e.n,"Виводні $","bonus",e.id]),...SOFT.map(s=>[s[1],"Абуз","abuse"]),...RES.map(s=>[s[1],"Криптокарти","cards"]),["Промки: турніри, аірдропи, нагороди","Промки","promo"],["Аірдроп","Промки","promo"],["Торговий турнір","Промки","promo"],...GUIDES.map(s=>[s[1],"Гайди","guides"]),["Бонус за реєстрацію","Виводні $","bonus"]];
   $("q").addEventListener("input",()=>{
     const q=$("q").value.trim().toLowerCase();
     if(!q){$("results").classList.remove("open");return}
@@ -274,5 +272,6 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*8));$("pct").textContent=p;if(p>=100){clearInterval(t);setTimeout(()=>$("loader").classList.add("done"),300)}},60);
 }
 </script>
+<script src="promos.js" defer></script>
 </body>
 </html>

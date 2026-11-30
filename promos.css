@@ -1,0 +1,45 @@
+/* Сторінка «Промки»: стрічка свіжих акцій бірж (дані: data/promos.json) */
+.pr-meta{color:var(--mute);font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pr-meta i{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(212,255,42,.6);animation:prPulse 2s infinite}
+@keyframes prPulse{70%{box-shadow:0 0 0 8px rgba(212,255,42,0)}100%{box-shadow:0 0 0 0 rgba(212,255,42,0)}}
+.pr-bar{display:grid;gap:10px;margin-bottom:18px}
+.pr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--ink)}
+.chip:hover{background:var(--soft)}
+.chip.on{background:var(--ink);color:#0b0b0b;border-color:var(--ink)}
+.chip small{font-weight:800;opacity:.55;font-size:12px}
+.chip .dot{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font:800 10px Unbounded}
+.pr-tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pr-tools select,.pr-tools input{height:38px;border-radius:99px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-weight:700;font-size:14px;color:var(--ink)}
+.pr-tools input{width:200px}
+.pr-tools select option{background:#151821}
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.pc{position:relative;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+.pc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22)}
+.pc-top{display:flex;align-items:center;gap:10px}
+.pc-ex{display:flex;align-items:center;gap:9px;font-weight:800}
+.pc-ex .logo{width:34px;height:34px;border-radius:10px;font-size:14px}
+.pc-new{margin-left:auto;background:var(--grn);color:#0b0b0b;border-radius:99px;padding:3px 9px;font-weight:800;font-size:12px}
+.pc-type{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-weight:800;font-size:12.5px;background:color-mix(in srgb,var(--t) 16%,transparent);color:var(--t);border:1px solid color-mix(in srgb,var(--t) 40%,transparent)}
+.pc h3{font:700 17px/1.3 Manrope,sans-serif;margin:0}
+.pc .sum{margin:0;color:var(--ink);opacity:.86;font-size:14.5px}
+.pc .ex-txt{margin:0;color:var(--mute);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.pc-fact{background:var(--soft);border-radius:12px;padding:8px 10px;min-width:0}
+.pc-fact b{display:block;font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.pc-fact span{display:block;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-fact.hot span{color:var(--red)}
+.pc-fact.soon span{color:var(--blue)}
+.pc-go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.pc-go .pill{height:40px;padding:0 18px;font-size:14px}
+.pc-go small{color:var(--mute);font-size:12px}
+.pr-empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 10px;border:1px dashed var(--line);border-radius:22px}
+.pr-more{margin:18px auto 0;display:flex}
+.pr-src{margin-top:22px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.pr-src a{text-decoration:none}
+.pr-src .bad{color:var(--red)}
+.sk{height:250px;border-radius:22px;background:linear-gradient(90deg,var(--card),var(--soft),var(--card));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media(max-width:980px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-tools{margin-left:0;width:100%}.pr-tools input{flex:1}}
+@media(max-width:600px){.pr-grid{grid-template-columns:1fr}.pr-row.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+@media(prefers-reduced-motion:reduce){.pr-meta i,.sk{animation:none}.pc{transition:none}}

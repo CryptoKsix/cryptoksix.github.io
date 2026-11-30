@@ -202,7 +202,8 @@ def main():
             s.pop("checked", None)
         return d
 
-    if strip_volatile(data) == strip_volatile(prev):
+    prev_gen = parse_iso(prev.get("generated"))
+    if strip_volatile(data) == strip_volatile(prev) and prev_gen and now - prev_gen < timedelta(hours=6):
         print("Змін немає.")
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

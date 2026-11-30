@@ -167,8 +167,11 @@ def _h(n):
 
 def detail_bitget(item):
     s = http(item["url"])
-    m = re.search(r'(?s)<article[^>]*>(.*?)</article>', s) or re.search(r'(?s)class="[^"]*ArticleDetails[^"]*"[^>]*>(.*)', s)
-    return html_to_text(m.group(1) if m else s)
+    m = re.search(r'(?s)<article[^>]*>(.*?)</article>', s)
+    text = html_to_text(m.group(1) if m else s)
+    # без <article> сторінка містить меню сайту: беремо текст після рядка «дата / перегляди / Share»
+    k = re.search(r"\n\d{4}-\d{2}-\d{2} \d{2}:\d{2}\n[^\n]*Share\n", text)
+    return text[k.end():] if k else text
 
 # ---------------------------------------------------------------- KuCoin
 # Офіційний API: GET /api/v3/announcements?annType=activities
