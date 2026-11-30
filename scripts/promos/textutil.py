@@ -336,3 +336,72 @@ def first_sentence(text: str, title: str = "", limit: int = 220) -> str:
             continue
         return clean(l, limit)
     return ""
+
+# ---------- Нарахування нагород / оголошення переможців ----------
+
+WORDNUM = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen twenty".split())}
+WORDNUM.update({"thirty": 30, "twenty-one": 21, "a": 1, "an": 1})
+_N = r"(\d{1,3}|[a-z\-]+)"
+RE_DIST_REL = re.compile(
+    r"(distribut\w*|credited|issued|sent|airdrop\w*|announced)[^.\n]{0,90}?\bwithin\s+(?:\(?" + _N + r"\)?\s*(?:to|-|–)\s*)?\(?" + _N +
+    r"\)?\s*(working |business |calendar )?(hours?|days?|weeks?)\s*(after|of|following|from)?\s*([^.\n]{0,60})", re.I)
+RE_DIST_ABS = re.compile(r"(distribut\w*|credited|issued|sent out|airdrop\w*)[^.\n]{0,100}?\b(by|on|before)\b", re.I)
+RE_WIN_ABS = re.compile(r"winners?[^.\n]{0,60}?(announced|published|revealed)[^.\n]{0,40}?\b(on|by|before)\b", re.I)
+
+
+def _wn(s):
+    if s is None:
+        return None
+    s = s.lower()
+    if s.isdigit():
+        return int(s)
+    return WORDNUM.get(s)
+
+
+def extract_payouts(text: str, end, published):
+    """Події після акції: [(kind, datetime, approx)] де kind — 'payout' або 'winners'."""
+    out = []
+    if not text:
+        return out
+    m = CUT_RX.search(text)
+    if m and m.start() > 200:
+        text = text[:m.start()]
+    for line in text.split("\n")[:400]:
+        if len(line) > 600:
+            continue
+        low = line.lower()
+        kind = "winners" if re.search(r"winners?[^.]{0,40}(announced|published|revealed)", low) else "payout"
+        # явна дата: «Rewards will be distributed by 2026-12-30»
+        if RE_DIST_ABS.search(line) or RE_WIN_ABS.search(line):
+            ds = find_dates(line, published)
+            if ds:
+                dt, has_t = ds[-1]
+                if published - timedelta(days=1) <= dt <= published + timedelta(days=400):
+                    out.append((kind, dt if has_t else dt + timedelta(hours=23, minutes=59), False))
+                    continue
+        # відносна: «within 7 working days after the promotion ends»
+        m = RE_DIST_REL.search(line)
+        if m:
+            n = _wn(m.group(3))
+            if n is None or n > 90:
+                continue
+            unit = m.group(5).lower()
+            delta = timedelta(hours=n) if unit.startswith("hour") else timedelta(weeks=n) if unit.startswith("week") else \
+                timedelta(days=-(-n * 7 // 5) if (m.group(4) or "").strip() in ("working", "business") else n)
+            rest = (m.group(6) or "") + " " + (m.group(7) or "")
+            if re.search(r"announcement|publication|this", rest, re.I):
+                base = published
+            elif re.search(r"each|every|weekly|daily|period ends|round", rest, re.I) and not re.search(r"promotion|campaign|event|activity", rest, re.I):
+                continue  # регулярні щотижневі виплати не показуємо як одну подію
+            else:
+                base = end
+            if base:
+                out.append((kind, base + delta, True))
+    # залишаємо найпізнішу подію кожного виду (зазвичай це головна виплата)
+    best = {}
+    for k, dt, approx in out:
+        if k not in best or dt > best[k][0]:
+            best[k] = (dt, approx)
+    return [(k, v[0], v[1]) for k, v in best.items()]

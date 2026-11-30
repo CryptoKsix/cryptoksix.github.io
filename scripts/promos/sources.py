@@ -147,8 +147,11 @@ def fetch_bybit():
 BITGET_SECTION = "https://www.bitget.com/support/sections/4413154768537"
 
 
-def fetch_bitget():
-    s = http(BITGET_SECTION)
+BITGET_REWARDS = "https://www.bitget.com/support/sections/4411481755417"
+
+
+def _bitget_section(url, **extra):
+    s = http(url)
     out = []
     for m in re.finditer(
             r'href="/support/articles/(\d+)"[^>]*>(.*?)</a>.*?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})', s, re.S):
@@ -158,9 +161,18 @@ def fetch_bitget():
             url=f"https://www.bitget.com/support/articles/{aid}",
             # дата на сторінці в UTC+8
             published=datetime.strptime(date, "%Y-%m-%d %H:%M").replace(tzinfo=UTC) - _h(8),
-            curated=True))
+            curated=True, **extra))
+    return out
+
+
+def fetch_bitget():
+    out = _bitget_section(BITGET_SECTION)
     if not out:
         raise RuntimeError("bitget: не знайдено статей у розділі")
+    try:  # розділ «Reward distribution»: списки переможців і виплати
+        out += _bitget_section(BITGET_REWARDS, force_type="rewards", no_detail=True)
+    except Exception as e:  # noqa: BLE001
+        print("  bitget rewards:", e)
     return out
 
 

@@ -17,12 +17,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sources import SOURCES, SOURCE_LINKS  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
-                      first_sentence, looks_like_promo, summary_uk, clean)
+                      extract_payouts, first_sentence, looks_like_promo, summary_uk, clean)
 
 UTC = timezone.utc
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "promos.json")
 CACHE = os.path.join(ROOT, "data", "promos-cache.json")
+CAL = os.path.join(ROOT, "data", "calendar.json")
+CAL_PAST_DAYS = 14
+CAL_FUTURE_DAYS = 90
 
 MAX_DETAILS_PER_RUN = 80      # скільки нових сторінок оголошень завантажувати за раз
 KEEP_NO_DEADLINE_DAYS = 10    # акції без знайденого дедлайну показуємо стільки днів від публікації
@@ -45,6 +48,43 @@ def load(path, default):
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         return default
+
+
+EVENT_KINDS = ("start", "end", "payout", "winners")
+
+
+def build_events(items, now, prev_events, failed):
+    """Події календаря: старт і фінал акцій, нарахування нагород, оголошення переможців."""
+    lo, hi = now - timedelta(days=CAL_PAST_DAYS), now + timedelta(days=CAL_FUTURE_DAYS)
+    ev = []
+
+    def add(it, kind, at, approx=False):
+        dt = parse_iso(at)
+        if not dt or not (lo <= dt <= hi):
+            return
+        ev.append({"id": f"{it['id']}:{kind}", "promo": it["id"], "exchange": it["exchange"], "kind": kind,
+                   "at": at, "approx": approx, "title": it["title"], "type": it["type"],
+                   "prize": it.get("prize"), "url": it["url"]})
+
+    for it in items:
+        if it["type"] == "rewards":
+            add(it, "winners", it["published"])
+            continue
+        pub = parse_iso(it["published"])
+        st = parse_iso(it.get("start"))
+        # старт показуємо, лише якщо він не збігається з публікацією «вже йде»
+        if st and st > pub - timedelta(hours=1):
+            add(it, "start", it["start"])
+        add(it, "end", it.get("deadline"))
+        if it.get("payout"):
+            add(it, "payout", it["payout"], it.get("payout_approx", False))
+        if it.get("winners"):
+            add(it, "winners", it["winners"])
+    seen = {e["id"] for e in ev}
+    # біржі, які зараз не відповіли, — залишаємо їхні старі події
+    ev += [e for e in prev_events if e["exchange"] in failed and e["id"] not in seen and lo <= parse_iso(e["at"]) <= hi]
+    ev.sort(key=lambda e: (e["at"], EVENT_KINDS.index(e["kind"])))
+    return ev
 
 
 def main():
@@ -101,7 +141,7 @@ def main():
         if c:
             r.setdefault("text", c.get("text", ""))
             continue
-        if r.get("end") or r.get("text"):
+        if r.get("end") or r.get("text") or r.get("no_detail"):
             continue
         detail = SOURCES[r["exchange"]][1]
         if detail:
@@ -131,7 +171,10 @@ def main():
             s2, e2 = extract_period(text, r["published"])
             start = start or s2
             end = e2
-        kind = classify(r["title"], text)
+        kind = r.get("force_type") or classify(r["title"], text)
+        pays = extract_payouts(text, end, r["published"])
+        payout = next(((dt, ap) for k, dt, ap in pays if k == "payout" and (not end or abs((dt - end).total_seconds()) > 3600)), None)
+        winners = next(((dt, ap) for k, dt, ap in pays if k == "winners"), None)
         prize = extract_prize(r["title"], text)
         desc = r.get("desc") or first_sentence(text, r["title"])
         if desc and clean(desc).lower() == clean(r["title"]).lower():
@@ -151,11 +194,16 @@ def main():
             "deadline": iso(end),
             "published": iso(r["published"]),
             "url": r["url"],
+            "payout": iso(payout[0]) if payout else None,
+            "payout_approx": bool(payout and payout[1]),
+            "winners": iso(winners[0]) if winners else None,
             "via": r.get("via", "official"),
             "image": r.get("image"),
             "first_seen": cache[r["id"]]["seen"] if r["id"] in cache else iso(now),
         })
     out += carried
+    events = build_events(out, now, prev_events=load(CAL, {}).get("events", []),
+                          failed={n for n, s in status.items() if not s.get("ok")})
 
     # ---- свіжість
     def fresh(it):
@@ -203,10 +251,13 @@ def main():
         return d
 
     prev_gen = parse_iso(prev.get("generated"))
-    if strip_volatile(data) == strip_volatile(prev) and prev_gen and now - prev_gen < timedelta(hours=6):
+    prev_cal = load(CAL, {}).get("events")
+    if prev_cal == events and strip_volatile(data) == strip_volatile(prev) and prev_gen and now - prev_gen < timedelta(hours=6):
         print("Змін немає.")
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(CAL, "w", encoding="utf-8") as f:
+        json.dump({"generated": iso(now), "count": len(events), "events": events}, f, ensure_ascii=False, indent=1)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     with open(CACHE, "w", encoding="utf-8") as f:
