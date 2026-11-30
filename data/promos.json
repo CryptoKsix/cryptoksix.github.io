@@ -1,53 +1,53 @@
 {
- "generated": "2026-11-30T12:23:59Z",
+ "generated": "2026-11-30T12:26:50Z",
  "count": 65,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 30,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 60,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 31,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 20,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
    "count": 9,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 8,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
    "count": 6,
-   "checked": "2026-11-30T12:23:59Z",
+   "checked": "2026-11-30T12:26:50Z",
    "link": "https://whitebit.com/promotions"
   }
  },
@@ -238,16 +238,16 @@
    "title": "How to enter the OKX Card Black Friday Spend & Win campaign",
    "type": "other",
    "type_uk": "Акція",
-   "summary": "Акція біржі: деталі й умови за посиланням.",
-   "excerpt": "Check real-time conversion rates and crypto values",
-   "prize": null,
+   "summary": "Акція біржі: деталі й умови за посиланням. Потрібна верифікація (KYC).",
+   "excerpt": "OKX Europe - Have you heard about the OKX Card Black Friday Spend & Win campaign and want to take part? Follow the steps below for a chance to win €100 worth of USDG.",
+   "prize": "100 USDG",
    "start": null,
    "deadline": null,
    "published": "2026-11-27T08:00:00Z",
    "url": "https://www.okx.com/help/how-to-enter-the-okx-card-black-friday-spend-and-win-campaign",
    "via": "official",
    "image": null,
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "active"
   },
   {
@@ -283,7 +283,7 @@
    "url": "https://www.okx.com/earn/onchain-earn?channelid=ACE505900",
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/NsfwSddOV6nPArM2yrsJwKQxVaShjS23iHKGMiZn9h5yBPEvNvcg89wI237UJJNDo4hKIxWyUpl51b7D0tBgw5EeIxWr2zViXwTpl7m9tVIvofdN2GrNgHFmQuatHrDA3GHDLwB_KuV_wuoSvzWfrXjTULXbyydvj80h9Tukz-spa9eng7Zt1s2T9G7h4BaG2I-8QjcdgAxi_ZUjuTC73mVbFnBWBbThkWLaSOlsXI6b7IQCTxtTDznrTjGx-8m-0WqaSzprf80McEAuEgEZgWg6YRRi-WOFNFkOMVyMZ-PhdPPrqEqFtlpPWXuqb8HwPEqUNX-K8jzhGStvREwJkw.jpg",
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "active"
   },
   {
@@ -319,7 +319,7 @@
    "url": "https://www.okx.com/help/okx-card-boosted-cashback-terms?channelid=ACE505900",
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/t--Jcz1HF8kjVu9DUkwXrJXTneu1UW6iUHyma7hfBNQzZEKLxx3zDOEFFx86hPHM5s2JEv-ymdrKwFWwyapmDiNxE5L2Jb7u8qE-jew6Fbqk0zUksXTZohDWL8vAyOHwCICMhKj6qVzfPtHyhthSkOHWmM6siIMGyZFU5iIL5IDIvqARbK1SHq5K444ZMHjdzOjdrohiWxRnkb14yQ5W0B8YoNd4c1cZCubfNkwx8DxNgyP9BEnLungSXIl6oVAg99m68wdkeWlhqyUzY40DwNd3gSzBDIntR-5ThXGEVHHZeRVmXztrMkMALgFOJqwOeKhF2j-kI_djNBxizeJZ8Q.jpg",
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "ending"
   },
   {
@@ -391,7 +391,7 @@
    "url": "https://www.okx.com/help/put-your-tokenized-stocks-to-work-simple-earn-and-flexible-loan-now-supports-tokenized-stocks?channelid=ACE505900",
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/jNDHV8LwkvxjcDbUomSUzCuQt-YbqS39LxjWtRaPqOcDSF-6JeHmNWBi-ZUtf_AQpyAlkKBNl_3ShuH2aotmjufpyrp7chfgCriXd82Hq3By4MmiShibssgqNepyVKoMPocBGoflV8R3ixtdjt3QvvYkhzwCSPi3C9QaR_-TtLmDcQLTytK_5rOmmGi7ItXhrZ4hUMWoDTkHxzUbWGOQvBF5VeuTfbmtKJpM4oGIbpbJIO6C5PQTZbk7MkayQmB5Y1XldAiFBTfySL0zkMiLNdumWpXq0qFVfDvBWEJZuaVuc9VjcUXl5uapSNAj_pO0Zn6sLn8ZUEkQy7v_0dJAlA.jpg",
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "active"
   },
   {
@@ -553,7 +553,7 @@
    "url": "https://web3.okx.com/ul/m06LAk?channelid=ACE505900",
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/IdheYov93NJAJMzrHRuEVu3uLpefG0tm9DwBQRviKQgIzQENtPAKSLY4oKwvei0z4wb8jHy1mO_5HLhqfdAFodNBppaxWjDanQeUxWrWdWkHos2YIIZDVCZhkEv3bnqULiuC1pL6dqTw1LaGvLDT0kRfayTbGOFueZbaNQIOpfnsAVRzAdWQ7d_UR8CvWbbyN24EfqVzvU6oF096DAshTxbEcS5m2Ryfc6EMn4G7hE0-ReL_QazB971HA8D56xHKxnVa6M3IqyEtM5lgI-h9iUUmazgx6nDaifZ_odyKJuY5_ynyiN027HvtIHLiXl5RMtP7qh23AqK_FmD41d5yfg.jpg",
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "active"
   },
   {
@@ -661,7 +661,7 @@
    "url": "https://www.okx.com/vip?channelid=ACE505900",
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/HiJDekheUTVGdH4UBE8vnB-yao_nxMLWLliDnVdFwypLWLShX_30hsTHYnt_oUmZok6lWnKwFinPYeEdqGAMzAOzTqXzGH6yBgXCIPYxdQ813O05dUL5ADBbJiYApiK8qr1JLENwyd5kGLDp7ctDgPopX0QWH8BQ8RZyy089pQ0123uSuVjNkuG32_bPnQ-gVzJ3AoVpKNomqya8IhkLDRcf843cVOA4nk5OGV241KXES_dJBjgDyunS2hLMe7RgnHlbWz-1OkmdxJVEYCNRAN81Qx2tuKgBO9wleNEiFLeMO5ibiOxMKnQIb1S06Ah4lvF9Faw_GNqynURa5IJQTw.jpg",
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "active"
   },
   {
@@ -805,7 +805,7 @@
    "url": "https://my.okx.com/en-eu/campaigns/deposit-bonus-november-8-percent-apr?channelid=ACE505900",
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/vcG-rkJQO609odeLJxQvH_CtW5jya9X98Dpj5cAr4X6cmhaUikDaOnlEYaaY1b1kPV6VdlUlSYkF0MxwsbySuDKQN_ff2O3-EXhgXgv5ypLgEPeElc9eN6xhSYd8GGwMVBwlavU1b0udw-tWXVpTT7TUBE6muDCoodt-FrrGfV7Xz7D-IBppLxhi5Oe2hZCt0OZsTJFQT3ZrzO9x9vXdNKOpHwVOOKi6h6KGum-kfELGJijO0bvTO2sV0FcNefOgocICzWq_Pp4LZEgUKUc9azWaOaOTOxMzqWxnxjOjppMUocWNXq8cYlMLRC2SjHiQjO1ClrA4JBAGzoRx4VMsSg.jpg",
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "active"
   },
   {
@@ -1049,15 +1049,15 @@
    "type": "airdrop",
    "type_uk": "Аірдроп / клейм",
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
-   "excerpt": "Check real-time conversion rates and crypto values",
-   "prize": null,
+   "excerpt": "OKX Europe - The Anthropic Pre-IPO X-Perp campaign is now live from 12 November 2026 at 2.00pm (GMT+1) until 4 December 2026 at 11.59pm (GMT+1). It gives you early",
+   "prize": "55 USDC",
    "start": "2026-11-11T23:00:00Z",
    "deadline": "2026-12-04T22:59:00Z",
    "published": "2026-11-12T08:00:00Z",
    "url": "https://www.okx.com/help/voucher-anthropic-x-perp",
    "via": "official",
    "image": null,
-   "first_seen": "2026-11-30T12:23:59Z",
+   "first_seen": "2026-11-30T12:26:50Z",
    "status": "active"
   },
   {
