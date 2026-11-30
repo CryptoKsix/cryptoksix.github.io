@@ -404,7 +404,7 @@ def x_community(exchange: str, domain: str):
     out = []
     for h in X_ACCOUNTS.get(exchange, []):
         try:
-            got = xsource.posts(h)
+            got = xsource.posts(h, [x for hs in X_ACCOUNTS.values() for x in hs])
         except Exception as e:  # noqa: BLE001
             print(f"[warn] X @{h}: {e}")
             continue

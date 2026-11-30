@@ -11,13 +11,10 @@ jobs:
       - run: pip install --quiet websockets==13.1
       - run: |
           cd scripts/promos && python3 - <<'PY'
-          import xsource
-          from sources import X_ACCOUNTS, x_community
-          for ex,hs in X_ACCOUNTS.items():
-            for h in hs:
-              try: p=xsource.posts(h); print("XOK",h,len(p),xsource._state["accounts"][h]["method"])
-              except Exception as e: print("XFAIL",h,e)
-            for c in x_community(ex, ex.lower()+".com"): print("XC",ex,c["published"].date(),c["title"][:90],"|",c["url"][:70])
-          print("XORDER",xsource._state["order"][:4])
+          import xsource,time
+          for h in ["okx","bitgetglobal","kucoincom","BingXOfficial","WhiteBit","gate"]:
+            try: p=xsource._syndication(h); print("SY",time.strftime("%T"),h,len(p),p[0]["published"] if p else "")
+            except Exception as e: print("SY",time.strftime("%T"),h,e)
+            time.sleep(25)
           PY
-      - run: python3 scripts/promos/parser.py 2>&1 | tail -25; cat data/status.json; python3 -c "import json;print(json.load(open('data/x-status.json'))['accounts'])"
+      - run: sleep 60; python3 scripts/promos/parser.py 2>&1 | grep -E "\\[x\\]|X @|спільноти"; cat data/status.json; python3 -c "import json;print(json.load(open('data/x-status.json'))['accounts'])"
