@@ -2,7 +2,7 @@ name: Оновлення промок
 
 on:
   schedule:
-    - cron: "7 * * * *"        # щогодини (час UTC)
+    - cron: "7,37 * * * *"     # кожні 30 хвилин (час UTC)
   workflow_dispatch: {}
 
 permissions:
