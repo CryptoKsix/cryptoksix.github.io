@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "7 * * * *"        # щогодини (час UTC)
   workflow_dispatch: {}
-  push:
-    branches: [promo-parser]   # тимчасово: для перевірки на гілці
-    paths: ["scripts/promos/**", ".github/workflows/promos.yml"]
 
 permissions:
   contents: write
