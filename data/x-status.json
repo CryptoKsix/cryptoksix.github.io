@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -18,52 +18,36 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-11-30T21:52:09Z",
+   "tried": "2026-11-30T22:52:14Z",
    "ok": true,
-   "method": "syndication",
-   "posts": 18,
-   "at": "2026-11-30T20:52:06Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "syndication: HTTP Error 429: Too Many Requests",
-    "nitter:nitter.tiekoetter.com: порожня стрічка"
-   ]
+   "method": "fxtwitter",
+   "posts": 17,
+   "at": "2026-11-30T22:52:15Z",
+   "errors": []
   },
   "okx": {
-   "tried": "2026-11-30T21:52:19Z",
+   "tried": "2026-11-30T22:52:23Z",
    "ok": true,
-   "method": "syndication",
-   "posts": 20,
-   "at": "2026-11-30T20:52:14Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "method": "fxtwitter",
+   "posts": 18,
+   "at": "2026-11-30T22:52:23Z",
+   "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-11-30T21:52:30Z",
+   "tried": "2026-11-30T22:52:32Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
+   "errors": [],
    "method": "fxtwitter",
    "posts": 11,
-   "at": "2026-11-30T20:52:22Z"
+   "at": "2026-11-30T22:52:32Z"
   },
   "bitgetglobal": {
-   "tried": "2026-11-30T21:52:39Z",
-   "ok": false,
+   "tried": "2026-11-30T22:52:39Z",
+   "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-11-30T18:52:24Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-11-30T22:52:40Z",
+   "errors": []
   },
   "kucoincom": {
    "tried": "2026-11-30T22:22:32Z",
@@ -166,6 +150,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 7,
+ "ok": 8,
  "total": 8
 }
