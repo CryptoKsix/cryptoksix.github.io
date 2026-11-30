@@ -4,31 +4,10 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with: { ref: work }
       - run: |
-          A="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
-          g(){ curl -s -m 25 -A "$A" -H 'Accept: application/json' -H 'clienttype: web' -H 'lang: en' "$@"; }
-          g "https://www.kucoin.com/_pxapi/pool-staking/v3/products/search?keyword=&lang=en_US" > ku.json
-          g "https://www.okx.com/priapi/v1/earn/onchain-earn/all-products?limit=100" > ok.json
-          g -X POST -H 'Content-Type: application/json' -d '{"pageNo":1,"pageSize":100}' "https://www.bitget.com/v1/finance/savings/product/list" > bg.json
-          python3 - <<'PY'
-          import json,collections
-          k=json.load(open("ku.json"))["data"]
-          print("KU",list(k.keys()),len(k["products"]))
-          print("KU0",json.dumps(k["products"][0])[:2500])
-          o=json.load(open("ok.json"))["data"]
-          print("OK",list(o.keys()),len(o.get("all") or []))
-          print("OK0",json.dumps((o.get("all") or [{}])[0])[:2500])
-          d=json.load(open("bg.json"))["data"]
-          c=collections.Counter()
-          for coin in d:
-            for bl in coin["bizLineProductList"]:
-              for p in bl["productList"]:
-                c[(p.get("secondBizLine"),p.get("periodType"),p.get("conditionType"),p.get("lockModel"),bool(p.get("activities")))]+=1
-          print("BGC",c.most_common(30))
-          print("BGKEYS",list(d[0].keys()))
-          for coin in d[:3]:
-            for bl in coin["bizLineProductList"]:
-              for p in bl["productList"]:
-                if p.get("conditionType") or p.get("activities") or p.get("period"):
-                  print("BGX",json.dumps(p)[:900]); break
-          PY
+          python3 scripts/staking/parser.py
+          python3 -c "
+          import json
+          for o in json.load(open('data/staking.json'))['offers']: print('ST',o['coin'],o['exchange'],o['kind'],o['days'],o['apr'],o['base'],o['newbie'],o['cap'],'|',o['note'])"
