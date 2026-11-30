@@ -1,0 +1,117 @@
+{
+ "order": [
+  "fxtwitter",
+  "syndication",
+  "nitter:nitter.tiekoetter.com",
+  "nitter:xcancel.com",
+  "nitter:nitter.net",
+  "nitter:nitter.poast.org",
+  "nitter:nitter.privacydev.net",
+  "nitter:lightbrd.com",
+  "nitter:nitter.space",
+  "nitter:nuku.trabun.org",
+  "nitter:nitter.kuuro.net",
+  "nitter:nitter.catsarch.com",
+  "nitter:nitter.privacyredirect.com",
+  "nitter:nitter.tux.pizza",
+  "nitter:nitter.lucabased.xyz"
+ ],
+ "accounts": {
+  "binance": {
+   "tried": "2026-11-30T18:18:25Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 17,
+   "at": "2026-11-30T18:18:25Z",
+   "errors": []
+  },
+  "okx": {
+   "tried": "2026-11-30T18:18:33Z",
+   "ok": true,
+   "method": "fxtwitter",
+   "posts": 17,
+   "at": "2026-11-30T18:18:34Z",
+   "errors": []
+  },
+  "Bybit_Official": {
+   "tried": "2026-11-30T18:18:42Z",
+   "ok": false,
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: порожня стрічка"
+   ]
+  },
+  "bitgetglobal": {},
+  "kucoincom": {},
+  "gate": {},
+  "BingXOfficial": {},
+  "WhiteBit": {}
+ },
+ "deep_checked": "2026-11-30T18:18:21Z",
+ "methods": {
+  "fxtwitter": {
+   "ok": true,
+   "posts": 18,
+   "ms": 1047
+  },
+  "syndication": {
+   "ok": false,
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  "nitter:nitter.tiekoetter.com": {
+   "ok": false,
+   "error": "порожня стрічка"
+  },
+  "nitter:xcancel.com": {
+   "ok": false,
+   "error": "HTTP Error 451: "
+  },
+  "nitter:nitter.net": {
+   "ok": false,
+   "error": "HTTP Error 410: Gone"
+  },
+  "nitter:nitter.poast.org": {
+   "ok": false,
+   "error": "<urlopen error [Errno -5] No address associated with hostname>"
+  },
+  "nitter:nitter.privacydev.net": {
+   "ok": false,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  "nitter:lightbrd.com": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nitter.space": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nuku.trabun.org": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nitter.kuuro.net": {
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
+  },
+  "nitter:nitter.catsarch.com": {
+   "ok": false,
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  "nitter:nitter.privacyredirect.com": {
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  "nitter:nitter.tux.pizza": {
+   "ok": false,
+   "error": "<urlopen error timed out>"
+  },
+  "nitter:nitter.lucabased.xyz": {
+   "ok": false,
+   "error": "<urlopen error [Errno -2] Name or service not known>"
+  }
+ },
+ "ok": 2,
+ "total": 8
+}
