@@ -55,7 +55,6 @@
 .ua b{flex:none;border-radius:8px;padding:3px 7px;font-weight:800;font-size:12px;color:#0b0b0b}
 .ua.ok b{background:var(--grn)}.ua.ok2 b{background:#9be15d}.ua.mid b{background:var(--yel)}.ua.bad b{background:var(--red);color:#fff}
 .ua.bad{color:#ff8a84}
-#prUa.on{background:var(--grn);border-color:var(--grn);color:#0b0b0b}
 .geo-pop{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:80;width:min(600px,92vw);max-height:80vh;overflow:auto;background:#151821;border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 100vmax rgba(0,0,0,.45);display:grid;gap:16px;animation:gpIn .18s ease}
 @keyframes gpIn{from{opacity:0;scale:.97}}
 .gp-head{display:flex;gap:12px;align-items:center}
@@ -145,4 +144,39 @@
 .page:not(.on) .visits{display:none}
 .pc-uach{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;font-weight:800;font-size:12.5px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(250,204,21,.55)}
 .pc-low{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;font-weight:800;font-size:12.5px;background:rgba(74,222,128,.13);color:#86efac;border:1px solid rgba(74,222,128,.45)}
-#prLow.on{background:rgba(74,222,128,.18);color:#86efac;border-color:rgba(74,222,128,.6)}
+
+/* фільтри: біржі у випадному списку, спецфільтри однаковими кольоровими кнопками */
+.pr-main{flex-wrap:nowrap}
+.pr-main #prType{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.pr-sep{width:1px;height:26px;background:var(--line);flex:none;margin:0 4px}
+.pr-exw{position:relative;flex:none}
+.pr-exbtn{border:1.5px solid rgba(255,255,255,.35);font-weight:800}
+.pr-exbtn .dot{margin-right:-4px}
+.pr-exbtn .car{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;transition:transform .2s}
+.pr-exbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
+.pr-exbtn.on{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+.pr-expop{position:absolute;left:0;top:46px;z-index:40;width:260px;max-height:min(420px,70vh);overflow:auto;background:#141822;border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:8px}
+.pe-head{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 8px}
+.pe-head b{font-size:14px}
+.pe-head button,.pe-done{border:0;background:none;color:var(--blue);font:800 13px Manrope,system-ui;cursor:pointer}
+.pe-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 14.5px Manrope,system-ui;cursor:pointer;text-align:left}
+.pe-row:hover{background:var(--soft)}
+.pe-row small{margin-left:auto;color:var(--mute);font-weight:800}
+.pe-row .cb{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900;flex:none}
+.pe-row.on .cb{background:var(--blue);border-color:var(--blue);color:#04121a}
+.pe-done{display:block;width:100%;margin-top:6px;padding:10px;border-radius:10px;background:var(--soft);color:var(--ink)}
+.pr-special{justify-content:space-between;padding-top:10px;border-top:1px solid var(--line)}
+.pr-flags{gap:8px}
+.pr-special .pr-tools{margin-left:auto}
+#prLow{border:1.5px solid #38d6ff;font-weight:800}
+#prLow small{background:#38d6ff;color:#04121a;border-radius:99px;padding:1px 7px;opacity:1}
+#prLow.on{background:#38d6ff;color:#04121a;border-color:#38d6ff}
+#prUa{border:1.5px solid #3b6cff;font-weight:800}
+#prUa.on{background:linear-gradient(180deg,#3b6cff 0 50%,#ffd630 50% 100%);color:#0b0b0b;border-color:#3b6cff;text-shadow:0 0 6px rgba(255,255,255,.6)}
+@media(max-width:980px){.pr-special .pr-tools{width:100%}}
+@media(max-width:600px){.pr-flags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.pr-expop{width:min(300px,86vw)}}
+.pr-main #prType .chip,.pr-flags .chip{flex:none}
+.pr-main .pr-tools{margin-left:8px;flex:none}
+.pr-main .pr-tools input{width:170px}
+@media(max-width:980px){.pr-main{flex-wrap:wrap}.pr-main #prType{flex-basis:calc(100% - 200px)}.pr-main .pr-tools{width:100%;margin-left:0;order:5}}
+@media(max-width:600px){.pr-main .pr-sep{display:none}.pr-main #prType{flex-basis:100%;order:4}}

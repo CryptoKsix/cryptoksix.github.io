@@ -18,7 +18,7 @@
     other: ["Акція", "#9aa0ad", "📣"],
   };
   const PAGE = 24;
-  const st = { ex: new Set(), type: new Set(), sort: "new", q: "", ua: false, free: false, low: false, comm: false, all: false, shown: PAGE, data: null };
+  const st = { exOpen: false, ex: new Set(), type: new Set(), sort: "new", q: "", ua: false, free: false, low: false, comm: false, all: false, shown: PAGE, data: null };
   const UA = {
     yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить"],
     likely: ["ok", "UA ✓", "Україна підходить"], unknown: ["mid", "UA ?", "Україна: не вказано"],
@@ -51,15 +51,11 @@
 
   root.innerHTML = `
     <div class="pr-bar">
-      <div class="pr-row scroll" id="prEx"></div>
-      <div class="pr-row">
+      <div class="pr-row pr-main">
+        <div class="pr-exw"><button class="chip pr-exbtn" id="prExBtn" aria-haspopup="true" aria-expanded="false"></button><div class="pr-expop" id="prEx" hidden></div></div>
+        <span class="pr-sep" aria-hidden="true"></span>
         <div class="pr-row scroll" id="prType"></div>
         <div class="pr-tools">
-          <button class="chip" id="prComm" aria-pressed="false" title="Розіграші, конкурси й квізи, які біржі проводять у своїх Telegram-спільнотах">🔥 Гівевеї спільнот</button>
-          <button class="chip" id="prFree" aria-pressed="false" title="Лише акції, де не треба вносити свої гроші: квізи, завдання, безкоштовні клейми, розіграші">🆓 Без вкладень</button>
-          <button class="chip" id="prLow" aria-pressed="false" title="Акції, де для участі треба вкласти або проторгувати не більше $110 своїх грошей">💵 До $110</button>
-          <button class="chip" id="prAll" aria-pressed="false">Показати все</button>
-          <button class="chip" id="prUa" aria-pressed="false" title="Показати лише акції, де Україна підходить">UA ✓ Тільки для України</button>
           <input id="prQ" type="search" placeholder="Пошук акції" autocomplete="off" aria-label="Пошук акції">
           <select id="prSort" aria-label="Сортування">
             <option value="new">Спершу нові</option>
@@ -67,6 +63,16 @@
             <option value="prize">Призовий фонд</option>
           </select>
         </div>
+      </div>
+      <div class="pr-row pr-special">
+        <div class="pr-row pr-flags">
+          <button class="chip" id="prComm" aria-pressed="false" title="Розіграші, конкурси й квізи, які біржі проводять у своїх Telegram-спільнотах">🔥 Гівевеї спільнот</button>
+          <button class="chip" id="prFree" aria-pressed="false" title="Лише акції, де не треба вносити свої гроші: квізи, завдання, безкоштовні клейми, розіграші">🆓 Без вкладень</button>
+          <button class="chip" id="prLow" aria-pressed="false" title="Акції, де для участі треба вкласти або проторгувати не більше $110 своїх грошей">💵 До $110</button>
+          <button class="chip" id="prAll" aria-pressed="false">Показати все</button>
+          <button class="chip" id="prUa" aria-pressed="false" title="Показати лише акції, де Україна підходить">🇺🇦 Тільки для України</button>
+        </div>
+
       </div>
     </div>
     <div class="pr-grid" id="prGrid">${'<div class="sk"></div>'.repeat(6)}</div>
@@ -113,8 +119,16 @@
     if (ab) { ab.classList.toggle("on", st.all); ab.innerHTML = st.all ? "Лише для ворку" : `Показати все <small>+${hidden}</small>`; ab.title = st.all ? "Сховати другорядні й непотрібні акції" : "Показати також Earn, великі турніри, реферальні, VIP, кешбек і акції для інших регіонів"; }
     const cnt = k => items.filter(i => i.exchange === k).length;
     const exs = ORDER.filter(x => cnt(x) || st.ex.has(x)).concat([...new Set(items.map(i => i.exchange))].filter(x => !ORDER.includes(x)));
-    $("#prEx").innerHTML = `<button class="chip ${!st.ex.size ? "on" : ""}" data-ex="all">Усі біржі <small>${items.length}</small></button>` +
-      exs.map(x => { const e = EXC[x] || {}; return `<button class="chip ${st.ex.has(x) ? "on" : ""}" aria-pressed="${st.ex.has(x)}" data-ex="${esc(x)}"><span class="dot" style="background:${e.c};color:${e.fg}">${esc(x[0])}</span>${esc(x)} <small>${cnt(x)}</small></button>`; }).join("");
+    const sel = [...st.ex];
+    const eb = $("#prExBtn");
+    eb.classList.toggle("on", !!sel.length);
+    eb.setAttribute("aria-expanded", st.exOpen);
+    eb.innerHTML = `${sel.length ? sel.slice(0, 3).map(x => { const e = EXC[x] || {}; return `<span class="dot" style="background:${e.c};color:${e.fg}">${esc(x[0])}</span>`; }).join("") : "🏦"} ${sel.length === 0 ? "Усі біржі" : sel.length === 1 ? esc(sel[0]) : sel.length + " біржі"} <small>${items.filter(i => !st.ex.size || st.ex.has(i.exchange)).length}</small><svg class="car" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
+    const pop = $("#prEx");
+    pop.hidden = !st.exOpen;
+    pop.innerHTML = `<div class="pe-head"><b>Обери біржі</b>${sel.length ? `<button type="button" data-ex="all">Скинути</button>` : ""}</div>` +
+      exs.map(x => { const e = EXC[x] || {}; const on = st.ex.has(x); return `<button type="button" class="pe-row${on ? " on" : ""}" role="menuitemcheckbox" aria-checked="${on}" data-ex="${esc(x)}"><i class="cb">${on ? "✓" : ""}</i><span class="dot" style="background:${e.c};color:${e.fg}">${esc(x[0])}</span>${esc(x)}<small>${cnt(x)}</small></button>`; }).join("") +
+      `<button type="button" class="pe-done" data-exclose="1">Готово</button>`;
     const exItems = items.filter(i => !st.ex.size || st.ex.has(i.exchange));
     const tcount = t => exItems.filter(i => i.type === t).length;
     $("#prType").innerHTML = `<button class="chip ${!st.type.size ? "on" : ""}" data-type="all">Усі типи</button>` +
@@ -261,7 +275,11 @@
 
   // кілька фільтрів одночасно: натиснув — додав, ще раз — зняв; «Усі …» скидає все
   const toggle = (set, v) => { if (v === "all") set.clear(); else if (set.has(v)) set.delete(v); else set.add(v); };
+  document.addEventListener("click", e => { if (st.exOpen && !e.composedPath().some(el => el.classList && el.classList.contains("pr-exw"))) { st.exOpen = false; chips(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && st.exOpen) { st.exOpen = false; chips(); } });
   root.addEventListener("click", e => {
+    if (e.target.closest("#prExBtn")) { st.exOpen = !st.exOpen; chips(); return; }
+    if (e.target.closest("[data-exclose]")) { st.exOpen = false; chips(); return; }
     const ex = e.target.closest("[data-ex]");
     if (ex) { toggle(st.ex, ex.dataset.ex); st.shown = PAGE; render(); return; }
     const ty = e.target.closest("[data-type]");
