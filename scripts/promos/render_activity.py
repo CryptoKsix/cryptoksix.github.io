@@ -41,7 +41,7 @@ async def render(slugs):
                 m = re.search(r"(\d{4}/\d{2}/\d{2} \d{2}:\d{2})\s*[–-]\s*(\d{4}/\d{2}/\d{2} \d{2}:\d{2})", txt)
                 rec = {"checked": datetime.now(timezone.utc).isoformat(timespec="minutes"), "title": (await pg.title())[:160]}
                 if m:
-                    f = lambda s: datetime.strptime(s, "%Y/%m/%d %H:%M").replace(tzinfo=timezone.utc).isoformat()
+                    f = lambda s: datetime.strptime(s, "%Y/%m/%d %H:%M").strftime("%Y-%m-%dT%H:%M:%SZ")
                     rec["start"], rec["end"] = f(m.group(1)), f(m.group(2))
                 known[slug] = rec
                 print("сторінка", slug, rec)

@@ -185,7 +185,8 @@ def main():
             r["published"] = parse_iso(cache[r["id"]]["seen"])
         if r.get("activity_slug") and r["activity_slug"] in act_dates:
             ad = act_dates[r["activity_slug"]]
-            r["start"], r["end"] = parse_iso(ad.get("start")), parse_iso(ad.get("end"))
+            fix = lambda v: v.replace("+00:00", "Z") if v else v
+            r["start"], r["end"] = parse_iso(fix(ad.get("start"))), parse_iso(fix(ad.get("end")))
             if ad.get("title") and ad["title"].lower() not in r["title"].lower():
                 r["text"] = (ad["title"] + ". " + (r.get("text") or "")).strip()
         text = r.get("text") or ""
