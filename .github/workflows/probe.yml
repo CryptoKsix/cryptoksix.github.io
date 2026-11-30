@@ -8,8 +8,13 @@ jobs:
           for h in binance okx bitgetglobal kucoincom BingXOfficial WhiteBit gate Bybit_Official; do curl -s -A "Mozilla/5.0" "https://api.fxtwitter.com/2/profile/$h/statuses" > $h.json; done
           python3 - <<'PY'
           import json
-          d=json.load(open("binance.json")); r=d["results"]
-          print("KEYS",list(d.keys()),list(r[0].keys()))
+          import glob
+          r=[]
+          for f in glob.glob("*.json"):
+            try: r=json.load(open(f)).get("results") or r
+            except Exception: pass
+            if r: d={"f":f}; break
+          print("KEYS",d,list(r[0].keys()) if r else "none")
           for x in r[:4]: print("ITEM",json.dumps({k:x.get(k) for k in ("id","text","created_at","created_timestamp","is_retweet","retweet","reposted_by","replying_to","media","quote")},ensure_ascii=False)[:600])
           for h in "binance okx bitgetglobal kucoincom BingXOfficial WhiteBit gate Bybit_Official".split():
             try: d=json.load(open(h+".json")); print("ACC",h,d.get("code"),len(d.get("results") or []),(d.get("results") or [{}])[0].get("created_at"))
