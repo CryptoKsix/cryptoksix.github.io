@@ -1,0 +1,38 @@
+/* Сторінка «ICO» */
+.ic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:1100px){.ic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.ic-grid{grid-template-columns:1fr}}
+.ic-card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .2s,border-color .2s}
+.ic-card:hover,.ic-card:focus-visible{transform:translateY(-3px);border-color:rgba(255,255,255,.25);outline:none}
+.ic-top{display:flex;align-items:center;gap:12px}
+.ic-logo{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}
+.ic-logo.ph{display:grid;place-items:center;font:800 18px Unbounded;color:var(--ink)}
+.ic-name{display:flex;flex-direction:column;min-width:0}
+.ic-name b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-name small{color:var(--mute);font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-kind{margin-left:auto;flex:none;border-radius:99px;padding:4px 11px;font-weight:800;font-size:12.5px;background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k);border:1px solid color-mix(in srgb,var(--k) 45%,transparent)}
+.ic-when{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.ic-when i{width:8px;height:8px;border-radius:50%;background:var(--s);box-shadow:0 0 0 3px color-mix(in srgb,var(--s) 25%,transparent)}
+.ic-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ic-f{background:var(--soft);border-radius:12px;padding:8px 11px;min-width:0}
+.ic-f span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.ic-f b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ic-go .pill{height:42px;justify-content:center;padding:0 12px}
+.ic-st i{width:8px;height:8px;border-radius:50%}
+.ic-note{color:var(--mute);font-size:13px;margin:18px 0 6px;max-width:900px}
+.ic-modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.ic-modal[hidden]{display:none}
+.ic-box{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:#12141b;border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ic-box .ic-top{padding-right:40px}
+.ic-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font-size:15px}
+.ic-desc{margin:0;color:#d6d9e0;line-height:1.5;font-size:14.5px}
+.ic-tab{width:100%;border-collapse:collapse;font-size:14px}
+.ic-tab th{text-align:left;color:var(--mute);font-weight:700;padding:7px 12px 7px 0;width:42%;vertical-align:top}
+.ic-tab td{padding:7px 0;font-weight:700;border-bottom:1px solid var(--line)}
+.ic-tab th{border-bottom:1px solid var(--line)}
+.ic-tab small{display:block;color:var(--mute);font-weight:500;font-size:12px;margin-top:2px}
+.ic-links{display:flex;flex-wrap:wrap;gap:8px}
+.ic-links a{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:7px 13px;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.ic-links a:hover{border-color:var(--cta)}
+.ic-box .ic-note{margin:0}
