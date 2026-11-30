@@ -210,6 +210,8 @@ def access_tags(text):
     return [name for rx, name in ACCESS if re.search(rx, text or "", re.I)]
 
 
+EXCHANGES = ["Binance", "Coinbase", "OKX", "Bybit", "Bitget", "KuCoin", "Gate", "MEXC", "HTX", "BingX", "Kraken", "Upbit", "Bithumb", "WhiteBIT",
+             "Uniswap", "PancakeSwap", "Raydium", "Jupiter", "Meteora", "Aerodrome", "Hyperliquid", "Binance Alpha"]
 LIST_RX = re.compile(r"list(?:ed|ing|s)? on ((?:[A-Z][\w.]+)(?:,? (?:and )?[A-Z][\w.]+){0,4})", re.I)
 CONFIRM_RX = re.compile(r"scheduled|confirmed|officially|will (?:be )?(?:launch|list|go live|open trading)|announced|opens trading", re.I)
 GUESS_RX = re.compile(r"expected|estimated|tentative|approximately|around|planned|plans|likely|no exact date|TBA|TBD|not provided", re.I)
@@ -218,10 +220,11 @@ GUESS_RX = re.compile(r"expected|estimated|tentative|approximately|around|planne
 def listing_info(item, d):
     """{'date', 'q', 'state': confirmed|approx|done|None, 'where'}"""
     txt = " ".join(x for x in (d.get("tge_txt"), d.get("desc")) if x)
-    where = None
-    m = LIST_RX.search(txt)
-    if m:
-        where = m.group(1)
+    ex = []
+    for sent in re.split(r"(?<=[.!?]) ", txt):
+        if re.search(r"\blist|\btrading (?:opens|starts)|\bTGE\b", sent, re.I):
+            ex += [e for e in EXCHANGES if re.search(r"\b" + re.escape(e) + r"\b", sent, re.I) and e not in ex]
+    where = ", ".join(ex) or None
     if d.get("tge_status") == "Launched":
         return {"date": d.get("tge"), "q": None, "state": "done", "where": where}
     if d.get("tge"):
@@ -259,7 +262,7 @@ def premarkets():
             if "PRE" in str(x.get("marketStage") or "").upper():
                 add(x.get("baseCurrency") or x["symbol"].replace("USDTM", ""), "KuCoin Pre-Market", float(x.get("lastTradePrice") or 0) or None)
     def whales():
-        d = json.loads(get("https://api.whales.market/v2/tokens?type=pre_market&take=500"))["data"]["list"]
+        d = json.loads(get("https://api.whales.market/v2/tokens?type=pre_market&take=100&page=1"))["data"]["list"]
         for x in d:
             if x.get("category") == "pre_market" and x.get("status") in ("active", "pending") and x.get("symbol"):
                 p = x.get("last_price") or x.get("price")
@@ -455,6 +458,9 @@ def main():
         it["spot"] = spot or None
         if spot and it.get("listing") and it["listing"].get("state") != "done":
             it["listing"]["state"] = "done"
+        # токен ще на премаркеті і без споту — значить, лістингу ще не було
+        if it["premarket"] and not spot and (it.get("listing") or {}).get("state") == "done":
+            it["listing"]["state"] = None
 
     # завершені: лише за останні 45 днів
     items = [it for it in items if it["status"] != "ended" or (it.get("end") and datetime.fromisoformat(it["end"]) > NOW - timedelta(days=45))]

@@ -56,17 +56,51 @@
 
   const lim = it => it.min && it.max ? `${it.min} – ${it.max}` : it.min ? `від ${it.min}` : it.max ? `до ${it.max}` : "";
   const priceVal = it => [it.price, it.valuation ? `оцінка ${it.valuation}` : it.fdv ? `FDV ${it.fdv}` : ""].filter(Boolean).join(" · ");
+  const px = v => v == null ? "" : v >= 100 ? "$" + Math.round(v).toLocaleString("uk-UA") : v >= 1 ? "$" + v.toFixed(2) : "$" + (+v.toPrecision(3));
+  const daysTo = d => Math.ceil((d - new Date()) / 864e5);
+  const tile = (k, v, sub, cls, tip) => `<div class="ic-f ${cls || ""}"${tip ? ` title="${esc(tip)}"` : ""}><span>${k}</span><b>${v}</b>${sub ? `<em>${sub}</em>` : ""}</div>`;
+  const startTile = it => {
+    const s = D(it.start);
+    if (s) return tile("Старт", esc(fd(s)), s > new Date() ? `через ${daysTo(s)} дн` : "", s > new Date() ? "soon" : "");
+    const q = (it.when_txt || "").match(/Q\d,? \d{4}/);
+    return tile("Старт", q ? esc(q[0].replace(",", "")) : "не вказано", q ? "орієнтовно" : "", q ? "" : "na");
+  };
+  const endTile = it => {
+    const e = D(it.end);
+    if (!e) return tile("Дедлайн", "не вказано", "", "na");
+    if (e < new Date()) return tile("Дедлайн", esc(fd(e)), "завершено", "na");
+    const d = daysTo(e);
+    return tile("Дедлайн", esc(fd(e)), `ще ${d} дн`, d <= 3 ? "hot" : "");
+  };
+  const spotTxt = it => (it.spot || []).slice(0, 2).map(x => `${px(x.price)} на ${x.venue}`).join(", ");
+  const listTile = it => {
+    const l = it.listing || {};
+    if (l.state === "done") return tile("Лістинг", "вже торгується", esc(spotTxt(it)) || "токен запущено", "ok");
+    if (l.state === "confirmed") return tile("Лістинг", esc(l.date ? fd(D(l.date)) : l.q), "підтверджений" + (l.where ? ` · ${esc(l.where)}` : ""), "ok", "Дата лістингу/TGE прямо оголошена в умовах");
+    if (l.state === "approx") return tile("Лістинг", esc(l.date ? fd(D(l.date)) : l.q), "орієнтовний" + (l.where ? ` · ${esc(l.where)}` : ""), "warn", "Дата орієнтовна: проєкт ще може її змінити");
+    return tile("Лістинг", "не вказано", l.where ? esc(l.where) : "", "na");
+  };
+  const pmTile = it => {
+    const p = (it.premarket || []).filter(x => x.price);
+    if (p.length) {
+      const avg = p.reduce((a, x) => a + x.price, 0) / p.length;
+      return tile("Премаркет", esc(px(avg)), esc(p.map(x => x.venue.replace(" Pre-Market", "")).join(", ")), "ok", "Токен уже торгується на премаркеті: це орієнтир, за скільки ринок готовий купувати до лістингу");
+    }
+    if ((it.premarket || []).length) return tile("Премаркет", "відкрито", esc(it.premarket.map(x => x.venue).join(", ")), "ok");
+    return tile("Премаркет", "немає", "", "na", "Премаркету на OKX, Gate, KuCoin і Whales Market поки немає");
+  };
   const card = it => {
     const k = KIND[it.kind] || KIND.ICO, s = STATUS[it.status], m = money(it);
     return `<article class="ic-card" data-id="${esc(it.id)}">
       <div class="ic-top">${logo(it)}<div class="ic-name"><b>${esc(it.name)}</b><small>${esc([it.ticker, it.category].filter(Boolean).join(" · "))}</small></div>
         <span class="ic-kind" style="--k:${k[0]}" title="${esc(k[1])}">${esc(it.kind)}</span></div>
-      <div class="ic-when" style="--s:${s[1]}"><i></i>${esc(s[0])} · ${esc(when(it))}</div>
+      <div class="ic-when" style="--s:${s[1]}"><i></i>${esc(s[0])}</div>
       <div class="ic-facts">
         ${fact("Платформа", it.platform || "Напряму в проєкту")}
         ${fact(m ? m[0] : "Збирають", m ? m[1] : "не вказано")}
         ${fact("Мін. / макс. внесок", lim(it) || "не вказано", "Скільки мінімально і максимально можна вкласти одному учаснику")}
         ${it.status === "ended" && it.roi ? fact("ROI від ціни продажу", it.roi) : fact("Ціна токена", priceVal(it) || "—")}
+        ${startTile(it)}${endTile(it)}${listTile(it)}${pmTile(it)}
       </div>
       <div class="ic-go"><button class="pill ghost ic-quick" type="button" data-q="${esc(it.id)}">Швидкі деталі</button><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі →</a></div>
     </article>`;
@@ -92,6 +126,9 @@
         ${row("Оцінка до раунду", esc(it.valuation))}
         ${row("Вестинг", esc(it.vesting))}
         ${row("TGE (запуск токена)", esc(tge))}
+        ${row("Лістинг", esc((l => l.state === "done" ? "вже торгується" : l.state ? `${l.date ? fd(D(l.date)) : l.q} (${l.state === "confirmed" ? "підтверджений" : "орієнтовний"})` : "")(it.listing || {}) + ((it.listing || {}).where ? ` · ${it.listing.where}` : "")))}
+        ${row("Премаркет", esc((it.premarket || []).map(x => `${x.venue}${x.price ? " " + px(x.price) : ""}`).join(", ")))}
+        ${row("Спот", esc((it.spot || []).map(x => `${x.venue} ${px(x.price)}`).join(", ")))}
         ${row("Мережа", esc(it.chain))}
         ${row("FDV / капіталізація", esc([it.fdv, it.mcap].filter(Boolean).join(" / ")))}
         ${row("ROI від ціни продажу", esc(it.roi))}
