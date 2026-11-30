@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>OKX Announcements – Telegram</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta http-equiv="X-UA-Compatible"
+     content="IE=edge" />
+    <meta name="MobileOptimized" content="176" />
+    <meta name="HandheldFriendly" content="True" />
+    
+<meta property="og:title" content="OKX Announcements">
+<meta property="og:image" content="https://cdn5.telesco.pe/file/rAq4f6dOQUKPzgs2-lNeFrbyvUOQ0aA9HYtb6lyebPIhS5Z2EofCmzQH2uJeWDWF16GBwYcUG1d73nnEsdxpdg8RCYWvXQBDFycuNP91sUXOWsLOZbLPxd2HfTjpmDDB6L5ZXXh-dwcuKf3mZtIYeaDXNJ0NUkyz53DMzXczNzyKMRyIX3pW8gtQZq9p_NrSIun7V784LWDt82KO6HdGJJYnSa4kEKvXBM-6Qg7SujbFeOFbOxvIc_OvQhvHozN-kxpsP-FxqlEAzqwXbyEFWYeFP8DzMN7oXp1kaj2VETYbjLsIuSkQ5xrvA8retFrHcletPibDQcQLBH80bMKasQ.jpg">
+<meta property="og:site_name" content="Telegram">
+<meta property="og:description" content="TG Group: https://t.me/OKXOfficial_English
+Campaign: https://t.me/okx_campaign_announcements
+Web3: https://t.me/okxwalletannouncement
+Discord: https://discord.gg/okx
+X: https://x.com/okx
+Sign Up: https://www.okx.com/account/register?channelid=ACE505900">
+
+<meta property="twitter:title" content="OKX Announcements">
+<meta property="twitter:image" content="https://cdn5.telesco.pe/file/rAq4f6dOQUKPzgs2-lNeFrbyvUOQ0aA9HYtb6lyebPIhS5Z2EofCmzQH2uJeWDWF16GBwYcUG1d73nnEsdxpdg8RCYWvXQBDFycuNP91sUXOWsLOZbLPxd2HfTjpmDDB6L5ZXXh-dwcuKf3mZtIYeaDXNJ0NUkyz53DMzXczNzyKMRyIX3pW8gtQZq9p_NrSIun7V784LWDt82KO6HdGJJYnSa4kEKvXBM-6Qg7SujbFeOFbOxvIc_OvQhvHozN-kxpsP-FxqlEAzqwXbyEFWYeFP8DzMN7oXp1kaj2VETYbjLsIuSkQ5xrvA8retFrHcletPibDQcQLBH80bMKasQ.jpg">
+<meta property="twitter:site" content="@Telegram">
+
+<meta property="al:ios:app_store_id" content="686449807">
+<meta property="al:ios:app_name" content="Telegram Messenger">
+<meta property="al:ios:url" content="tg://resolve?domain=OKXAnnouncements">
+
+<meta property="al:android:url" content="tg://resolve?domain=OKXAnnouncements">
+<meta property="al:android:app_name" content="Telegram">
+<meta property="al:android:package" content="org.telegram.messenger">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@Telegram">
+<meta name="twitter:description" content="TG Group: https://t.me/OKXOfficial_English
+Campaign: https://t.me/okx_campaign_announcements
+Web3: https://t.me/okxwalletannouncement
+Discord: https://discord.gg/okx
+X: https://x.com/okx
+Sign Up: https://www.okx.com/account/register?channelid=ACE505900
+">
+
+    <link rel="prev" href="/s/OKXAnnouncements?before=7429">
+<link rel="canonical" href="/s/OKXAnnouncements?before=7449">
+
+    <script>window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement&&document.documentElement.classList&&document.documentElement.classList.add('theme_dark');</script>
+    <link rel="icon" type="image/svg+xml" href="//telegram.org/img/website_icon.svg?4">
+<link rel="apple-touch-icon" sizes="180x180" href="//telegram.org/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="//telegram.org/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="//telegram.org/img/favicon-16x16.png">
+<link rel="alternate icon" href="//telegram.org/img/favicon.ico" type="image/x-icon" />
+    <link href="//telegram.org/css/font-roboto.css?1" rel="stylesheet" type="text/css">
+    <link href="//telegram.org/css/widget-frame.css?75" rel="stylesheet" media="screen">
+    <link href="//telegram.org/css/telegram-web.css?39" rel="stylesheet" media="screen">
+    <script>TBaseUrl='/';</script>
+    <style>        .user-color-12 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #3391d4 0px, #3391d4 5px, #7dd3f0 5px, #7dd3f0 10px);
+          --user-accent-color: #3391d4;
+          --user-background: #3391d41f;
+        }        .user-color-10 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #27a910 0px, #27a910 5px, #a7dc57 5px, #a7dc57 10px);
+          --user-accent-color: #27a910;
+          --user-background: #27a9101f;
+        }        .user-color-8 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #e0802b 0px, #e0802b 5px, #fac534 5px, #fac534 10px);
+          --user-accent-color: #e0802b;
+          --user-background: #e0802b1f;
+        }        .user-color-7 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #e15052 0px, #e15052 5px, #f9ae63 5px, #f9ae63 10px);
+          --user-accent-color: #e15052;
+          --user-background: #e150521f;
+        }        .user-color-9 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #a05ff3 0px, #a05ff3 5px, #f48fff 5px, #f48fff 10px);
+          --user-accent-color: #a05ff3;
+          --user-background: #a05ff31f;
+        }        .user-color-11 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #27acce 0px, #27acce 5px, #82e8d6 5px, #82e8d6 10px);
+          --user-accent-color: #27acce;
+          --user-background: #27acce1f;
+        }        .user-color-13 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #dd4371 0px, #dd4371 5px, #ffbe9f 5px, #ffbe9f 10px);
+          --user-accent-color: #dd4371;
+          --user-background: #dd43711f;
+        }        .user-color-14 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #247bed 0px, #247bed 5px, #f04856 5px, #f04856 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #247bed;
+          --user-background: #247bed1f;
+        }        .user-color-15 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #d67722 0px, #d67722 5px, #1ea011 5px, #1ea011 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #d67722;
+          --user-background: #d677221f;
+        }        .user-color-16 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #179e42 0px, #179e42 5px, #e84a3f 5px, #e84a3f 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #179e42;
+          --user-background: #179e421f;
+        }        .user-color-17 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #2894af 0px, #2894af 5px, #6fc456 5px, #6fc456 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #2894af;
+          --user-background: #2894af1f;
+        }        .user-color-18 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #0c9ab3 0px, #0c9ab3 5px, #ffad95 5px, #ffad95 10px, #ffe6b5 10px, #ffe6b5 15px);
+          --user-accent-color: #0c9ab3;
+          --user-background: #0c9ab31f;
+        }        .user-color-19 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #7757d6 0px, #7757d6 5px, #f79610 5px, #f79610 10px, #ffde8e 10px, #ffde8e 15px);
+          --user-accent-color: #7757d6;
+          --user-background: #7757d61f;
+        }        .user-color-20 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #1585cf 0px, #1585cf 5px, #f2ab1d 5px, #f2ab1d 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #1585cf;
+          --user-background: #1585cf1f;
+        }        body.dark .user-color-12, html.theme_dark .user-color-12 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #52bfff 0px, #52bfff 5px, #0b5494 5px, #0b5494 10px);
+          --user-accent-color: #52bfff;
+          --user-background: #52bfff1f;
+        }        body.dark .user-color-10, html.theme_dark .user-color-10 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #a7eb6e 0px, #a7eb6e 5px, #167e2d 5px, #167e2d 10px);
+          --user-accent-color: #a7eb6e;
+          --user-background: #a7eb6e1f;
+        }        body.dark .user-color-8, html.theme_dark .user-color-8 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ecb04e 0px, #ecb04e 5px, #c35714 5px, #c35714 10px);
+          --user-accent-color: #ecb04e;
+          --user-background: #ecb04e1f;
+        }        body.dark .user-color-7, html.theme_dark .user-color-7 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ff9380 0px, #ff9380 5px, #992f37 5px, #992f37 10px);
+          --user-accent-color: #ff9380;
+          --user-background: #ff93801f;
+        }        body.dark .user-color-9, html.theme_dark .user-color-9 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #c697ff 0px, #c697ff 5px, #5e31c8 5px, #5e31c8 10px);
+          --user-accent-color: #c697ff;
+          --user-background: #c697ff1f;
+        }        body.dark .user-color-11, html.theme_dark .user-color-11 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #40d8d0 0px, #40d8d0 5px, #045c7f 5px, #045c7f 10px);
+          --user-accent-color: #40d8d0;
+          --user-background: #40d8d01f;
+        }        body.dark .user-color-13, html.theme_dark .user-color-13 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ff86a6 0px, #ff86a6 5px, #8e366e 5px, #8e366e 10px);
+          --user-accent-color: #ff86a6;
+          --user-background: #ff86a61f;
+        }        body.dark .user-color-14, html.theme_dark .user-color-14 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #3fa2fe 0px, #3fa2fe 5px, #e5424f 5px, #e5424f 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #3fa2fe;
+          --user-background: #3fa2fe1f;
+        }        body.dark .user-color-15, html.theme_dark .user-color-15 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ff905e 0px, #ff905e 5px, #32a527 5px, #32a527 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #ff905e;
+          --user-background: #ff905e1f;
+        }        body.dark .user-color-16, html.theme_dark .user-color-16 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #66d364 0px, #66d364 5px, #d5444f 5px, #d5444f 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #66d364;
+          --user-background: #66d3641f;
+        }        body.dark .user-color-17, html.theme_dark .user-color-17 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #22bce2 0px, #22bce2 5px, #3da240 5px, #3da240 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #22bce2;
+          --user-background: #22bce21f;
+        }        body.dark .user-color-18, html.theme_dark .user-color-18 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #22bce2 0px, #22bce2 5px, #ff9778 5px, #ff9778 10px, #ffda6b 10px, #ffda6b 15px);
+          --user-accent-color: #22bce2;
+          --user-background: #22bce21f;
+        }        body.dark .user-color-19, html.theme_dark .user-color-19 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #9791ff 0px, #9791ff 5px, #f2731d 5px, #f2731d 10px, #ffdb59 10px, #ffdb59 15px);
+          --user-accent-color: #9791ff;
+          --user-background: #9791ff1f;
+        }        body.dark .user-color-20, html.theme_dark .user-color-20 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #3da6eb 0px, #3da6eb 5px, #eea51d 5px, #eea51d 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #3da6eb;
+          --user-background: #3da6eb1f;
+        }.user-color-6, .user-color-4, .user-color-2, .user-color-0, .user-color-1, .user-color-3, .user-color-5,   .user-color-default {
+    --user-accent-color: var(--accent-color);
+    --user-accent-background: var(--accent-background);
+    --user-line-gradient: linear-gradient(45deg, var(--accent-color), var(--accent-color));
+  }</style>
+  </head>
+  <body class="widget_frame_base tgme_webpreview emoji_image thin_box_shadow tme_mode no_transitions">
+    <div class="tgme_background_wrap">
+      <canvas id="tgme_background" class="tgme_background" width="50" height="50" data-colors="dbddbb,6ba587,d5d88d,88b884"></canvas>
+      <div class="tgme_background_pattern"></div>
+    </div>
+    <header class="tgme_header search_collapsed">
+  <div class="tgme_container">
+    <div class="tgme_header_search">
+      <form class="tgme_header_search_form" action="/s/OKXAnnouncements">
+        <svg class="tgme_header_search_form_icon" width="20" height="20" viewBox="0 0 20 20"><g fill="none" stroke="#7D7F81" stroke-width="1.4"><circle cx="9" cy="9" r="6"></circle><path d="M13.5,13.5 L17,17" stroke-linecap="round"></path></g></svg>
+        <input class="tgme_header_search_form_input js-header_search" placeholder="Search" name="q" autocomplete="off" value="" />
+        <a href="/s/OKXAnnouncements" class="tgme_header_search_form_clear"><svg class="tgme_action_button_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="20" height="20"><g class="icon_body" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#000000" stroke-width="1.5"><path d="M6 14l8-8m0 8L6 6" stroke-dasharray="0,11.314" stroke-dashoffset="5.657"/><path d="M26 14l8-8m0 8l-8-8" stroke-dasharray="0.371,10.943" stroke-dashoffset="5.842"/><path d="M46 14l8-8m0 8l-8-8" stroke-dasharray="1.982,9.332" stroke-dashoffset="6.647756"/><path d="M66 14l8-8m0 8l-8-8" stroke-dasharray="5.173,6.14" stroke-dashoffset="8.243"/><path d="M86 14l8-8m0 8l-8-8" stroke-dasharray="7.866,3.448" stroke-dashoffset="9.59"/><path d="M106 14l8-8m0 8l-8-8" stroke-dasharray="9.471,1.843" stroke-dashoffset="10.392"/><path d="M126 14l8-8m0 8l-8-8" stroke-dasharray="10.417,0.896" stroke-dashoffset="10.866"/><path d="M146 14l8-8m0 8l-8-8" stroke-dasharray="10.961,0.353" stroke-dashoffset="11.137"/><path d="M166 14l8-8m0 8l-8-8" stroke-dasharray="11.234,0.08" stroke-dashoffset="11.274"/><path d="M186 14l8-8m0 8l-8-8"/></g></svg></a>
+      </form>
+    </div>
+    <div class="tgme_header_right_column">
+      <section class="tgme_right_column">
+        <div class="tgme_channel_info">
+          <div class="tgme_channel_info_header">
+            <i class="tgme_page_photo_image bgcolor5" data-content="OA"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i>
+            <div class="tgme_channel_info_header_title_wrap">
+              <div class="tgme_channel_info_header_title"><span dir="auto">OKX Announcements</span></div>
+              <div class="tgme_channel_info_header_labels"><i class="verified-icon"> ✔</i></div>
+            </div>
+            <div class="tgme_channel_info_header_username"><a href="https://t.me/OKXAnnouncements">@OKXAnnouncements</a></div>
+          </div>
+          <div class="tgme_channel_info_counters"><div class="tgme_channel_info_counter"><span class="counter_value">913K</span> <span class="counter_type">subscribers</span></div><div class="tgme_channel_info_counter"><span class="counter_value">5.22K</span> <span class="counter_type">photos</span></div><div class="tgme_channel_info_counter"><span class="counter_value">251</span> <span class="counter_type">videos</span></div><div class="tgme_channel_info_counter"><span class="counter_value">5</span> <span class="counter_type">files</span></div><div class="tgme_channel_info_counter"><span class="counter_value">5.41K</span> <span class="counter_type">links</span></div></div>
+          <div class="tgme_channel_info_description">TG Group: <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener">https://t.me/OKXOfficial_English</a><br/>Campaign: <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener">https://t.me/okx_campaign_announcements</a><br/>Web3: <a href="https://t.me/okxwalletannouncement" target="_blank" rel="noopener">https://t.me/okxwalletannouncement</a><br/>Discord: <a href="https://discord.gg/okx" target="_blank" rel="noopener">https://discord.gg/okx</a><br/>X: <a href="https://x.com/okx" target="_blank" rel="noopener">https://x.com/okx</a><br/>Sign Up: <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener">https://www.okx.com/account/register?channelid=ACE505900</a></div>
+          <a class="tgme_channel_download_telegram" href="//telegram.org/dl?tme=9480c407672544d24e_5770308230404659824">
+            <svg class="tgme_channel_download_telegram_icon" width="21px" height="18px" viewBox="0 0 21 18"><g fill="none"><path fill="#ffffff" d="M0.554,7.092 L19.117,0.078 C19.737,-0.156 20.429,0.156 20.663,0.776 C20.745,0.994 20.763,1.23 20.713,1.457 L17.513,16.059 C17.351,16.799 16.62,17.268 15.88,17.105 C15.696,17.065 15.523,16.987 15.37,16.877 L8.997,12.271 C8.614,11.994 8.527,11.458 8.805,11.074 C8.835,11.033 8.869,10.994 8.905,10.958 L15.458,4.661 C15.594,4.53 15.598,4.313 15.467,4.176 C15.354,4.059 15.174,4.037 15.036,4.125 L6.104,9.795 C5.575,10.131 4.922,10.207 4.329,10.002 L0.577,8.704 C0.13,8.55 -0.107,8.061 0.047,7.614 C0.131,7.374 0.316,7.182 0.554,7.092 Z"></path></g></svg>Download Telegram
+          </a>
+          <div class="tgme_footer">
+            <div class="tgme_footer_column">
+              <h5><a href="//telegram.org/faq">About</a></h5>
+            </div>
+            <div class="tgme_footer_column">
+              <h5><a href="//telegram.org/blog">Blog</a></h5>
+            </div>
+            <div class="tgme_footer_column">
+              <h5><a href="//telegram.org/apps">Apps</a></h5>
+            </div>
+            <div class="tgme_footer_column">
+              <h5><a href="//core.telegram.org/">Platform</a></h5>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="tgme_header_info">
+      <a class="tgme_channel_join_telegram" href="//telegram.org/dl?tme=9480c407672544d24e_5770308230404659824">
+        <svg class="tgme_channel_join_telegram_icon" width="19px" height="16px" viewBox="0 0 19 16"><g fill="none"><path fill="#ffffff" d="M0.465,6.638 L17.511,0.073 C18.078,-0.145 18.714,0.137 18.932,0.704 C19.009,0.903 19.026,1.121 18.981,1.33 L16.042,15.001 C15.896,15.679 15.228,16.111 14.549,15.965 C14.375,15.928 14.211,15.854 14.068,15.748 L8.223,11.443 C7.874,11.185 7.799,10.694 8.057,10.345 C8.082,10.311 8.109,10.279 8.139,10.249 L14.191,4.322 C14.315,4.201 14.317,4.002 14.195,3.878 C14.091,3.771 13.926,3.753 13.8,3.834 L5.602,9.138 C5.112,9.456 4.502,9.528 3.952,9.333 L0.486,8.112 C0.077,7.967 -0.138,7.519 0.007,7.11 C0.083,6.893 0.25,6.721 0.465,6.638 Z"></path></g></svg>Join
+      </a>
+      <a class="tgme_header_link" href="https://t.me/OKXAnnouncements">
+        <i class="tgme_page_photo_image bgcolor5" data-content="OA"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i>
+        <div class="tgme_header_title_wrap">
+          <div class="tgme_header_title"><span dir="auto">OKX Announcements</span></div>
+          <div class="tgme_header_labels"><i class="verified-icon"> ✔</i></div>
+        </div>
+        <div class="tgme_header_counter">913K subscribers</div>
+      </a>
+    </div>
+  </div>
+</header>
+<main class="tgme_main" data-url="/OKXAnnouncements">
+  <div class="tgme_container">
+    <section class="tgme_channel_history js-message_history">
+      <div class="tgme_widget_message_centered js-messages_more_wrap"><a href="/s/OKXAnnouncements?before=7429" class="tme_messages_more js-messages_more" data-before="7429"></a></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7429" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQyOSwidCI6MTc5NjA0MDYyMCwiaCI6ImE5ZGI5MTk0NmViNTMxYjczMyJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_video_player js-message_video_player" href="https://t.me/OKXAnnouncements/7429"><i class="tgme_widget_message_video_thumb" style="background-image:url('https://cdn5.telesco.pe/file/A01IVPka8AlLDQn46CV_EgUg5tWALc7J5fx4fIQ5PMpoVjtBqJFt4sClLS_xs4I6niaw92CXs6Qo_hsmF4ovxpkRHvX7O1FopxypI_SU0Z72oRTgLlLemI7cfExX1whdHQd6uD2a4159avcn_pfIa8kX9RgrgTKYXVw-J-8BRbuhzkvOM0rYc-V821iyGZwH1cflrBdWjFd0yO9g1zcTamKfBpI6TdsaukGvy6Anut_tJSLexSqtmkJcEAEHJhS9QHXP5e6MhwKgRayZmLzaLaUQlVALJZxnwg3_JBCOAbzqaFR5aXpbt1xCkw4KXTK_m_6NS2vJUFjoWnCFpGR5zA')"></i>
+
+<div class="tgme_widget_message_video_wrap" style="width:1600px;padding-top:100%">
+  <video src="https://cdn5.telesco.pe/file/b55f613a35.mp4?token=mdjkuczl0NvAdzI_eqO6w3vDm91H2hkU9O1u7fJDIRQxzpSn-exA4G0kmpko1Ng-ffTH5pyHKAY07FoYpQ7sI9KIjLUMU4BWX4J6QnLm1_Akmk1rdir7XTKVh1zJ_TA-3RmaroDbdhIqpK49hb6oO4ho1UlhH-40wV38nu5rrhVTo3YR9Yr5Ufi7D0zzIX1AQ7XZQYM2UiV2CMQbK701ED8iU01aEO0M8GlIRSwcJyC4DE8ypd76xTL1B99-60Upn-195feV2y98fXTKOLgrtwgqRVmWxA9HX265qghxzH7GZUQVitkZTNU-7M6KcOVxdPxPfz-P6oKThsgSMP-lKw" class="tgme_widget_message_video js-message_video" width="100%" height="100%" preload muted autoplay loop playsinline></video>
+</div>
+
+<div class="message_media_not_supported_wrap">
+  <div class="message_media_not_supported">
+    <div class="message_media_not_supported_label">This media is not supported in your browser</div>
+    <span class="message_media_view_in_telegram">VIEW IN TELEGRAM</span>
+  </div>
+</div></a><div class="tgme_widget_message_text js-message_text" dir="auto">Bought GTA 6 with your OKX Card? <br/><br/>Quick side mission before you fire up the PS5: watch the <a href="https://x.com/search?q=%24xTTWO&amp;amp;src=cashtag_click" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">&#036;xTTWO</a> charts on the OKX app. <br/><br/><a href="https://www.okx.com/trade-spot/xttwo-usdt?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i>Learn more</a><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.41K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7429"><time datetime="2026-11-19T01:08:04+00:00" class="time">01:08</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7430" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzMCwidCI6MTc5NjA0MDYyMCwiaCI6IjA0MGRlMmFlMjllNGFkNDMxYiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6339177897481933797 1475954870_460002277" href="https://t.me/OKXAnnouncements/7430" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/QKmPFPbQUG0t5gNzWRFCvlByEETa38w81uT5KSIb8fMhcdNvAENPt5vwH1x1Cg7urkF1X1A_-r7uhHB1rXpq502O4a7_1D7XbHh7JrvToKYPlFLZXhlmv_CB9SM6WyQl22muQibn9WtkdnEDp1lWiDf2C0sI46Mwbdlh3P1wLWDoD1J8aqZtbna1T6AYagq39pm4uUOcBL42-oAzFzRZWSmj21APllRtzbWh_B9BTYQ2Ep-vYeE3bopQVzL8GcXTYlc_Ot49tWT5pjOLCMdBm5Kf4-jlJk0nVh3qsmC694BT2wENP5JzCydpreEuFl6DOeJu2Yo8mS3hdQJJ-wVLrw.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">Trade tokenized market spotlight stocks on our DEX for a chance to get a share of 180K USDG in rewards.<br/><br/>Eligible <a href="https://t.me/xStocksFi" target="_blank">@xStocksFi</a> tokenized stocks: NVDAx, TSLAx, AAPLx, AMZNx, TTWOx, QQQx, SPYx<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i><a href="https://web3.okx.com/ul/3mkWxk?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join now</a><br/><br/>Ends Nov 27, 11am UTC.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.47K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;edited &nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7430"><time datetime="2026-11-19T04:00:16+00:00" class="time">04:00</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7431" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzMSwidCI6MTc5NjA0MDYyMCwiaCI6IjcyZTA1NmE5MDUyN2M0ZjM5OSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6339177897481934011 1475954870_460002491" href="https://t.me/OKXAnnouncements/7431" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/FOC7JgkZEzVXj3gZgmwHpV91sD5fo174dEkb-bdUR6dwOcZLz7ARQ5ofqYp83WZNf1lgRl0WUnK_Z6GRNo8GU-VKhrjoUrq_jbDNAQXs6_0s-FXX4TMObk4jswy7KC9wLXPmZvU068Ma3LPa_RVKb6bYcwK3FMBpXJOM4SHic0Y3LLngM95AIWIC575DZ2sGVufkQnF77_RmuCaf4tvY7Ui0zKHdWl10uJU_q_GY0VA8tVfcXoxCpLy6whUtYPeOnA5cli9npQMkUKLMCljYbmbrDiZlIW830apNh9WcR677w33JBCBU3_P92V3ZGe2mfs__vcHxKEvsq9C7nXp8eg.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Understand the story before making your call.</b><br/><br/>How much will Anthropic’s stock move on IPO day? Head to OKX Orbit to explore different takes on valuation, expectations and first-day trading under <a href="?q=%23AnthropicIPOUpdates">#AnthropicIPOUpdates</a>.<br/><br/>Read different perspectives, share your own, and join the Anthropic IPO Carnival. Make your call in Outcomes or take part in the trading competition for a share of 250,000 USDT in total rewards.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i><a href="https://www.okx.com/campaigns/anthropic-ipo-campaign?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join now</a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918F.png')"><b>👏</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.66K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7431"><time datetime="2026-11-19T08:00:09+00:00" class="time">08:00</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7432" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzMiwidCI6MTc5NjA0MDYyMCwiaCI6ImY3ZjIzMGZlNjgxYThhZTY1OSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6339177897481934229 1475954870_460002709" href="https://t.me/OKXAnnouncements/7432" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/ukmCVo0psWyGYnA_J-QDqSp-POOu83S9qEJ73wr6ekzHKC_AFEfFPv_45N0QGHC_qRSXi_2rtuyphk0ZPBiu9yUJIeGRERQ4KcITr2BoSwwjIf2tNNH3Y28c4iuATA5PC96IW7GRvI20tmg_biAIM6hFk44nl4JK6qbV_4zFlE7af1t7q_SxW2BDN6R_rsuqxs71S95PEJgnbuJ8KpB58QSWwt6zLVpLhr51ez8OjETancrc3maMdpKUPcRq3Qs1WNAMgTOfZR7ptIB5Z7Ri7RuIiGGaZEenHK7n1p1YtvYtYubjCWYHxYFl1NtwVwh5CQHzTuYG_bi4lNBfesqoEg.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Anthropic&#39;s highly anticipated IPO is approaching.</b><br/><br/>Our DEX is preparing to support &#036;ANTx trading from day one, expanding our <a href="https://t.me/xStocksFi" target="_blank">@xStocksFi</a> tokenized equity offering.<br/><br/>Trade 24/7 on <a href="https://t.me/XLayerOfficial" target="_blank">@XLayerOfficial</a>, with zero gas fees.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>5</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E89.png')"><b>🎉</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.85K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7432"><time datetime="2026-11-19T12:00:07+00:00" class="time">12:00</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7433" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzMywidCI6MTc5NjA0MDYyMCwiaCI6IjM4NzkxYjAxMjJlNmZhNzRhNiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6053199321143906808 1409370294_460001784" href="https://t.me/OKXAnnouncements/7433" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/Kv449Bo2lZ2R2cBsVccWAkA1x1Cjbzt_sIj86mJSQuFPjkbztsm16wHDt4uTbdvzHdLZaguik1i2vh3jPf2_4osIdp9sKfWoLdZ8O2Dpu-4oqMzA3oyxdvOqSi3NCHFemNG4hWdVNLMiGVDYUV-4YbvD2V3SMKziRLL79h_OTiHT9ZZl9HWkL_Fwsry0HpfokXllC8Rph5WsLQXfVW-S2sQ5RV2kWU0A52XsYDbG6rzF-E1oM-bGFnWAUNRDn-7Xsblo5juUPvCh6hCen0nCAlCRx7fBMu8CocycoOa6M1LBO59uPA7m4D9f8Zn-Ed5tzaQkMRmAg58lZGw56XWO9Q.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">xANT/USDC spot trading is now live on OKX.<br/><br/>Trade Anthropic tokenized stock on OKX. Check availability in your region through the app.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i> <a href="https://www.okx.com/help/okx-to-list-usdc-trading-pairs-for-tokenized-stocks-xant?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>Learn more</b></a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>1</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.62K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7433"><time datetime="2026-11-20T01:27:13+00:00" class="time">01:27</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7434" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzNCwidCI6MTc5NjA0MDYyMCwiaCI6Ijc5OTA0MjUxYmEwMDliNzEyMSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6053199321143906839 1409370294_460001815" href="https://t.me/OKXAnnouncements/7434" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/EsXQBzNvhtuvLdg18naRzDvqUazlwTuzOdhn0JZu9VDmzyfKsFzb-uQnUf8UhLAi1rqM8cwZMBsvmL3F2rCz6zKZIpHOviunn9spF_UHYv2vE48nFP3_8W7otwx5sy8vxN3FBRNSW2r87QnBk-vpGiTQHUKHXVBUCf5ff8PFJ9RijGgppg52MHebizs6t_xfne2-WQ6DjJ9k5guiNI0tHiXVSw9jeMQhNHkBL0gxJ9fiwjwHCZEnrIJJpmXt3mnrx8sjJqL62IIsIBcDkqqJE-AhUDXm5Ozo4Zg9eAxutJctRoGqypnVbbGur_yPKdZzRnRNnMatnajOzEOp7Eontg.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">ANTx is now trading on our DEX via xStocksFi<br/><br/>Trade anytime with 0 gas fees on XLayerOfficial<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i> <a href="https://web3.okx.com/token/x-layer/0x909369940f22dc1c143ac78753a33f41597138b1?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>Explore now</b></a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>1</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09FA4A9.png')"><b>🤩</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.41K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7434"><time datetime="2026-11-20T04:00:31+00:00" class="time">04:00</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7435" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzNSwidCI6MTc5NjA0MDYyMCwiaCI6IjM4MmU1OWNlNjYyY2ZmODZhMSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6053199321143906868 1409370294_460001844" href="https://t.me/OKXAnnouncements/7435" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/cNJ2Fk4gwz-jxARy18yU9UqXGmD5qrA7il-SRreIRlti9Y77AHBLQd47wjma8wvQ__-iDNPT9hqeVifwbQa0dAv31HJ_STftKl3RxHX1JGw68a53IycQht5XlVeQlzXXRlZoGSxnallgz68PMYorFeUBjUW_xN8HJBCsV5k5Kt6b50au87pzUHxQ_PG-OD35nMs7r0E_MeuZ3pTdKWEQZrmIXnzM-9mp1z3XQ3zPxMSS7cmbLPlWvW-gQHY-9DkPZ0ZBVMoMfin1Y87LL7VLHtccplpL6r1_SRuLjwXHR70508HXMZdvmxYzdu2Q_WQzSlJJpDwBHSW1oIoaI7yosA.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">Have a take on Outcomes? Share it on OKX Orbit.<br/><br/>Following Anthropic? Share your analysis on Orbit and take part in its dedicated Outcomes events for a chance to share the 50,000 USDT prize pool.<br/><br/>Whether you’re an experienced creator or posting for the first time, your perspective is welcome. Standout creators may also be considered for rewards and future collaboration opportunities.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i> <a href="https://okx.com/ul/bzI58jW?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>Read to find out how to get involved</b></a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i> <a href="https://okx.com/ul/OIhTl3?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>Join Anthropic IPO Carnival now</b></a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>4</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>1</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918F.png')"><b>👏</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.56K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7435"><time datetime="2026-11-20T07:00:18+00:00" class="time">07:00</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7436" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzNiwidCI6MTc5NjA0MDYyMCwiaCI6IjkwYmRjY2ZhYWNkODk5NTY3YSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6052996461248583360 1409323062_460003008" href="https://t.me/OKXAnnouncements/7436" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/pvgi8M29w3TWnrqbqHoXOVk-GgOQSKT9ad7CDJq9kNb70mi24ITVQU3cV2pfUhv7aggkSh7ym9nMEJF5F-jj5pUMw3vUX9MtkmgFYXM4y_t1Y_GFdkJ2HuyY9qlksxtDU0f_7cZ0hzP2YvtX5FVqDZFOpR4IZCa8TXC4Tzj9bWudo5W5M4I6TKV1-mKr0hVS7M6OYY5jWHPuBLmYioAiDPkUb4I-tqheyEuqkXSm6gvZV6LbcqBzDvmQbNTuebbbBLMABfKLiwercbEwqjyg_MrS-aur-d66GWhgJw9orVeA7YaU5e8-xXGU_nT82fz5DKEhypjTmQ88WyqrgSakXw.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>More ways to earn with </b><a href="https://x.com/xStocksFi" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>@xStocksFi</b></a><b> on </b><a href="https://x.com/XLayerOfficial" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>@XLayerOfficial</b></a><b>. </b><br/><br/>Hold, borrow against or provide liquidity with tokenized stocks for +45% xPoints. <br/><br/>Use eligible stocks as collateral on <a href="https://x.com/Morpho" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">@Morpho</a> for a share of 200K USDC in rewards, with up to 10% bonus APR.<br/><br/><a href="https://web3.okx.com/ul/i2u7YS?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i> Join now</a> <br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>4</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>2</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.55K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7436"><time datetime="2026-11-20T10:17:25+00:00" class="time">10:17</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7437" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzNywidCI6MTc5NjA0MDYyMCwiaCI6ImE3NzhlYTM3OGY2ZWZiMTgyNyJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6052996461248583409 1409323062_460003057" href="https://t.me/OKXAnnouncements/7437" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/Uq39tqVlbc-7CLOhe2uy1-wcQF5qc3CAXv-VYd6uByy8dPY-DcafxTnBSlhsjFq8uvmi9UgP38HIFKL5C90YZFXAiYdx3Q1Lw1dOHVEn4Lr-_nClRMRWljwxmnVuzKGKiDMb_6KjWR5WmenDsMY-U4r2srxs10_bxE18ESfZXF_HE9egB_owCORjWv4ouwX_iBLe1Cb0i9JQM0vjiBBNNurWAfzef-RHy3LT47N2x34Ep19rZuzNSeIUGfxjvE53pehfYsFOs8qkSTTiavfPpbIjpZBb6OLByaTgs5LUbp0aFNt9XSulw9NROhbchkivySVyVjC3a-dRbyL1eVWpFg.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:55.875%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8F86.png')"><b>🏆</b></i> Winner Announcement: OKX Vision Beyond Reality  <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8F86.png')"><b>🏆</b></i></b><br/><br/>Thank you to everyone who joined our <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E89.png')"><b>🎉</b></i> OKX Vision Beyond Reality <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E89.png')"><b>🎉</b></i> , and participated in the event.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09FA5B3.png')"><b>🥳</b></i> Congratulations to all the winners （TG , DC )<i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i><br/><a href="https://t.me/alamgir6262" target="_blank">@alamgir6262</a><br/><a href="https://t.me/fileclose804" target="_blank">@fileclose804</a><br/><a href="https://t.me/itx_saad24" target="_blank">@itx_saad24</a><br/><a href="https://t.me/lb_Eric" target="_blank">@lb_Eric</a><br/>Nemouniverse<br/><a href="https://t.me/okexlover1" target="_blank">@okexlover1</a><br/><a href="https://t.me/Ozgaytur34" target="_blank">@Ozgaytur34</a><br/><a href="https://t.me/Pakhtoonkhattak" target="_blank">@Pakhtoonkhattak</a><br/><a href="https://t.me/t1tanbl4ze0" target="_blank">@t1tanbl4ze0</a><br/><br/>Disclaimer:<br/>OKX will solely determine which participant is qualified for rewards. All decisions made by OKX are final and binding. No appeals or requests for reconsideration will be accepted.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E89.png')"><b>🎉</b></i>7</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>3</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>3</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9881.png')"><b>😁</b></i>2</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">2.07K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7437"><time datetime="2026-11-20T11:33:55+00:00" class="time">11:33</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7438" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzOCwidCI6MTc5NjA0MDYyMCwiaCI6IjU3YjViNzlkNTZhNDI3OTRlMiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6055248261062267867 1409847350_460002267" href="https://t.me/OKXAnnouncements/7438" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/vcG-rkJQO609odeLJxQvH_CtW5jya9X98Dpj5cAr4X6cmhaUikDaOnlEYaaY1b1kPV6VdlUlSYkF0MxwsbySuDKQN_ff2O3-EXhgXgv5ypLgEPeElc9eN6xhSYd8GGwMVBwlavU1b0udw-tWXVpTT7TUBE6muDCoodt-FrrGfV7Xz7D-IBppLxhi5Oe2hZCt0OZsTJFQT3ZrzO9x9vXdNKOpHwVOOKi6h6KGum-kfELGJijO0bvTO2sV0FcNefOgocICzWq_Pp4LZEgUKUc9azWaOaOTOxMzqWxnxjOjppMUocWNXq8cYlMLRC2SjHiQjO1ClrA4JBAGzoRx4VMsSg.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Built for Europe. Here for the long run.</b><br/><br/>Earn 8% APR paid over 3 months when you deposit eligible crypto like BTC, SOL, ETH, XRP and more.<br/><br/>Live in France, Spain, Italy, Poland, Sweden and Belgium until December 10.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i> <a href="https://my.okx.com/en-eu/campaigns/deposit-bonus-november-8-percent-apr?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>Learn more</b></a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>8</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>3</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918F.png')"><b>👏</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">2.01K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7438"><time datetime="2026-11-21T12:00:20+00:00" class="time">12:00</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7439" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQzOSwidCI6MTc5NjA0MDYyMCwiaCI6IjJjNDFjMTZiMzEyZjJiNThlYyJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap blured 6061883349879427788 1411392202_460001996" href="https://t.me/OKXAnnouncements/7439" style="width:442px;background-image:url('https://cdn5.telesco.pe/file/u3ZNpAtoGSpQUaDS_cQigLhMn2PmOmLAjJLnrC0R9ADFKQgAdy3rAMTUIG7qvNVmbuN7feNgCre1CgWIMLHS0cYXBVJ6MXuD5NRJxonKX1tRSqTdFP0UIsr5njOVLN6qpySypmWOt6wm_gGEuhPgjk7R9z93TewFTVNxzl2UmN774rtlulJ1OIAuo888VeK5HOz2vlNY60Muvu-aF79g5Rk-4KwjorJNss7ZwmRkwFM37K118J9XtNC6QXpkSI13muiDEyT5H800XzzYQj8TKNUMqune7HU_fSATvlhkPvqIwt00OaRnAtua2cxJQ8sSMThYBMxyMg3EBuCVXg0beA.jpg')">
+  <div class="tgme_widget_message_photo" style="width:73.666666666667%;padding-top:133.33333333333%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Weekly Crypto Brief is live <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F938A.png')"><b>📊</b></i></b><br/><br/>Market insights. Key trends. Strong signals.<br/>All in one place — everything that shaped last week in crypto.<br/>Dive into the poster.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>4</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>3</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>2</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.55K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7439"><time datetime="2026-11-23T09:13:10+00:00" class="time">09:13</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7440" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0MCwidCI6MTc5NjA0MDYyMCwiaCI6ImQ0NGQ2ZTU3MThhM2M0ODhiOCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6064135149693113385 1411916490_460002345" href="https://t.me/OKXAnnouncements/7440" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/HiJDekheUTVGdH4UBE8vnB-yao_nxMLWLliDnVdFwypLWLShX_30hsTHYnt_oUmZok6lWnKwFinPYeEdqGAMzAOzTqXzGH6yBgXCIPYxdQ813O05dUL5ADBbJiYApiK8qr1JLENwyd5kGLDp7ctDgPopX0QWH8BQ8RZyy089pQ0123uSuVjNkuG32_bPnQ-gVzJ3AoVpKNomqya8IhkLDRcf843cVOA4nk5OGV241KXES_dJBjgDyunS2hLMe7RgnHlbWz-1OkmdxJVEYCNRAN81Qx2tuKgBO9wleNEiFLeMO5ibiOxMKnQIb1S06Ah4lvF9Faw_GNqynURa5IJQTw.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Your trading history opens doors.</b><br/><br/>VIP elsewhere, or meet the volume or asset requirements?<br/><br/>Apply for OKX VIP Status Matching with proof of eligibility to access lower trading fees if approved.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i><a href="https://www.okx.com/vip?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Learn more</a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09FA4A9.png')"><b>🤩</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.5K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7440"><time datetime="2026-11-24T03:37:15+00:00" class="time">03:37</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7441" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0MSwidCI6MTc5NjA0MDYyMCwiaCI6ImQxMWQ1ZDI1OTU0NDBlN2Q0NCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6066386949506799103 1412440778_460002815" href="https://t.me/OKXAnnouncements/7441" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/hMRfyrPh8rADAnYWh28MBH4ujDupfvsFivALHVnDqwg2-D9c5j4zNPzjO3te46NZaq5GbzuB-nbqHzBVqAUnhsnDXkeaR-BGulOmwVjy25n_Pv0rUE61jJMkvlFUFmdlpv0c358gEiHhDWwl2rDFmDtL--3oRoyD8VGknO3uJDaldmr7b9xRQkS8--wi4EbP3Y87XBleMD6Dj274J2DBGZYS7AN2A1DHDBZnKg98-xtX83yJ-SdWH1fvw4reclZo3ak0fm6KkYAa0Fj87QiFP1pENJe4VXZoO76epYSs2u5rHZBkwi6o7vbn5nUCoQkBprIXEMu8JYHNiv1MTX5O8w.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Get a share of 50K USDG in rewards when you trade ANTx on our DEX.</b><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i><a href="https://web3.okx.com/ul/S7xw1J?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join now</a> <br/><br/>Ends Nov 27, 10am UTC.<br/><br/>Beyond trading, you can also earn additional incentives by providing ANTx liquidity on X Liquidity.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E89.png')"><b>🎉</b></i>3</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>2</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.55K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7441"><time datetime="2026-11-24T07:00:21+00:00" class="time">07:00</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7442" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0MiwidCI6MTc5NjA0MDYyMCwiaCI6IjJiYjYzNmM3YzQ0YWZhNWY5ZSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6066436844141878287 1412452395_460004367" href="https://t.me/OKXAnnouncements/7442" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/IdheYov93NJAJMzrHRuEVu3uLpefG0tm9DwBQRviKQgIzQENtPAKSLY4oKwvei0z4wb8jHy1mO_5HLhqfdAFodNBppaxWjDanQeUxWrWdWkHos2YIIZDVCZhkEv3bnqULiuC1pL6dqTw1LaGvLDT0kRfayTbGOFueZbaNQIOpfnsAVRzAdWQ7d_UR8CvWbbyN24EfqVzvU6oF096DAshTxbEcS5m2Ryfc6EMn4G7hE0-ReL_QazB971HA8D56xHKxnVa6M3IqyEtM5lgI-h9iUUmazgx6nDaifZ_odyKJuY5_ynyiN027HvtIHLiXl5RMtP7qh23AqK_FmD41d5yfg.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Steakhouse and </b><a href="https://t.me/MidasRWA" target="_blank"><b>@MidasRWA</b></a><b> mGLO are now live on X Layer, with 50K USDC in incentives.</b><br/><br/>Simply deposit USDC in a <a href="https://t.me/SteakhouseFi" target="_blank">@SteakhouseFi</a> Vault on <a href="https://t.me/Morpho" target="_blank">@Morpho</a> on our Wallet.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i><a href="https://web3.okx.com/ul/m06LAk?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Start here</a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>5</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.41K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7442"><time datetime="2026-11-25T01:24:47+00:00" class="time">01:24</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7443" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0MywidCI6MTc5NjA0MDYyMCwiaCI6IjBkNzNkOTM1Y2VkMzE2ZDU0ZiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6068688643955563995 1412976683_460004827" href="https://t.me/OKXAnnouncements/7443" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/oobk-3MqwzKRDc8ksnvwpINFfYm0cI6f6RVHpYgm-Y0p-NrVuB1mCd20CsnEuUoKNUNgLtD925n3O_w-yEWiiWDcDBqHJ4OQosmRhco6uN2I0it-3QskTxVgr_Qdwc-tTdXvsS4DKY0kGXr1QU6_Sulz2mRBCRFQe6wK5qYssgAH-F9q3043GQcwlBYy60RxmEDudVuu0S-yUXnlvTiwJTv7xwKlxsMrDmPQWH5JAXskVEyFDdfSBYCr7aeHQMc2HbBRk1-wO2UKvTppJT940c0c8VsqlaqIs6uJ6IBdDCnnvWZFzTOsgeCvb2bSMN7Sa7JG0i4TAyXEz6fwv0ky4w.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:56.375%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8F86.png')"><b>🏆</b></i> Winner Announcement: OKX Community Growth Sprint #3  <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8F86.png')"><b>🏆</b></i></b><br/><br/>Thank you to everyone who joined our <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E89.png')"><b>🎉</b></i> OKX Community Growth Sprint #3  <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F8E89.png')"><b>🎉</b></i> , and participated in the event.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09FA5B3.png')"><b>🥳</b></i> Congratulations to all the winners (TG) <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i><br/><a href="https://t.me/Dolfengirl" target="_blank">@Dolfengirl</a><br/><a href="https://t.me/Nemouniverse" target="_blank">@Nemouniverse</a><br/><a href="https://t.me/Itsjinya" target="_blank">@Itsjinya</a><br/><a href="https://t.me/okexlover1" target="_blank">@okexlover1</a><br/><a href="https://t.me/OpLakshara" target="_blank">@OpLakshara</a><br/><a href="https://t.me/hannahDyee" target="_blank">@hannahDyee</a> <br/><a href="https://t.me/Mimita_19" target="_blank">@Mimita_19</a><br/><a href="https://t.me/Ozgaytur34" target="_blank">@Ozgaytur34</a><br/><a href="https://t.me/alamgir6262" target="_blank">@alamgir6262</a><br/><a href="https://t.me/Abuzar0x249" target="_blank">@Abuzar0x249</a> <br/><a href="https://t.me/A2a8z" target="_blank">@A2a8z</a><br/><a href="https://t.me/Onecryptoset01" target="_blank">@Onecryptoset01</a><br/><a href="https://t.me/aliawanbtc" target="_blank">@aliawanbtc</a><br/><a href="https://t.me/D_Jankee" target="_blank">@D_Jankee</a><br/><br/>Disclaimer:<br/>OKX will solely determine which participant is qualified for rewards. All decisions made by OKX are final and binding. No appeals or requests for reconsideration will be accepted.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>8</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09FA4AF.png')"><b>🤯</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.49K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7443"><time datetime="2026-11-25T10:06:47+00:00" class="time">10:06</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7444" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0NCwidCI6MTc5NjA0MDYyMCwiaCI6IjIyYzhhOWNlOTBjZTU1OGU0NSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6071146894257232158 1413549039_460003614" href="https://t.me/OKXAnnouncements/7444" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/jNDHV8LwkvxjcDbUomSUzCuQt-YbqS39LxjWtRaPqOcDSF-6JeHmNWBi-ZUtf_AQpyAlkKBNl_3ShuH2aotmjufpyrp7chfgCriXd82Hq3By4MmiShibssgqNepyVKoMPocBGoflV8R3ixtdjt3QvvYkhzwCSPi3C9QaR_-TtLmDcQLTytK_5rOmmGi7ItXhrZ4hUMWoDTkHxzUbWGOQvBF5VeuTfbmtKJpM4oGIbpbJIO6C5PQTZbk7MkayQmB5Y1XldAiFBTfySL0zkMiLNdumWpXq0qFVfDvBWEJZuaVuc9VjcUXl5uapSNAj_pO0Zn6sLn8ZUEkQy7v_0dJAlA.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F93A3.png')"><b>📣</b></i> Put your tokenized stocks to work</b><br/><br/>Simple Earn Flexible and Flexible Loan now support tokenized stocks on OKX&#33;<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29C85.png')"><b>✅</b></i> Subscribe supported tokenized stocks to earn rewards.<br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29C85.png')"><b>✅</b></i> Borrow supported tokenized stocks to suit your strategy.<br/><br/>Supported assets include xNVDA, xMSTR, xQQQ and more.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i><a href="https://www.okx.com/help/put-your-tokenized-stocks-to-work-simple-earn-and-flexible-loan-now-supports-tokenized-stocks?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Learn more</a><br/><br/>Availability varies by region, account and asset.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>5</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>4</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.35K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><span class="tgme_widget_message_from_author" dir="auto">OKX Announcement Bot</span>,&nbsp;<a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7444"><time datetime="2026-11-26T09:35:05+00:00" class="time">09:35</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7445" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0NSwidCI6MTc5NjA0MDYyMCwiaCI6IjFiNzVhOGY0YTMwNGIwMWY2ZCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6073398694070916196 1414073327_460002404" href="https://t.me/OKXAnnouncements/7445" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/t--Jcz1HF8kjVu9DUkwXrJXTneu1UW6iUHyma7hfBNQzZEKLxx3zDOEFFx86hPHM5s2JEv-ymdrKwFWwyapmDiNxE5L2Jb7u8qE-jew6Fbqk0zUksXTZohDWL8vAyOHwCICMhKj6qVzfPtHyhthSkOHWmM6siIMGyZFU5iIL5IDIvqARbK1SHq5K444ZMHjdzOjdrohiWxRnkb14yQ5W0B8YoNd4c1cZCubfNkwx8DxNgyP9BEnLungSXIl6oVAg99m68wdkeWlhqyUzY40DwNd3gSzBDIntR-5ThXGEVHHZeRVmXztrMkMALgFOJqwOeKhF2j-kI_djNBxizeJZ8Q.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">If your cart is full, the cashbacks better show up too.<br/><br/>Earn 2% back on eligible OKX Card spend through 30 November, capped at €20 on top of your regular cashback.<br/><br/>Load USDG, spend globally, and keep FX fees at zero.<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i><a href="https://www.okx.com/help/okx-card-boosted-cashback-terms?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Learn more</a><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>2</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29DA4.png')"><b>❤</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.27K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7445"><time datetime="2026-11-27T01:11:39+00:00" class="time">01:11</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7446" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0NiwidCI6MTc5NjA0MDYyMCwiaCI6ImQ4YTMxZWI2NGU2NDQ1M2UyNiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6073398694070916339 1414073327_460002547" href="https://t.me/OKXAnnouncements/7446" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/NsfwSddOV6nPArM2yrsJwKQxVaShjS23iHKGMiZn9h5yBPEvNvcg89wI237UJJNDo4hKIxWyUpl51b7D0tBgw5EeIxWr2zViXwTpl7m9tVIvofdN2GrNgHFmQuatHrDA3GHDLwB_KuV_wuoSvzWfrXjTULXbyydvj80h9Tukz-spa9eng7Zt1s2T9G7h4BaG2I-8QjcdgAxi_ZUjuTC73mVbFnBWBbThkWLaSOlsXI6b7IQCTxtTDznrTjGx-8m-0WqaSzprf80McEAuEgEZgWg6YRRi-WOFNFkOMVyMZ-PhdPPrqEqFtlpPWXuqb8HwPEqUNX-K8jzhGStvREwJkw.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><b>Earn up to 6% total APR with spUSDT on Onchain Earn, including a ~4% base APR and a limited-time bonus.</b> <br/><br/>100,000 USDT reward pool. Daily automatic payouts. <br/><br/>Variable APR. Eligible users only. T&amp;Cs apply. <br/><a href="https://www.okx.com/earn/onchain-earn?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i>Learn more</a><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F94A5.png')"><b>🔥</b></i>3</span><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.45K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7446"><time datetime="2026-11-27T05:32:42+00:00" class="time">05:32</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7447" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0NywidCI6MTc5NjA0MDYyMCwiaCI6ImU2MzIwYmM1MDE2ZGIxNmIzMyJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6073398694070916873 1414073327_460003081" href="https://t.me/OKXAnnouncements/7447" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/DoHXGwkSabmBHrB5JK7pln18dgoPaWofvpJCdXfarp5P7pHyOcIkDWoH3J7xRUasNy_NCqr2DsPQcIHELuGRUeCx_kZxQMO63Rfx8zxCdBmKlIOvZX7CP3_JV2VFzFOXIROB0mJHvtX-Hji0XgZBVpQAKjIHoqDxVqN_D1Fxyn7bC0TDG5cp4awFAoOApaQdZG0cWZupOWQRrpVVDzSlSLhn6R7CUPk92jQbmERORptKNNEOWIBDSI9BPLOt8YAUwkZOL3PfI7LLLNPuuf99jwWM2ZRNRyg3vRYO-R9RyYspswcskrOHZWhtcztYf6Dfvxv8Kc6RM2jkNwU_vqVONw.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:56.75%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">We&#39;re live&#33;<br/><br/>Tune in as we explore how AI is reshaping crypto security <br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9189.png')"><b>👉</b></i> <a href="https://x.com/i/spaces/1RekRYdnNaoORL/peek" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);"><b>Join the conversation</b></a><br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_reactions js-message_reactions"><span class="tgme_reaction"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F918D.png')"><b>👍</b></i>1</span></div><div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">1.35K</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7447"><time datetime="2026-11-27T14:26:47+00:00" class="time">14:26</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap js-widget_message" data-post="OKXAnnouncements/7448" data-view="eyJjIjotMTE5OTIxMzA5MCwicCI6NzQ0OCwidCI6MTc5NjA0MDYyMCwiaCI6IjcxNDU5ZTY2YzlmZDJiYThjYiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/OKXAnnouncements"><i class="tgme_widget_message_user_photo bgcolor5" data-content="O"><img src="https://cdn5.telesco.pe/file/qvx5GtCVM-1k9Rz5PBN395wcFTufBptpga1hI9vL_Qol_zEkANgrk1ep3B2a_gvjNLgEYl2q-IuGA2o5QKvulL1Dhv9bbIsoNI81FLprQEr3DMFP2iFwez71Yo54egAvKloAK1I7IAefb_j5Q7S4aFzmF91eRQ_RfKfaVGbxUIElDY-ByzRQA-PKed1tcSWNvBNp0A76lh5QCYLI74hOJH_THxqsfun74ReEMRpmzcyza-Zk0fI6_U20dHvcMRB8PXMkuOkllMlQuuQxqBi0I-yN_Wp9O-WXH7oJ_mDb9BXrIu0Xjia0WLRQsB5iMLkbT7SNZHAqb_OdimfydZXJuA.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/OKXAnnouncements"><span dir="auto">OKX Announcements</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6082213783733474571 1416125750_460002571" href="https://t.me/OKXAnnouncements/7448" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/hInSQYRKRsgpSMp-evqO4gFBm0AR7yWqBoE8_h8tEBLihcPYDZnmWDCosVMKH6S7PIqFvsYpap3x-4am3n7N8b1qXccevGLccU7uK-8UAuKneebpnsY9SN28fLD9933Q09HicfaeqHeu8bWRSwcvW9ipMdHIGpz5T_aGrwHLsO1QWhxsulO4F87Cey5arRzlj9sL9kY0yurAXODAHWkUamwcK8lbICS_BPfhnMt2zkNRvvBu_g6tg5nDu8q_VP5CGqxusbtt4FO6qeNe5COc-PRhsCwRVwQWzD-uAm5lvD70sthcXoWCipwUPHEoDu3SqsD4xje9GksaihNa8vfozg.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:100%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F93A2.png')"><b>📢</b></i> lifiprotocol now supports X Layer.<br/><br/>Builders can integrate cross-chain swaps and bridging through its API and SDK, while users can move assets between supported networks via jumperapp.<br/><br/>More connected assets. More pathways to build.<br/><br/><br/>Our Socials:<br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E29A9C.png')"><b>⚜️</b></i> <a href="https://www.okx.com/account/register?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Sign up</a> | <a href="https://t.me/OKXAnnouncements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Announcement</a> | <a href="https://t.me/okx_campaign_announcements" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Campaign</a> | <a href="https://t.me/OKXOfficial_English" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">TG</a> | <a href="https://discord.gg/okx" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">DC</a> | <a href="https://okx.com/ul/yGyCHQa?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX Orbit</a> | <a href="https://www.okx.com/affiliates?channelId=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">Join Affiliate</a> | <a href="https://t.me/OKXGroup_CN" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN TG</a> | <a href="https://discord.gg/hkCGKbbbqf" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">CN DC</a><br/><br/><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/E280BC.png')"><b>‼️</b></i>Please check the authenticity of all OKX links or channels at <a href="https://www.okx.com/support-center/channel-verification?channelid=ACE505900" target="_blank" rel="noopener" onclick="return confirm('Open this link?\n\n'+this.href);">OKX channel verification</a></div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">424</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/OKXAnnouncements/7448"><time datetime="2026-11-30T10:05:10+00:00" class="time">10:05</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div>
+    </section>
+  </div>
+</main>
+    <script src="//telegram.org/js/jquery.min.js"></script>
+    <script src="//telegram.org/js/jquery-ui.min.js"></script>
+    <script src="//telegram.org/js/tgwallpaper.min.js?3"></script>
+<script src="//telegram.org/js/tgsticker.js?32"></script>
+
+    <script src="//telegram.org/js/widget-frame.js?68"></script>
+    <script src="//telegram.org/js/telegram-web.js?14"></script>
+    <script>TWeb.init();
+</script>
+    
+  </body>
+</html>
+<!-- page generated in 70.15ms -->
