@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-30T12:52:14Z",
- "count": 119,
+ "generated": "2026-11-30T13:02:42Z",
+ "count": 121,
  "events": [
   {
    "id": "kucoin-356478:start",
@@ -12,6 +12,7 @@
    "title": "ChartControl AI x KuCoin Special Trading Competition Is Live!",
    "type": "competition",
    "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.kucoin.com/announcement/en-chartcontrol-ai-x-kucoin-special-trading-competition-is-live?lang=en_US"
   },
   {
@@ -24,6 +25,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
+   "prize_usd_fmt": "$3 110",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -36,6 +38,7 @@
    "title": "VIP Comeback Rewards Promotion",
    "type": "rewards",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900855"
   },
   {
@@ -48,6 +51,7 @@
    "title": "Announcement on Anthropic IPO Prime Allocation Results",
    "type": "rewards",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901105"
   },
   {
@@ -60,6 +64,7 @@
    "title": "Kor Protocol (KOR) Listing Campaign — 1,800,000 KOR Giveaway",
    "type": "airdrop",
    "prize": "1.8 млн KOR",
+   "prize_usd_fmt": "$180",
    "url": "https://www.kucoin.com/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US"
   },
   {
@@ -72,6 +77,7 @@
    "title": "Share Your Agentic Wallet Experience for Rewards",
    "type": "airdrop",
    "prize": "5 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/25e018b13a394e609d25cf66a0db0faa"
   },
   {
@@ -84,6 +90,7 @@
    "title": "New Users Exclusive: Subscribe to USDT Simple Earn Flexible Products to Enjoy 35% Bonus APR!",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e"
   },
   {
@@ -96,6 +103,7 @@
    "title": "Brazil New User Exclusive: Subscribe to USDT Simple Earn to Enjoy 15% APR!",
    "type": "earn",
    "prize": "200 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/ee97d525160e4eb8b8b3ac40bda48323"
   },
   {
@@ -108,6 +116,7 @@
    "title": "Bitget CFD Championship (phase 23): Four reward pools, 75,000 USDT to share",
    "type": "competition",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901284"
   },
   {
@@ -120,6 +129,7 @@
    "title": "Candybomb Carnival (Episode 16): Trade to share 80,000 USDT",
    "type": "airdrop",
    "prize": "80 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901336"
   },
   {
@@ -132,6 +142,7 @@
    "title": "Onchain trading challenge round 136 (SOL)—register and trade to share 50,000 USDT",
    "type": "competition",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901279"
   },
   {
@@ -144,6 +155,7 @@
    "title": "Binance Alpha Trading Competition: Trade River (RIVER) and Share $200K Worth of Rewards (2026-11-24)",
    "type": "competition",
    "prize": "200 000 $",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/780b2bb98e514095aff94db557083994"
   },
   {
@@ -156,6 +168,7 @@
    "title": "Bitget Insights Creator Incentive Program is now live! With a total prize pool of 10,000 USDT, you can earn up to 200 USDT individually—simply post to qualify. First come, first…",
    "type": "competition",
    "prize": "10 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901618"
   },
   {
@@ -168,6 +181,7 @@
    "title": "THE BIG BINANCE BONANZA: Black Friday Frenzy, Thanksgiving Giving, Share in 1,000,000 USDC",
    "type": "airdrop",
    "prize": "1 млн USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/00326c1f822a43f1bb6f4ef15b24ade9"
   },
   {
@@ -180,6 +194,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
+   "prize_usd_fmt": "$254 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -192,6 +207,7 @@
    "title": "CFD Super Wednesday (Round 5): Call XAUUSD up or down. Share a prize pool of up to $10,000!",
    "type": "airdrop",
    "prize": "10 000 $",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901610"
   },
   {
@@ -204,6 +220,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
+   "prize_usd_fmt": "$217 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -216,6 +233,7 @@
    "title": "APAC-Exclusive: Buy Crypto with KHQR/Bank Transfers to Receive Binance Pay Vouchers",
    "type": "airdrop",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/aa7c0612eea342c8ba65af4b56d31d6f"
   },
   {
@@ -228,6 +246,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
+   "prize_usd_fmt": "$221 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -240,6 +259,7 @@
    "title": "CandyBomb x XAUT: Trade to share 25,000 USDT",
    "type": "airdrop",
    "prize": "25 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901747"
   },
   {
@@ -252,6 +272,7 @@
    "title": "You worked hard, and it pays well!",
    "type": "rewards",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://blog.whitebit.com/en/bert-trading-festival/"
   },
   {
@@ -264,6 +285,7 @@
    "title": "Candybomb Carnival (Episode 17): Trade to share 80,000 USDT",
    "type": "airdrop",
    "prize": "80 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901741"
   },
   {
@@ -276,6 +298,7 @@
    "title": "Hold U in Any Binance Accounts to Earn Up to 1.8x the Base APR",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/9806b3a10d50423aa9c3d18f2b358600"
   },
   {
@@ -288,6 +311,7 @@
    "title": "Onchain trading challenge round 137 (BSC)—trade to climb leaderboard and share 50,000 USDT",
    "type": "competition",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901737"
   },
   {
@@ -300,6 +324,7 @@
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
    "type": "airdrop",
    "prize": "70 000 MTX",
+   "prize_usd_fmt": "$31 540",
    "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US"
   },
   {
@@ -312,6 +337,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
+   "prize_usd_fmt": "$76 160",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -324,6 +350,7 @@
    "title": "Sub-Affiliate Program: Grow Your Team, Qualify For Up to 5,000 USDC Reward Vouchers",
    "type": "airdrop",
    "prize": "5 000 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/312acc8b0a4446fb88d4e7c074e3589d"
   },
   {
@@ -336,6 +363,7 @@
    "title": "Get a share of 50K USDG in rewards when you trade ANTx on our DEX.",
    "type": "earn",
    "prize": "50 000 USDG",
+   "prize_usd_fmt": "$50 060",
    "url": "https://web3.okx.com/ul/S7xw1J?channelid=ACE505900"
   },
   {
@@ -348,6 +376,7 @@
    "title": "Trade tokenized market spotlight stocks on our DEX for a chance to get a share of 180K USDG in rewards.",
    "type": "other",
    "prize": "180 000 USDG",
+   "prize_usd_fmt": "$180 тис.",
    "url": "https://web3.okx.com/ul/3mkWxk?channelid=ACE505900"
   },
   {
@@ -360,6 +389,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
+   "prize_usd_fmt": "$38 020",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -372,6 +402,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "type": "competition",
    "prize": "200 000 $",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c"
   },
   {
@@ -384,19 +415,8 @@
    "title": "Binance Blockchain Week: Share Your Experience and Celebrate Your Community Hero to Share 1,000 USDC!",
    "type": "airdrop",
    "prize": "1 000 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/2bd181fe130a41868e054b959586cb40"
-  },
-  {
-   "id": "binance-f4e10dc4e2d643eab9e98f89589f77cc:end",
-   "promo": "binance-f4e10dc4e2d643eab9e98f89589f77cc",
-   "exchange": "Binance",
-   "kind": "end",
-   "at": "2026-11-29T23:59:00Z",
-   "approx": false,
-   "title": "Word of the Day: Test Your Knowledge on “TradFi Products on Binance” to Unlock BNB Rewards!",
-   "type": "quiz",
-   "prize": "14 BNB",
-   "url": "https://www.binance.com/en/support/announcement/detail/f4e10dc4e2d643eab9e98f89589f77cc"
   },
   {
    "id": "binance-acde0dccdaad45268b091f363dc6988c:start",
@@ -408,6 +428,7 @@
    "title": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on Holiday Shopping",
    "type": "cashback",
    "prize": "150 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/acde0dccdaad45268b091f363dc6988c"
   },
   {
@@ -420,6 +441,7 @@
    "title": "Bitget CFD Championship (phase 24): Four reward pools, 75,000 USDT to share",
    "type": "competition",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902004"
   },
   {
@@ -432,6 +454,7 @@
    "title": "Bitget CFD Championship (phase 23): Four reward pools, 75,000 USDT to share",
    "type": "competition",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901284"
   },
   {
@@ -444,6 +467,7 @@
    "title": "Candybomb Carnival (Episode 18): Trade to share 100,000 USDT",
    "type": "airdrop",
    "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902018"
   },
   {
@@ -456,6 +480,7 @@
    "title": "Onchain trading challenge round 136 (SOL)—register and trade to share 50,000 USDT",
    "type": "competition",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901279"
   },
   {
@@ -468,6 +493,7 @@
    "title": "Candybomb Carnival (Episode 16): Trade to share 80,000 USDT",
    "type": "airdrop",
    "prize": "80 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901336"
   },
   {
@@ -480,6 +506,7 @@
    "title": "Binance Blockchain Week: Share Your Experience and Celebrate Your Community Hero to Share 1,000 USDC!",
    "type": "airdrop",
    "prize": "1 000 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/2bd181fe130a41868e054b959586cb40"
   },
   {
@@ -492,6 +519,7 @@
    "title": "Binance Blockchain Week: Play the Mini Game, Complete Challenges to Share 1,500 USDC!",
    "type": "competition",
    "prize": "1 500 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/5c077c7a5cb6455a90de786a36054d6d"
   },
   {
@@ -504,7 +532,21 @@
    "title": "If your cart is full, the cashbacks better show up too.",
    "type": "cashback",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.okx.com/help/okx-card-boosted-cashback-terms?channelid=ACE505900"
+  },
+  {
+   "id": "binance-99195de7c4424c39a2629b245aac6c07:start",
+   "promo": "binance-99195de7c4424c39a2629b245aac6c07",
+   "exchange": "Binance",
+   "kind": "start",
+   "at": "2026-12-01T00:00:00Z",
+   "approx": false,
+   "title": "December Affiliate Dual-Star Program: Hit Dual Targets, Enjoy New Invited User Rewards & Share the 450,000 USDC Prize Pool!",
+   "type": "referral",
+   "prize": "450 000 USDC",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/99195de7c4424c39a2629b245aac6c07"
   },
   {
    "id": "binance-3a34aacba88641caa0be195b556347ee:start",
@@ -516,6 +558,7 @@
    "title": "December Referral Tournament: Invite Friends, Climb the Leaderboard and Earn Up to 1,000 USDC in Token Vouchers",
    "type": "competition",
    "prize": "1 000 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/3a34aacba88641caa0be195b556347ee"
   },
   {
@@ -528,6 +571,7 @@
    "title": "Team Up, Go Solo or Go Live — Split Up to $2,400,000 in USDC and BNB Token Vouchers!",
    "type": "competition",
    "prize": "2.4 млн $",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/bbbab645bfef4e0b95fabc91a5567213"
   },
   {
@@ -540,6 +584,7 @@
    "title": "CandyBomb x XAUT: Trade to share 25,000 USDT",
    "type": "airdrop",
    "prize": "25 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901747"
   },
   {
@@ -552,6 +597,7 @@
    "title": "KuMining Black Friday: Mine More, Get More!",
    "type": "airdrop",
    "prize": "6 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.kucoin.com/announcement/en-kumining-black-friday-mine-more-get-more?lang=en_US"
   },
   {
@@ -564,6 +610,7 @@
    "title": "November SuperX: Black Friday!",
    "type": "competition",
    "prize": "6 млн $",
+   "prize_usd_fmt": null,
    "url": "https://bingx.com/en-us/support/articles/18278677282191"
   },
   {
@@ -576,6 +623,7 @@
    "title": "BingX Christmas Wish Season: Light Up the Christmas Tree, Share a $10 Million Prize Pool!",
    "type": "airdrop",
    "prize": "10 млн $",
+   "prize_usd_fmt": null,
    "url": "https://bingx.com/en-us/support/articles/18432261007375"
   },
   {
@@ -588,6 +636,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
+   "prize_usd_fmt": "$254 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -600,6 +649,7 @@
    "title": "Anthropic is Live on Bybit: More Reasons to Trade",
    "type": "other",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/anthropic-is-live-on-bybit-more-reasons-to-trade--art4312c89a5fc6/"
   },
   {
@@ -612,6 +662,7 @@
    "title": "[WSOT 2026] Battle On: Main Competition Is Live!",
    "type": "competition",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/wsot-2026-battle-on-main-competition-is-live--art0dfef555c6ff/"
   },
   {
@@ -624,6 +675,7 @@
    "title": "CFD Super Wednesday (Round 5): Call XAUUSD up or down. Share a prize pool of up to $10,000!",
    "type": "airdrop",
    "prize": "10 000 $",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901610"
   },
   {
@@ -636,6 +688,7 @@
    "title": "VIP Trading Shield Season 4: Daily Protection Fully Upgraded",
    "type": "other",
    "prize": "1 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://bingx.com/en-us/support/articles/18312678903183"
   },
   {
@@ -648,6 +701,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
+   "prize_usd_fmt": "$3 110",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -660,6 +714,7 @@
    "title": "Share Your Agentic Wallet Experience for Rewards",
    "type": "airdrop",
    "prize": "5 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/25e018b13a394e609d25cf66a0db0faa"
   },
   {
@@ -672,6 +727,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
+   "prize_usd_fmt": "$221 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -684,6 +740,7 @@
    "title": "Candybomb Carnival (Episode 17): Trade to share 80,000 USDT",
    "type": "airdrop",
    "prize": "80 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901741"
   },
   {
@@ -696,6 +753,7 @@
    "title": "Onchain trading challenge round 137 (BSC)—trade to climb leaderboard and share 50,000 USDT",
    "type": "competition",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901737"
   },
   {
@@ -708,6 +766,7 @@
    "title": "How to claim and use your €50 Anthropic Pre-IPO X-Perp voucher",
    "type": "airdrop",
    "prize": "55 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.okx.com/help/voucher-anthropic-x-perp"
   },
   {
@@ -720,6 +779,7 @@
    "title": "Candybomb Carnival (Episode 16): Trade to share 80,000 USDT",
    "type": "airdrop",
    "prize": "80 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901336"
   },
   {
@@ -732,6 +792,7 @@
    "title": "CandyBomb x XAUT: Trade to share 25,000 USDT",
    "type": "airdrop",
    "prize": "25 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901747"
   },
   {
@@ -744,6 +805,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
+   "prize_usd_fmt": "$7 740",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
@@ -756,6 +818,7 @@
    "title": "Bitget CFD Championship (phase 24): Four reward pools, 75,000 USDT to share",
    "type": "competition",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902004"
   },
   {
@@ -768,6 +831,7 @@
    "title": "Bitget CFD Championship (phase 23): Four reward pools, 75,000 USDT to share",
    "type": "competition",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901284"
   },
   {
@@ -780,6 +844,7 @@
    "title": "Candybomb Carnival (Episode 18): Trade to share 100,000 USDT",
    "type": "airdrop",
    "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902018"
   },
   {
@@ -792,6 +857,7 @@
    "title": "Binance Alpha Trading Competition: Trade River (RIVER) and Share $200K Worth of Rewards (2026-11-24)",
    "type": "competition",
    "prize": "200 000 $",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/780b2bb98e514095aff94db557083994"
   },
   {
@@ -804,6 +870,7 @@
    "title": "Bitget Live Streamer Rewards: Up to 20% Commission, Biweekly Leaderboard Prizes and a Guaranteed Reward Pool",
    "type": "competition",
    "prize": "10 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901617"
   },
   {
@@ -816,6 +883,7 @@
    "title": "Bitget Insights Creator Incentive Program is now live! With a total prize pool of 10,000 USDT, you can earn up to 200 USDT individually—simply post to qualify. First come, first…",
    "type": "competition",
    "prize": "10 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901618"
   },
   {
@@ -828,6 +896,7 @@
    "title": "Bitget Super Earn Festival - up to 10% APR on net deposits",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900036"
   },
   {
@@ -840,6 +909,7 @@
    "title": "Candybomb Carnival (Episode 17): Trade to share 80,000 USDT",
    "type": "airdrop",
    "prize": "80 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901741"
   },
   {
@@ -852,6 +922,7 @@
    "title": "Fiat Lucky Draw: Win Rewards worth 50,000 USDT!",
    "type": "airdrop",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603899948"
   },
   {
@@ -864,6 +935,7 @@
    "title": "Fiat Lucky Draw: Win Rewards worth 50,000 USDT!",
    "type": "airdrop",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603899948"
   },
   {
@@ -876,6 +948,7 @@
    "title": "CFD Super Wednesday (Round 5): Call XAUUSD up or down. Share a prize pool of up to $10,000!",
    "type": "airdrop",
    "prize": "10 000 $",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901610"
   },
   {
@@ -888,6 +961,7 @@
    "title": "BDT & PKR Exclusive: Spend $1 to Receive 10,000USDT Rewards!",
    "type": "airdrop",
    "prize": "100 $",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900320"
   },
   {
@@ -900,6 +974,7 @@
    "title": "BDT & PKR Exclusive: Spend $1 to Receive 10,000USDT Rewards!",
    "type": "airdrop",
    "prize": "100 $",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900320"
   },
   {
@@ -912,6 +987,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
+   "prize_usd_fmt": "$217 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -924,6 +1000,7 @@
    "title": "Apply for a Bitget Wallet Card for a chance to win the 500 USDC grand prize",
    "type": "referral",
    "prize": "500 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900389"
   },
   {
@@ -936,6 +1013,7 @@
    "title": "Onchain trading challenge round 136 (SOL)—register and trade to share 50,000 USDT",
    "type": "competition",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901279"
   },
   {
@@ -948,6 +1026,7 @@
    "title": "Built for Europe. Here for the long run.",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://my.okx.com/en-eu/campaigns/deposit-bonus-november-8-percent-apr?channelid=ACE505900"
   },
   {
@@ -960,6 +1039,7 @@
    "title": "Binance Alpha Trading Competition: Trade Concrete (CT) and Share $200K Worth of Rewards (2026-11-27)",
    "type": "competition",
    "prize": "200 000 $",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/e6020e34cae84cb282b9e4dff1e0048c"
   },
   {
@@ -972,6 +1052,7 @@
    "title": "Candybomb Carnival (Episode 18): Trade to share 100,000 USDT",
    "type": "airdrop",
    "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902018"
   },
   {
@@ -984,6 +1065,7 @@
    "title": "Bitget Community Product Officer Program Returns! Share Your Product Experience & Win from 3,000 USDT!",
    "type": "airdrop",
    "prize": "3 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900606"
   },
   {
@@ -1008,6 +1090,7 @@
    "title": "Bitget Community Product Officer Program Returns! Share Your Product Experience & Win from 3,000 USDT!",
    "type": "airdrop",
    "prize": "3 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900606"
   },
   {
@@ -1020,6 +1103,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
+   "prize_usd_fmt": "$38 020",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -1032,6 +1116,7 @@
    "title": "Bitget CFD Championship (phase 24): Four reward pools, 75,000 USDT to share",
    "type": "competition",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902004"
   },
   {
@@ -1044,6 +1129,7 @@
    "title": "Onchain trading challenge round 137 (BSC)—trade to climb leaderboard and share 50,000 USDT",
    "type": "competition",
    "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901737"
   },
   {
@@ -1056,6 +1142,7 @@
    "title": "THE BIG BINANCE BONANZA: Black Friday Frenzy, Thanksgiving Giving, Share in 1,000,000 USDC",
    "type": "airdrop",
    "prize": "1 млн USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/00326c1f822a43f1bb6f4ef15b24ade9"
   },
   {
@@ -1068,6 +1155,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
+   "prize_usd_fmt": "$76 160",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -1080,6 +1168,7 @@
    "title": "Super Earn Festival bonus—make net deposits or hold BTC to unlock BGBTC subscription quota",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603901858"
   },
   {
@@ -1092,6 +1181,7 @@
    "title": "ChartControl AI x KuCoin Special Trading Competition Is Live!",
    "type": "competition",
    "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.kucoin.com/announcement/en-chartcontrol-ai-x-kucoin-special-trading-competition-is-live?lang=en_US"
   },
   {
@@ -1104,6 +1194,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
+   "prize_usd_fmt": "$254 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -1116,6 +1207,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
+   "prize_usd_fmt": "$221 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -1128,6 +1220,7 @@
    "title": "Fast-Track Your Onboarding as a Verified Bybit P2P Merchant!",
    "type": "other",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/fast-track-your-onboarding-as-a-verified-bybit-p2p-merchant--artefc35670d74e/"
   },
   {
@@ -1140,6 +1233,7 @@
    "title": "[SEA New User Exclusive] Use Bybit P2P. Complete tasks. Win from 30,000 USDT!",
    "type": "newuser",
    "prize": "30 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/sea-new-user-exclusive-use-bybit-p2p-complete-tasks-win-from-30-000-usdt--art8e574d71fba1/"
   },
   {
@@ -1152,6 +1246,7 @@
    "title": "Apply for a Bitget Wallet Card for a chance to win the 500 USDC grand prize",
    "type": "referral",
    "prize": "500 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603900389"
   },
   {
@@ -1164,6 +1259,7 @@
    "title": "APAC-Exclusive: Buy Crypto with KHQR/Bank Transfers to Receive Binance Pay Vouchers",
    "type": "airdrop",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/aa7c0612eea342c8ba65af4b56d31d6f"
   },
   {
@@ -1176,6 +1272,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
+   "prize_usd_fmt": "$7 740",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
@@ -1188,6 +1285,7 @@
    "title": "Team Up, Go Solo or Go Live — Split Up to $2,400,000 in USDC and BNB Token Vouchers!",
    "type": "competition",
    "prize": "2.4 млн $",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/bbbab645bfef4e0b95fabc91a5567213"
   },
   {
@@ -1200,6 +1298,7 @@
    "title": "Share Your Agentic Wallet Experience for Rewards",
    "type": "airdrop",
    "prize": "5 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/25e018b13a394e609d25cf66a0db0faa"
   },
   {
@@ -1212,6 +1311,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
+   "prize_usd_fmt": "$6 540",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
@@ -1224,6 +1324,7 @@
    "title": "Africa Exclusive: Trade and Earn on Binance P2P",
    "type": "earn",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/04011e0d153f456897322f70dea20a92"
   },
   {
@@ -1236,6 +1337,7 @@
    "title": "Hold U in Any Binance Accounts to Earn Up to 1.8x the Base APR",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/9806b3a10d50423aa9c3d18f2b358600"
   },
   {
@@ -1248,6 +1350,7 @@
    "title": "Africa Exclusive: Trade and Earn on Binance P2P",
    "type": "earn",
    "prize": "75 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/04011e0d153f456897322f70dea20a92"
   },
   {
@@ -1260,6 +1363,7 @@
    "title": "Binance Blockchain Week: Share Your Experience and Celebrate Your Community Hero to Share 1,000 USDC!",
    "type": "airdrop",
    "prize": "1 000 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/2bd181fe130a41868e054b959586cb40"
   },
   {
@@ -1272,6 +1376,7 @@
    "title": "Binance Blockchain Week: Play the Mini Game, Complete Challenges to Share 1,500 USDC!",
    "type": "competition",
    "prize": "1 500 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/5c077c7a5cb6455a90de786a36054d6d"
   },
   {
@@ -1284,6 +1389,7 @@
    "title": "WSOT 2026 Update: Lower Volume Thresholds, More Rewards Within Reach",
    "type": "competition",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/wsot-2026-update-lower-volume-thresholds-more-rewards-within-reach--art0ee3504ec96b/"
   },
   {
@@ -1296,6 +1402,7 @@
    "title": "[MENA Exclucsive] VIP Welcome Rewards: Deposit & Trade to Earn Up to 1,750 USDT",
    "type": "airdrop",
    "prize": "1 750 USDT",
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/mena-exclucsive-vip-welcome-rewards-deposit-trade-for-up-to-1-750-usdt--art10376399e577/"
   },
   {
@@ -1308,6 +1415,7 @@
    "title": "MENA Demo Arena: Test Strategies, Earn Rewards",
    "type": "competition",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/mena-demo-arena-test-strategies-earn-rewards--art30d7f5cf1993/"
   },
   {
@@ -1320,6 +1428,7 @@
    "title": "Become a Bybit P2P School lead and Earn up to 10,000 USDT",
    "type": "earn",
    "prize": "10 000 USDT",
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/become-a-bybit-p2p-school-lead-and-earn-up-to-10-000-usdt-bltb51c67adb62df9a6/"
   },
   {
@@ -1332,7 +1441,21 @@
    "title": "Bybit P2P: Earn up to 500 USDT every two weeks as a Verified Advertiser",
    "type": "earn",
    "prize": "500 USDT",
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/bybit-p2p-earn-up-to-500-usdt-every-two-weeks-as-a-verified-advertiser-blt9ebce46368f7a280/"
+  },
+  {
+   "id": "binance-99195de7c4424c39a2629b245aac6c07:end",
+   "promo": "binance-99195de7c4424c39a2629b245aac6c07",
+   "exchange": "Binance",
+   "kind": "end",
+   "at": "2026-12-31T23:59:00Z",
+   "approx": false,
+   "title": "December Affiliate Dual-Star Program: Hit Dual Targets, Enjoy New Invited User Rewards & Share the 450,000 USDC Prize Pool!",
+   "type": "referral",
+   "prize": "450 000 USDC",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/99195de7c4424c39a2629b245aac6c07"
   },
   {
    "id": "binance-3a34aacba88641caa0be195b556347ee:end",
@@ -1344,6 +1467,7 @@
    "title": "December Referral Tournament: Invite Friends, Climb the Leaderboard and Earn Up to 1,000 USDC in Token Vouchers",
    "type": "competition",
    "prize": "1 000 USDC",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/3a34aacba88641caa0be195b556347ee"
   },
   {
@@ -1356,6 +1480,7 @@
    "title": "Bitget Wealth Radar | Q4 Multi-Asset Trading Strategy Series",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603899382"
   },
   {
@@ -1368,6 +1493,7 @@
    "title": "🎁 Start Your Bybit Journey and Earn Up to 27 USDT!",
    "type": "earn",
    "prize": "27 USDT",
+   "prize_usd_fmt": null,
    "url": "https://announcements.bybit.com/en/article/welcome-to-bybit-earn-27-usdt-art8c8354c6faec/"
   },
   {
@@ -1380,6 +1506,7 @@
    "title": "APAC Exclusive: Shop the Holidays with Binance Pay — Earn Up to 150 USDT Cashback and Enjoy 15% Off on Holiday Shopping",
    "type": "cashback",
    "prize": "150 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/acde0dccdaad45268b091f363dc6988c"
   },
   {
@@ -1392,6 +1519,7 @@
    "title": "BingX Christmas Wish Season: Light Up the Christmas Tree, Share a $10 Million Prize Pool!",
    "type": "airdrop",
    "prize": "10 млн $",
+   "prize_usd_fmt": null,
    "url": "https://bingx.com/en-us/support/articles/18432261007375"
   },
   {
@@ -1404,7 +1532,21 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
+   "prize_usd_fmt": "$6 540",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
+  },
+  {
+   "id": "binance-99195de7c4424c39a2629b245aac6c07:payout",
+   "promo": "binance-99195de7c4424c39a2629b245aac6c07",
+   "exchange": "Binance",
+   "kind": "payout",
+   "at": "2027-01-26T23:59:00Z",
+   "approx": false,
+   "title": "December Affiliate Dual-Star Program: Hit Dual Targets, Enjoy New Invited User Rewards & Share the 450,000 USDC Prize Pool!",
+   "type": "referral",
+   "prize": "450 000 USDC",
+   "prize_usd_fmt": null,
+   "url": "https://www.binance.com/en/support/announcement/detail/99195de7c4424c39a2629b245aac6c07"
   },
   {
    "id": "binance-ee97d525160e4eb8b8b3ac40bda48323:end",
@@ -1416,6 +1558,7 @@
    "title": "Brazil New User Exclusive: Subscribe to USDT Simple Earn to Enjoy 15% APR!",
    "type": "earn",
    "prize": "200 USDT",
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/ee97d525160e4eb8b8b3ac40bda48323"
   },
   {
@@ -1428,6 +1571,7 @@
    "title": "New Users Exclusive: Subscribe to USDT Simple Earn Flexible Products to Enjoy 35% Bonus APR!",
    "type": "earn",
    "prize": null,
+   "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e"
   }
  ]
