@@ -362,11 +362,11 @@ COMMUNITY_RX = re.compile(r"giveaway|give away|retweet|repost|comment (below|and
 COMMUNITY_EXCL = re.compile(r"winner announcement|meet the winners|winners? list|congratulations to|results are (in|out)|"
                             r"оголошення переможців|переможці (визначені|оголошені)|вітаємо переможців", re.I)
 # офіційні канали бірж для української аудиторії: звідти беремо ще й акції саме для України
-UA_CHANNELS = {"okx_ukraine", "bitget_ukraine"}
+UA_CHANNELS = {"okx_ukraine", "bitget_ukraine", "binance_ua_official"}
 UA_PROMO_RX = re.compile(r"(україн|ukrain|\bUAH\b|гривн|\bUA\b).{0,400}(акці|бонус|винагород|приз|airdrop|аірдроп|ейрдроп|розіграш|кешбек|cashback|ваучер|voucher|USDT|USDC)|"
                          r"(акці|бонус|винагород|приз|airdrop|аірдроп|ейрдроп|розіграш|кешбек|cashback|ваучер|voucher).{0,400}(україн|ukrain|\bUAH\b|гривн)", re.I | re.S)
 COMMUNITY_CHANNELS = {
-    "Binance": [], "OKX": ["OKXAnnouncements", "okx_ukraine"], "Bybit": ["Bybit_Announcements"],
+    "Binance": ["Binance_UA_official"], "OKX": ["OKXAnnouncements", "okx_ukraine"], "Bybit": ["Bybit_Announcements"],
     "Bitget": ["Bitget_Announcements", "bitget_ukraine"], "KuCoin": ["Kucoin_News"],
     "BingX": ["BingXAnnouncement"], "WhiteBIT": ["WhiteBIT"], "Gate": [],
 }
@@ -404,7 +404,7 @@ def with_community(fn, exchange, domain):
 
 
 SOURCES = {
-    "Binance": (fetch_binance, detail_binance),
+    "Binance": (with_community(fetch_binance, "Binance", "binance.com"), detail_binance),
     "OKX": (with_community(fetch_okx, "OKX", "okx.com"), detail_okx),
     "Bybit": (with_community(fetch_bybit, "Bybit", "bybit.com"), detail_bybit),
     "Bitget": (with_community(fetch_bitget, "Bitget", "bitget.com"), detail_bitget),
