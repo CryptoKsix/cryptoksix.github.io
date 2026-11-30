@@ -18,7 +18,7 @@
     other: ["Акція", "#9aa0ad", "📣"],
   };
   const PAGE = 24;
-  const st = { ex: "all", type: "all", sort: "new", q: "", ua: false, shown: PAGE, data: null };
+  const st = { ex: "all", type: "all", sort: "new", q: "", ua: false, all: false, shown: PAGE, data: null };
   const UA = {
     yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить"],
     likely: ["ok", "UA ✓", "Україна підходить"], unknown: ["mid", "UA ?", "Україна: не вказано"],
@@ -50,6 +50,7 @@
       <div class="pr-row">
         <div class="pr-row scroll" id="prType"></div>
         <div class="pr-tools">
+          <button class="chip" id="prAll" aria-pressed="false">Показати все</button>
           <button class="chip" id="prUa" aria-pressed="false" title="Показати лише акції, де Україна підходить">UA ✓ Тільки для України</button>
           <input id="prQ" type="search" placeholder="Пошук акції" autocomplete="off" aria-label="Пошук акції">
           <select id="prSort" aria-label="Сортування">
@@ -74,9 +75,10 @@
     return v;
   };
 
+  const base = () => st.all ? st.data.items : st.data.items.filter(it => !it.work || it.work === "core");
   const filtered = () => {
     const q = st.q.trim().toLowerCase();
-    let a = st.data.items.filter(it =>
+    let a = base().filter(it =>
       (st.ex === "all" || it.exchange === st.ex) &&
       (st.type === "all" || it.type === st.type) &&
       (!st.ua || ["yes", "partial", "likely"].includes(it.geo?.ua)) &&
@@ -87,7 +89,10 @@
   };
 
   const chips = () => {
-    const items = st.data.items;
+    const items = base();
+    const hidden = st.data.items.length - base().length;
+    const ab = $("#prAll");
+    if (ab) { ab.classList.toggle("on", st.all); ab.innerHTML = st.all ? "Лише для ворку" : `Показати все <small>+${hidden}</small>`; ab.title = st.all ? "Сховати другорядні й непотрібні акції" : "Показати також Earn, великі турніри, реферальні, VIP, кешбек і акції для інших регіонів"; }
     const cnt = k => items.filter(i => i.exchange === k).length;
     const exs = ORDER.filter(cnt).concat([...new Set(items.map(i => i.exchange))].filter(x => !ORDER.includes(x)));
     $("#prEx").innerHTML = `<button class="chip ${st.ex === "all" ? "on" : ""}" data-ex="all">Усі біржі <small>${items.length}</small></button>` +
@@ -181,7 +186,7 @@
       info = `<div class="pc-info"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}</span>${it.prize_usd_fmt ? `<small>(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</div>`;
     return `<article class="pc">
       <div class="pc-top"><span class="pc-ex">${logo(it.exchange)}${esc(it.exchange)}</span>${isNew ? '<span class="pc-new">Нове</span>' : ""}</div>
-      <span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>
+      <span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>${st.all && it.work && it.work !== "core" ? `<span class="pc-minor">${it.work === "hide" ? "не для ворку" : "другорядне"}</span>` : ""}
       <h3>${esc(it.title)}</h3>
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
@@ -212,6 +217,8 @@
     const ty = e.target.closest("[data-type]");
     if (ty) { st.type = ty.dataset.type; st.shown = PAGE; render(); return; }
     if (e.target.closest("#prMore")) { st.shown += PAGE; render(); return; }
+    const ab = e.target.closest("#prAll");
+    if (ab) { st.all = !st.all; ab.setAttribute("aria-pressed", st.all); st.type = "all"; st.shown = PAGE; render(); return; }
     const ub = e.target.closest("#prUa");
     if (ub) { st.ua = !st.ua; ub.classList.toggle("on", st.ua); ub.setAttribute("aria-pressed", st.ua); st.shown = PAGE; render(); }
   });
@@ -227,7 +234,7 @@
     .then(d => {
       st.data = d;
       const upd = document.getElementById("promoUpdated");
-      if (upd && d.generated) upd.innerHTML = `<i></i>Оновлено ${esc(fmt.format(new Date(d.generated)))} · ${d.items.length} акцій`;
+      if (upd && d.generated) upd.innerHTML = `<i></i>Оновлено ${esc(fmt.format(new Date(d.generated)))} · ${d.items.filter(i => !i.work || i.work === "core").length} акцій для ворку`;
       sources(d);
       render();
     })

@@ -490,3 +490,38 @@ def fmt_apr(a) -> str | None:
     if abs(a["max"] - a["min"]) < 0.01:
         return f"{f(a['max'])}% {a['kind']}"
     return f"від {f(a['min'])} до {f(a['max'])}% {a['kind']}"
+
+# ---------- Чи підходить акція для ворку (фарм/абуз) ----------
+
+WORK_HIDE = re.compile(
+    r"\bvip\b|affiliate|merchant|\bcard\b|creator|streamer|insights|ambassador|institution|kol\b|"
+    r"market maker|\bbroker\b|partner program|product officer|community program|careers?|webinar|livestream|"
+    r"\bp2p\b|wealth radar|strategy series|invite friends|referral|refer a friend", re.I)
+WORK_CORE = re.compile(
+    r"candy ?bomb|airdrop|hodler|launchpool|launchpad|megadrop|poolx|jumpstart|listing campaign|giveaway|"
+    r"\bclaim\b|word of the day|quiz|learn (&|and) earn|\bquest\b|\btasks?\b|lucky draw|mystery box|red packet|"
+    r"new users?|newcomer|alpha|trade to (share|win|earn)|onchain trading challenge|booster|"
+    r"voucher|check-?in|spin|\bdraw\b", re.I)
+BIG_TOURNAMENT = re.compile(r"wsot|championship|cfd|world series|\bleague\b|team (up|trading)|vip|institution", re.I)
+
+
+def work_level(item: dict) -> str:
+    """'core' — для ворку (показуємо за замовчуванням), 'extra' — другорядне, 'hide' — непотрібне."""
+    title = item.get("title", "")
+    kind = item.get("type")
+    geo = (item.get("geo") or {}).get("ua")
+    if geo == "no" or kind in ("cashback", "referral") or WORK_HIDE.search(title):
+        return "hide"
+    if kind == "rewards":
+        return "core"
+    if kind == "competition" and BIG_TOURNAMENT.search(title):
+        return "extra"
+    if kind == "earn":
+        apr = item.get("apr") or {}
+        newbie = re.search(r"new users?|newcomer|journey|welcome", title, re.I)
+        return "core" if newbie and (apr.get("max", 0) >= 10 or not apr) else "extra"
+    if kind in ("airdrop", "quiz", "newuser") or WORK_CORE.search(title):
+        return "core"
+    if kind == "competition":
+        return "core"
+    return "extra"

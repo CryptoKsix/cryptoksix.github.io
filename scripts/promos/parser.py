@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import extract_geo  # noqa: E402
 from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
-                      extract_apr, fmt_apr, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
+                      extract_apr, fmt_apr, work_level, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
 
 UTC = timezone.utc
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -241,6 +241,8 @@ def main():
         return pub >= now - timedelta(days=days)
 
     out = [it for it in out if fresh(it)]
+    for it in out:
+        it["work"] = work_level(it)
     for it in out:
         st, dl = parse_iso(it.get("start")), parse_iso(it.get("deadline"))
         it["status"] = ("upcoming" if st and st > now else
