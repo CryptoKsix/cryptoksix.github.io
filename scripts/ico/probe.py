@@ -4,13 +4,17 @@ def get(u):
     r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25); b=r.read()
     if r.headers.get("Content-Encoding")=="gzip": b=gzip.decompress(b)
     return b.decode("utf-8","replace")
+strip=lambda t: re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<noscript.*?</noscript>","",t,flags=re.S)
 txt=lambda s: re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",s))).strip()
-raw=get("https://icodrops.com/")
-print("APIS",sorted(set(re.findall(r'["\'](/(?:api|ajax)[^"\']{0,80})["\']',raw)))[:40])
-print("FETCHES",sorted(set(re.findall(r'fetch\(\s*[`"\']([^`"\']+)',raw)))[:40])
-cat=get("https://icodrops.com/category/active-ico/")
-print("CATLEN",len(cat),"cards",cat.count("Project-Card"),"rows",collections.Counter(re.findall(r'class="([A-Z][\w-]*(?:Row|Table|Item|Line)[\w-]*)"',cat)).most_common(20))
-i=cat.find('Project'); j=cat.find('<main'); print("CATMAIN",re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<svg.*?</svg>","",cat[j:],flags=re.S))[:6000])
-d=get("https://icodrops.com/gno-land/"); d2=re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>","",d,flags=re.S)
-j=d2.find("<main"); print("DTXT",txt(d2[j:])[:6000])
-print("DCLS",collections.Counter(re.findall(r'class="([^"]+)"',d2)).most_common(100))
+t=strip(get("https://icodrops.com/"))
+sec=None; sales=[]
+for m in re.finditer(r'id="(activeList|upcomingList|endedList)"|<a class="All-Projects__item" href="([^"]+)"(.*?)</a>\s*(?=<a class="All-Projects__item"|</div>\s*</div>|<a class="All-Projects__btn)',t,re.S):
+    if m.group(1): sec=m.group(1); continue
+    h,c=m.group(2),m.group(3)
+    g=lambda rx: (lambda x: txt(x.group(1)) if x else "")(re.search(rx,c,re.S))
+    row=[sec,h,g(r'Project-Card__name[^>]*>(.*?)</span>'),g(r'data-go-to-sale="([^"]+)"'),g(r'Platform-Time__time">(.*?)</time>'),g(r'Project-Card__type">(.*?)</div>'),g(r'Tvl-Investors__value">(.*?)</span>'),g(r'Cpsl-Platform-Time__avt">\s*<img[^>]*alt="([^"]+)"')]
+    print("ROW"," | ".join(row)); sales.append(row)
+for h in ["/gno-land/"]+[r[1] for r in sales if re.search(r"ICO|IDO|IEO|Public|Sale|Launch",r[3])][:2]:
+    d=strip(get("https://icodrops.com"+h)); j=d.find("breadcrumbs")
+    print("DTXT",h,txt(d[j:])[:5000])
+    k=d.find("Project-Page-Rounds"); print("DROUNDS",h,re.sub(r"\s+"," ",d[k:k+7000]))
