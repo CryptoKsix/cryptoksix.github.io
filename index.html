@@ -7,6 +7,7 @@
 <meta property="og:image" content="logo.png">
 <title>CryptoKsix</title>
 <link rel="stylesheet" href="promos.css">
+<link rel="stylesheet" href="calendar.css">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: дружній і яскравий, як світанок, без зайвого тексту
@@ -157,6 +158,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
       <a href="#abuse">Абуз</a>
       <a href="#cards">Криптокарти</a>
       <a href="#promo">Промки</a>
+      <a href="#calendar" class="calbtn" aria-label="Календар" title="Календар"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="t">Календар</span><b id="calBadge" hidden></b></a>
       <a href="#guides">Гайди</a>
     </nav>
     <div class="right">
@@ -204,6 +206,11 @@ h2{font-size:clamp(28px,3.6vw,44px)}
     <div class="grid" id="guideGrid"></div>
   </section>
 
+  <section class="page" id="p-calendar">
+    <div class="ph"><div><h2>Календар</h2><p class="sub">Що чекає на біржах сьогодні й найближчими днями: старти турнірів, дедлайни, виплати нагород і списки переможців. Час показано за твоїм часовим поясом.</p></div></div>
+    <div id="calFeed"></div>
+  </section>
+
   <section class="page" id="p-promo">
     <div class="ph"><div><h2>Промки</h2><p class="sub">Свіжі акції бірж в одному місці: турніри, аірдропи, нагороди й earn. Тип, призовий фонд, дедлайн і посилання на саму акцію. Оновлюється автоматично кожні 30 хвилин.</p></div><div class="pr-meta" id="promoUpdated"></div></div>
     <div id="promoFeed"></div>
@@ -236,7 +243,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   $("resGrid").innerHTML=cards(RES,"Відкрити");
   $("guideGrid").innerHTML=cards(GUIDES,"Читати");
 
-  const PAGES=["home","bonus","abuse","cards","promo","guides"];
+  const PAGES=["home","bonus","abuse","cards","promo","calendar","guides"];
   let pendingEx=null;
   const show=()=>{
     const h=location.hash.slice(1);const id=PAGES.includes(h)?h:"home";
@@ -258,7 +265,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   });
   $("exList").addEventListener("scroll",()=>{let best=null,top=1e9;for(const a of $("exList").children){const d=Math.abs(a.getBoundingClientRect().top-$("exList").getBoundingClientRect().top);if(d<top){top=d;best=a.id.slice(3)}}for(const b of $("exTabs").children)b.classList.toggle("on",b.dataset.ex===best)});
 
-  const INDEX=[...EX.map(e=>[e.n,"Виводні $","bonus",e.id]),...SOFT.map(s=>[s[1],"Абуз","abuse"]),...RES.map(s=>[s[1],"Криптокарти","cards"]),["Промки: турніри, аірдропи, нагороди","Промки","promo"],["Аірдроп","Промки","promo"],["Торговий турнір","Промки","promo"],...GUIDES.map(s=>[s[1],"Гайди","guides"]),["Бонус за реєстрацію","Виводні $","bonus"]];
+  const INDEX=[...EX.map(e=>[e.n,"Виводні $","bonus",e.id]),...SOFT.map(s=>[s[1],"Абуз","abuse"]),...RES.map(s=>[s[1],"Криптокарти","cards"]),["Промки: турніри, аірдропи, нагороди","Промки","promo"],["Календар подій бірж","Календар","calendar"],["Переможці й виплати нагород","Календар","calendar"],["Аірдроп","Промки","promo"],["Торговий турнір","Промки","promo"],...GUIDES.map(s=>[s[1],"Гайди","guides"]),["Бонус за реєстрацію","Виводні $","bonus"]];
   $("q").addEventListener("input",()=>{
     const q=$("q").value.trim().toLowerCase();
     if(!q){$("results").classList.remove("open");return}
@@ -273,5 +280,6 @@ h2{font-size:clamp(28px,3.6vw,44px)}
 }
 </script>
 <script src="promos.js" defer></script>
+<script src="calendar.js" defer></script>
 </body>
 </html>

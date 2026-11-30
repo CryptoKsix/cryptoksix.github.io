@@ -107,6 +107,7 @@
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
       <div class="pc-facts">${prize}${dlHtml}</div>
+      ${it.payout ? `<div class="pc-pay">Виплата нагород: <b>${it.payout_approx ? "орієнтовно " : ""}до ${esc(fmtDay.format(new Date(it.payout)))}</b></div>` : ""}
       <div class="pc-go"><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a><small>${it.via === "telegram" ? "з Telegram біржі" : esc(fmtDay.format(new Date(it.published)))}</small></div>
     </article>`;
   };
