@@ -362,13 +362,14 @@ COMMUNITY_RX = re.compile(r"giveaway|give away|retweet|repost|comment (below|and
 COMMUNITY_EXCL = re.compile(r"winner announcement|meet the winners|winners? list|congratulations to|results are (in|out)|"
                             r"оголошення переможців|переможці (визначені|оголошені)|вітаємо переможців", re.I)
 # офіційні канали бірж для української аудиторії: звідти беремо ще й акції саме для України
-UA_CHANNELS = {"okx_ukraine", "bitget_ukraine", "binance_ua_official"}
+UA_CHANNELS = {"okx_ukraine", "bitget_ukraine", "binance_ua_official", "whitebit_ua_news"}
 UA_PROMO_RX = re.compile(r"(україн|ukrain|\bUAH\b|гривн|\bUA\b).{0,400}(акці|бонус|винагород|приз|airdrop|аірдроп|ейрдроп|розіграш|кешбек|cashback|ваучер|voucher|USDT|USDC)|"
                          r"(акці|бонус|винагород|приз|airdrop|аірдроп|ейрдроп|розіграш|кешбек|cashback|ваучер|voucher).{0,400}(україн|ukrain|\bUAH\b|гривн)", re.I | re.S)
+WINNERS_TITLE = re.compile(r"^\W*(переможц|winners?\b|результати|results)", re.I)
 COMMUNITY_CHANNELS = {
     "Binance": ["Binance_UA_official"], "OKX": ["OKXAnnouncements", "okx_ukraine"], "Bybit": ["Bybit_Announcements"],
     "Bitget": ["Bitget_Announcements", "bitget_ukraine"], "KuCoin": ["Kucoin_News"],
-    "BingX": ["BingXAnnouncement"], "WhiteBIT": ["WhiteBIT"], "Gate": [],
+    "BingX": ["BingXAnnouncement"], "WhiteBIT": ["whitebit_ua_news"], "Gate": [],
 }
 
 
@@ -384,7 +385,7 @@ def community(exchange: str, domain: str):
             full = p["title"] + "\n" + p["text"]
             ua = ch.lower() in UA_CHANNELS
             hit = COMMUNITY_RX.search(full) or (ua and UA_PROMO_RX.search(full))
-            if hit and not COMMUNITY_EXCL.search(full):
+            if hit and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(p["title"]):
                 p["id"] = p["id"].replace("-tg-", f"-tgc-{ch.lower()}-")
                 p["curated"] = True
                 p["community"] = True
@@ -411,7 +412,7 @@ SOURCES = {
     "KuCoin": (with_community(fetch_kucoin, "KuCoin", "kucoin.com"), detail_kucoin),
     "Gate": (fetch_gate, None),
     "BingX": (with_community(fetch_bingx, "BingX", "bingx.com"), None),
-    "WhiteBIT": (fetch_whitebit, None),
+    "WhiteBIT": (with_community(fetch_whitebit, "WhiteBIT", "whitebit.com"), None),
 }
 
 SOURCE_LINKS = {
