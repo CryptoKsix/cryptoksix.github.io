@@ -170,6 +170,12 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
 .nick .nk small{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:700 11.5px Manrope,sans-serif;color:#2aabee;letter-spacing:.02em}
 .nick .nk small svg{width:13px;height:13px;fill:#2aabee}
 .nick:hover .nk small{color:#5cc3f5}
+.soon{max-width:720px;margin:clamp(20px,6vh,70px) auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:clamp(26px,4vw,48px);border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.soon-ic{font-size:54px;line-height:1}
+.soon h1,.soon h2{margin:4px 0 0}
+.soon .sub{max-width:560px}
+.soon-tag{display:inline-block;margin:6px 0 2px;padding:6px 14px;border-radius:99px;font-weight:800;font-size:13.5px;background:rgba(250,204,21,.14);color:#facc15;border:1px solid rgba(250,204,21,.45)}
+.soon-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
 </style>
 </head>
 <body>
@@ -196,40 +202,23 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
 
 <main>
   <section class="page" id="p-home">
-    <div class="hero">
-      <div>
-        <h1>Виводні $ за реєстрацію, абузи і промки</h1>
-        <p class="sub">Привіт, це CryptoKsix. Тут усе, чим я сам користуюсь: біржі, які дають $ за реєстрацію по моєму посиланню, абузи, криптокарти, промокоди й гайди. Обирай розділ у меню зверху.</p>
-        <div class="acts"><a class="pill" href="#bonus">Забрати $ за реєстрацію</a><a class="pill ghost" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">Мій Telegram</a></div>
-        <p class="fine">Я офіційний партнер бірж. Умови бонусів встановлюють самі біржі.</p>
-      </div>
-      <div class="stack" id="stack"></div>
-    </div>
+    <div class="soon home"><div class="soon-ic">👋</div><h1>Раді тебе бачити!</h1><p class="sub">Це CryptoKsix. Головна сторінка скоро оновиться, а поки найцікавіше вже чекає в розділах нижче: свіжі промки бірж, перевірені ICO і календар подій.</p><div class="soon-links"><a class="pill" href="#promo">Промки</a><a class="pill ghost" href="#ico">ICO</a><a class="pill ghost" href="#calendar">Календар</a></div><p class="fine">Підписуйся на <a href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">мій Telegram</a>, щоб не пропустити оновлення.</p></div><div id="stack" hidden></div>
   </section>
 
   <section class="page" id="p-bonus">
-    <div class="ph"><div><h2>Виводні $ за реєстрацію</h2><p class="sub">Реєструйся на біржі по моєму посиланню і отримуй долари, які можна вивести. Обери біржу зліва або гортай список.</p></div></div>
-    <div class="ex-wrap">
-      <div class="ex-tabs" id="exTabs"></div>
-      <div class="ex-list" id="exList"></div>
-    </div>
+    <div class="soon"><div class="soon-ic">💵</div><h2>Виводні $ за реєстрацію</h2><p class="sub">Тут зʼявляться біржі, які дають долари за реєстрацію, з чесними умовами і покроковою інструкцією, як їх вивести.</p><p class="soon-tag">Скоро тут буде все</p><p class="fine">А поки заглянь у розділи, які вже працюють:</p><div class="soon-links"><a class="pill" href="#promo">Промки</a><a class="pill ghost" href="#ico">ICO</a><a class="pill ghost" href="#calendar">Календар</a></div></div><div id="exTabs" hidden></div><div id="exList" hidden></div>
   </section>
 
   <section class="page" id="p-abuse">
-    <div class="ph"><div><h2>Абуз</h2><p class="sub">Робочі схеми, як забрати бонуси й нагороди. Обирай і роби по кроках.</p></div></div>
-    <div class="grid" id="softGrid"></div>
-    <p class="note">Це приклади: назви й описи заміниш на свої.</p>
+    <div class="soon"><div class="soon-ic">🧩</div><h2>Абуз</h2><p class="sub">Тут будуть робочі схеми, як забирати бонуси й нагороди бірж, з кроками і ризиками.</p><p class="soon-tag">Скоро тут буде все</p><p class="fine">А поки заглянь у розділи, які вже працюють:</p><div class="soon-links"><a class="pill" href="#promo">Промки</a><a class="pill ghost" href="#ico">ICO</a><a class="pill ghost" href="#calendar">Календар</a></div></div><div id="softGrid" hidden></div>
   </section>
 
   <section class="page" id="p-cards">
-    <div class="ph"><div><h2>Криптокарти</h2><p class="sub">Картки, якими можна платити криптою в магазинах і онлайн.</p></div></div>
-    <div class="grid" id="resGrid"></div>
-    <p class="note">Це приклади: посилання додаси свої.</p>
+    <div class="soon"><div class="soon-ic">💳</div><h2>Криптокарти</h2><p class="sub">Тут будуть криптокартки, якими можна платити в магазинах і онлайн: умови, комісії і чи працюють для України.</p><p class="soon-tag">Скоро тут буде все</p><p class="fine">А поки заглянь у розділи, які вже працюють:</p><div class="soon-links"><a class="pill" href="#promo">Промки</a><a class="pill ghost" href="#ico">ICO</a><a class="pill ghost" href="#calendar">Календар</a></div></div><div id="resGrid" hidden></div>
   </section>
 
   <section class="page" id="p-guides">
-    <div class="ph"><div><h2>Гайди</h2><p class="sub">Короткі інструкції, щоб почати без помилок.</p></div></div>
-    <div class="grid" id="guideGrid"></div>
+    <div class="soon"><div class="soon-ic">📚</div><h2>Гайди</h2><p class="sub">Тут будуть короткі зрозумілі інструкції, щоб почати в крипті без помилок.</p><p class="soon-tag">Скоро тут буде все</p><p class="fine">А поки заглянь у розділи, які вже працюють:</p><div class="soon-links"><a class="pill" href="#promo">Промки</a><a class="pill ghost" href="#ico">ICO</a><a class="pill ghost" href="#calendar">Календар</a></div></div><div id="guideGrid" hidden></div>
   </section>
 
   <section class="page" id="p-calendar">
@@ -296,7 +285,7 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
   });
   $("exList").addEventListener("scroll",()=>{let best=null,top=1e9;for(const a of $("exList").children){const d=Math.abs(a.getBoundingClientRect().top-$("exList").getBoundingClientRect().top);if(d<top){top=d;best=a.id.slice(3)}}for(const b of $("exTabs").children)b.classList.toggle("on",b.dataset.ex===best)});
 
-  const INDEX=[...EX.map(e=>[e.n,"Виводні $","bonus",e.id]),...SOFT.map(s=>[s[1],"Абуз","abuse"]),...RES.map(s=>[s[1],"Криптокарти","cards"]),["Промки: турніри, аірдропи, нагороди","Промки","promo"],["Календар подій бірж","Календар","calendar"],["Переможці й виплати нагород","Календар","calendar"],["Аірдроп","Промки","promo"],["Торговий турнір","Промки","promo"],...GUIDES.map(s=>[s[1],"Гайди","guides"]),["Бонус за реєстрацію","Виводні $","bonus"]];
+  const INDEX=[["Виводні $ за реєстрацію (скоро)","Виводні $","bonus"],["Абуз (скоро)","Абуз","abuse"],["Криптокарти (скоро)","Криптокарти","cards"],["ICO, IDO, продажі токенів","ICO","ico"],["Промки: турніри, аірдропи, нагороди","Промки","promo"],["Календар подій бірж","Календар","calendar"],["Переможці й виплати нагород","Календар","calendar"],["Аірдроп","Промки","promo"],["Торговий турнір","Промки","promo"],["Гайди (скоро)","Гайди","guides"]];
   $("q").addEventListener("input",()=>{
     const q=$("q").value.trim().toLowerCase();
     if(!q){$("results").classList.remove("open");return}
