@@ -1,7 +1,7 @@
 {
  "order": [
-  "syndication",
   "fxtwitter",
+  "syndication",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -50,39 +50,43 @@
    "errors": []
   },
   "kucoincom": {
-   "tried": "2026-11-30T22:22:32Z",
+   "tried": "2026-11-30T23:22:30Z",
    "ok": true,
    "method": "syndication",
    "posts": 15,
    "at": "2026-11-30T20:22:14Z",
    "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
     "syndication: HTTP Error 429: Too Many Requests",
+    "fxtwitter: HTTP Error 404: Not Found",
     "nitter:nitter.tiekoetter.com: порожня стрічка"
    ]
   },
   "gate": {
-   "tried": "2026-11-30T22:23:32Z",
+   "tried": "2026-11-30T23:23:24Z",
    "ok": true,
-   "errors": [],
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: порожня стрічка",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ],
    "method": "fxtwitter",
    "posts": 14,
    "at": "2026-11-30T22:23:40Z"
   },
   "BingXOfficial": {
-   "tried": "2026-11-30T22:23:47Z",
+   "tried": "2026-11-30T23:23:32Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 20,
-   "at": "2026-11-30T22:23:50Z",
+   "at": "2026-11-30T23:23:33Z",
    "errors": []
   },
   "WhiteBit": {
-   "tried": "2026-11-30T22:23:57Z",
+   "tried": "2026-11-30T23:23:38Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-11-30T22:24:01Z",
+   "at": "2026-11-30T23:23:39Z",
    "errors": []
   }
  },
