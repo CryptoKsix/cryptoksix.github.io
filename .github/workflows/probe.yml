@@ -4,17 +4,6 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { ref: work }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install --quiet websockets==13.1
       - run: |
-          cd scripts/promos && python3 - <<'PY'
-          import xsource,time
-          for h in ["okx","bitgetglobal","kucoincom","BingXOfficial","WhiteBit","gate"]:
-            try: p=xsource._syndication(h); print("SY",time.strftime("%T"),h,len(p),p[0]["published"] if p else "")
-            except Exception as e: print("SY",time.strftime("%T"),h,e)
-            time.sleep(25)
-          PY
-      - run: sleep 60; python3 scripts/promos/parser.py 2>&1 | grep -E "\\[x\\]|X @|спільноти"; cat data/status.json; python3 -c "import json;print(json.load(open('data/x-status.json'))['accounts'])"
+          for u in "https://api.fxtwitter.com/2/profile/binance/statuses" "https://api.fxtwitter.com/2/profile/binance/statuses?count=20" "https://api.fxtwitter.com/binance/statuses" "https://api.fxtwitter.com/2/profile/binance" "https://cdn.syndication.twimg.com/timeline/profile?screen_name=binance" "https://syndication.twitter.com/srv/timeline-profile/screen-name/okx" "https://api.fixupx.com/2/profile/binance/statuses" "https://nitter.tiekoetter.com/binance" "https://xcancel.com/binance/rss" "https://api.fxtwitter.com/status/1995000000000000000"; do
+            c=$(curl -s -o /tmp/o -w '%{http_code}' -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/131" "$u"); echo "FX $c $(wc -c </tmp/o) $u :: $(head -c 300 /tmp/o | tr '\n' ' ')"; done
