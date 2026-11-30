@@ -43,7 +43,7 @@
     const age = Math.round((now - checked) / 6e4);
     el.title = `Останнє оновлення о ${hm.format(checked)} (${age < 1 ? "щойно" : age + " хв тому"}). ` +
       (left > 0 ? `Наступне приблизно о ${hm.format(new Date(next))}.` : "Наступне оновлення вже запускається, дані підтягнуться за кілька хвилин.") +
-      (info && info.total ? ` Джерел працює: ${info.ok} з ${info.total}.` : "") + " Оновлення автоматичне, кожні 30 хвилин.";
+      (info && info.total ? ` Джерел працює: ${info.ok} з ${info.total}.` : "") + (info && info.x_total ? ` X (Twitter): читається ${info.x_ok} з ${info.x_total} акаунтів${info.x_ok ? "" : ", тимчасово недоступний, сайт сам пробує інші способи"}.` : "") + " Оновлення автоматичне, кожні 30 хвилин.";
     el.setAttribute("aria-label", el.title);
   };
   load(); setInterval(tick, 15000);

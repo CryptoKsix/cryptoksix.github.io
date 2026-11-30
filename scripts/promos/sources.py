@@ -394,11 +394,38 @@ def community(exchange: str, domain: str):
     return out
 
 
+# офіційні акаунти бірж в X: беремо лише розіграші/конкурси (як і з Telegram)
+X_ACCOUNTS = {"Binance": ["binance"], "Bybit": ["Bybit_Official"], "OKX": ["okx"], "Bitget": ["bitgetglobal"],
+              "KuCoin": ["kucoincom"], "BingX": ["BingXOfficial"], "WhiteBIT": ["WhiteBit"], "Gate": ["gate"]}
+
+
+def x_community(exchange: str, domain: str):
+    import xsource
+    out = []
+    for h in X_ACCOUNTS.get(exchange, []):
+        try:
+            got = xsource.posts(h)
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] X @{h}: {e}")
+            continue
+        for p in got:
+            full = p["text"]
+            lines = [l.strip(" •-–—📣📢🎉🔥✅👉⚡️🚀💰🏆🎁") for l in full.split("\n") if l.strip()]
+            title = clean(lines[0] if lines else full, 140)
+            if not (COMMUNITY_RX.search(full) and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(title)):
+                continue
+            link = next((l for l in p["links"] if domain in l), None) or f"https://x.com/{h}/status/{p['id']}"
+            out.append(dict(id=f"{exchange.lower()}-x-{p['id']}", exchange=exchange, title=title, url=link,
+                            published=p["published"], text="\n".join(lines[1:]), curated=True, community=True,
+                            via="x", image=p.get("image")))
+    return out
+
+
 def with_community(fn, exchange, domain):
     def run():
         items = fn()
         have = {i["id"] for i in items}
-        extra = [c for c in community(exchange, domain) if c["id"] not in have]
+        extra = [c for c in community(exchange, domain) + x_community(exchange, domain) if c["id"] not in have]
         print(f"[ok]   гівевеї спільноти {exchange}: {len(extra)}")
         return items + extra
     return run
@@ -410,7 +437,7 @@ SOURCES = {
     "Bybit": (with_community(fetch_bybit, "Bybit", "bybit.com"), detail_bybit),
     "Bitget": (with_community(fetch_bitget, "Bitget", "bitget.com"), detail_bitget),
     "KuCoin": (with_community(fetch_kucoin, "KuCoin", "kucoin.com"), detail_kucoin),
-    "Gate": (fetch_gate, None),
+    "Gate": (with_community(fetch_gate, "Gate", "gate.com"), None),
     "BingX": (with_community(fetch_bingx, "BingX", "bingx.com"), None),
     "WhiteBIT": (with_community(fetch_whitebit, "WhiteBIT", "whitebit.com"), None),
 }

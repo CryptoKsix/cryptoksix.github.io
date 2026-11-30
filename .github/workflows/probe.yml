@@ -4,23 +4,20 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with: { ref: work }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet websockets==13.1
       - run: |
-          cat > t.py <<'PY'
-          import re,urllib.request,json
-          UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept":"*/*"}
-          def get(u):
-            try:
-              r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=20); return r.status,r.read().decode("utf-8","ignore")
-            except urllib.error.HTTPError as e: return e.code,""
-            except Exception as e: return str(e)[:40],""
-          for u in ["binance","bybit_official"]:
-            st,s=get(f"https://syndication.twitter.com/srv/timeline-profile/screen-name/{u}")
-            print("SYND",u,st,len(s),s.count('"full_text"'), re.findall(r'"created_at":"([^"]+)"',s)[:2])
-          inst="xcancel.com nitter.net nitter.poast.org nitter.privacydev.net nitter.tiekoetter.com lightbrd.com nitter.space nuku.trabun.org nitter.kuuro.net nitter.catsarch.com nitter.lucabased.xyz nitter.tux.pizza nitter.privacyredirect.com twiiit.com nitter.dashy.a3x.dn.nyx.im nitter.4d2.org".split()
-          for i in inst:
-            st,s=get(f"https://{i}/binance/rss")
-            print("NIT",i,st,len(s),s.count("<item>"),re.findall(r"<pubDate>([^<]+)",s)[:2])
-          for u in ["https://rsshub.app/twitter/user/binance","https://rss.app/feeds/x/binance","https://fxtwitter.com/binance","https://api.fxtwitter.com/binance","https://api.vxtwitter.com/binance"]:
-            st,s=get(u); print("OTH",u,st,len(s),s[:150].replace("\n"," "))
+          cd scripts/promos && python3 - <<'PY'
+          import xsource
+          from sources import X_ACCOUNTS, x_community
+          for ex,hs in X_ACCOUNTS.items():
+            for h in hs:
+              try: p=xsource.posts(h); print("XOK",h,len(p),xsource._state["accounts"][h]["method"])
+              except Exception as e: print("XFAIL",h,e)
+            for c in x_community(ex, ex.lower()+".com"): print("XC",ex,c["published"].date(),c["title"][:90],"|",c["url"][:70])
+          print("XORDER",xsource._state["order"][:4])
           PY
-          python3 t.py
+      - run: python3 scripts/promos/parser.py 2>&1 | tail -25; cat data/status.json; python3 -c "import json;print(json.load(open('data/x-status.json'))['accounts'])"

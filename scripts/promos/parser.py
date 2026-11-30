@@ -129,6 +129,10 @@ def main():
                             "link": SOURCE_LINKS[name]}
             print(f"[fail] {name}: {e}")
 
+    import xsource
+    xsource.save()
+    xst = xsource._state or {}
+
     # «накопичувальні» джерела (Gate) і біржі, що впали, — беремо попередні записи
     keep_prev = {n for n, s in status.items() if not s.get("ok")} | {"Gate"}
     seen = {r["id"] for r in raw}
@@ -302,7 +306,8 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(os.path.join(os.path.dirname(OUT), "status.json"), "w", encoding="utf-8") as f:
         json.dump({"checked": iso(now), "every_min": 30, "count": len(out),
-                   "ok": sum(1 for v in status.values() if v.get("ok")), "total": len(status)}, f, ensure_ascii=False)
+                   "ok": sum(1 for v in status.values() if v.get("ok")), "total": len(status),
+                   "x_ok": xst.get("ok", 0), "x_total": xst.get("total", 0)}, f, ensure_ascii=False)
 
     prev_gen = parse_iso(prev.get("generated"))
     prev_cal = load(CAL, {}).get("events")
