@@ -55,7 +55,7 @@ def ms(v) -> datetime:
 
 def fetch_binance():
     out = []
-    for cat, size in ((93, 30), (128, 10)):
+    for cat, size in ((93, 20), (128, 10)):
         d = jget("https://www.binance.com/bapi/composite/v1/public/cms/article/list/query"
                  f"?type=1&catalogId={cat}&pageNo=1&pageSize={size}")
         for c in d["data"]["catalogs"]:
