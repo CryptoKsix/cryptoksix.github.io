@@ -16,6 +16,13 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from geo import extract_geo  # noqa: E402
+
+
+def ua_geo(g, ua_channel):
+    """Пост з офіційного українського каналу біржі: акція для України, якщо умови прямо не кажуть інакше."""
+    if ua_channel and g.get("ua") != "no":
+        g = dict(g, ua="yes", note="Акція з офіційного українського каналу біржі.")
+    return g
 from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
                       extract_apr, fmt_apr, work_level, no_deposit, extract_winners, extract_per_user, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
@@ -224,7 +231,8 @@ def main():
             "deadline": iso(end),
             "published": iso(r["published"]),
             "url": r["url"],
-            "geo": extract_geo(r["title"], text, r["url"]),
+            "geo": ua_geo(extract_geo(r["title"], text, r["url"]), r.get("ua_channel")),
+            "ua_channel": bool(r.get("ua_channel")),
             "apr": (lambda a: dict(a, label=fmt_apr(a)) if a else None)(extract_apr(r["title"], text)),
             "payout": iso(payout[0]) if payout else None,
             "payout_approx": bool(payout and payout[1]),
