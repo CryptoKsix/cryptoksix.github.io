@@ -203,7 +203,7 @@
     const usd = it.prize_usd || (/USDT|USDC|USD|\$/.test(it.prize || "") ? (m => m ? parseFloat(m[1].replace(/\s/g, "").replace(",", ".")) * (m[2] ? 1e6 : 1) : 0)((it.prize || "").match(/([\d\s.,]+)\s*(млн)?/)) : 0);
     const per0 = w.single && !w.share && usd ? usd / w.n : 0, per = per0 <= 2000 ? per0 : 0; // більші суми зазвичай означають, що цифра не про всіх переможців
     const num = w.n.toLocaleString("uk-UA");
-    return `<div class="pc-fact win" title="${w.single ? "Кількість переможців з умов акції" : "Найбільша кількість переможців, згадана в умовах (у різних пулах може бути по-різному)"}"><b>Переможців</b><span>${w.single ? "" : "до "}${num}</span></div>`;
+    return `<div class="pc-fact win" title="${w.single ? "Кількість переможців з умов акції" : "Найбільша кількість переможців, згадана в умовах (у різних пулах може бути по-різному)"}"><b>Переможців</b><span>${w.single ? "" : "до "}${num}${per >= 0.01 ? ` <small>≈ ${usdShort(per)} кожному</small>` : ""}</span></div>`;
   };
   const card = it => {
     const [tName, tCol, tIc] = TYPES[it.type] || TYPES.other;
@@ -230,7 +230,7 @@
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
       <div class="pc-facts">${startHtml}${dlHtml}</div>
-      <div class="pc-facts">${payHtml(it)}${winHtml(it)}${profitHtml(it)}</div>
+      <div class="pc-facts">${payHtml(it)}${winHtml(it)}</div>
       <div class="pc-go ${info ? "" : "noinfo"}">${info}<a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a>${geoBtn(it)}</div>
       <div class="pc-foot">${uaBadge(it)}<small>${it.via === "telegram" ? "з Telegram біржі" : "Опубліковано " + esc(fmtDay.format(new Date(it.published)))}</small></div>
     </article>`;
