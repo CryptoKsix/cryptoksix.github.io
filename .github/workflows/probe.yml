@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/ico/parser.py --dry
+      - run: python3 scripts/ico/parser.py && echo ICOJSON && base64 -w0 data/ico.json && echo

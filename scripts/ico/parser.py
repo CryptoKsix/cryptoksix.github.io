@@ -258,7 +258,7 @@ def icodrops():
             "chain": d.get("chain") or d.get("ecosystem"), "vesting": d.get("vesting"),
             "tge": d.get("tge"), "tge_status": d.get("tge_status"),
             "funding": r["funding"] if r["funding"] not in ("--", "") else (d.get("total_raised")),
-            "investors": r["investors"], "desc": tidy_desc(d.get("desc"), r["name"], r["ticker"]), "currency": d.get("currency"),
+            "investors": r["investors"], "desc": (lambda x: None if x and d.get("vesting") and (x in d["vesting"] or len(x) < 40) else x)(tidy_desc(d.get("desc"), r["name"], r["ticker"])), "currency": d.get("currency"),
             "links": d.get("links", {}), "sale_url": d.get("source") or d.get("links", {}).get("token sale"),
             "url": r["url"], "via": "ICO Drops",
         })
