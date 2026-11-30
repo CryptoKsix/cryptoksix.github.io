@@ -18,7 +18,7 @@
     other: ["Акція", "#9aa0ad", "📣"],
   };
   const PAGE = 24;
-  const st = { ex: "all", type: "all", sort: "new", q: "", ua: false, all: false, shown: PAGE, data: null };
+  const st = { ex: "all", type: "all", sort: "new", q: "", ua: false, free: false, all: false, shown: PAGE, data: null };
   const UA = {
     yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить"],
     likely: ["ok", "UA ✓", "Україна підходить"], unknown: ["mid", "UA ?", "Україна: не вказано"],
@@ -50,6 +50,7 @@
       <div class="pr-row">
         <div class="pr-row scroll" id="prType"></div>
         <div class="pr-tools">
+          <button class="chip" id="prFree" aria-pressed="false" title="Лише акції, де не треба вносити свої гроші: квізи, завдання, безкоштовні клейми, розіграші">🆓 Без вкладень</button>
           <button class="chip" id="prAll" aria-pressed="false">Показати все</button>
           <button class="chip" id="prUa" aria-pressed="false" title="Показати лише акції, де Україна підходить">UA ✓ Тільки для України</button>
           <input id="prQ" type="search" placeholder="Пошук акції" autocomplete="off" aria-label="Пошук акції">
@@ -81,6 +82,7 @@
     let a = base().filter(it =>
       (st.ex === "all" || it.exchange === st.ex) &&
       (st.type === "all" || it.type === st.type) &&
+      (!st.free || it.free) &&
       (!st.ua || ["yes", "partial", "likely"].includes(it.geo?.ua)) &&
       (!q || (it.title + " " + it.exchange + " " + it.summary + " " + (it.excerpt || "")).toLowerCase().includes(q)));
     if (st.sort === "deadline") a = a.slice().sort((x, y) => (x.deadline ? +new Date(x.deadline) : 9e15) - (y.deadline ? +new Date(y.deadline) : 9e15));
@@ -89,8 +91,11 @@
   };
 
   const chips = () => {
-    const items = base();
-    const hidden = st.data.items.length - items.length;
+    const all0 = base();
+    const items = st.free ? all0.filter(i => i.free) : all0;
+    const hidden = st.data.items.length - all0.length;
+    const fbn = $("#prFree");
+    if (fbn) { fbn.classList.toggle("on", st.free); fbn.innerHTML = `🆓 Без вкладень <small>${all0.filter(i => i.free).length}</small>`; }
     const ab = $("#prAll");
     if (ab) { ab.classList.toggle("on", st.all); ab.innerHTML = st.all ? "Лише для ворку" : `Показати все <small>+${hidden}</small>`; ab.title = st.all ? "Сховати другорядні й непотрібні акції" : "Показати також Earn, великі турніри, реферальні, VIP, кешбек і акції для інших регіонів"; }
     const cnt = k => items.filter(i => i.exchange === k).length;
@@ -186,7 +191,7 @@
       info = `<div class="pc-info"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}</span>${it.prize_usd_fmt ? `<small>(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</div>`;
     return `<article class="pc">
       <div class="pc-top"><span class="pc-ex">${logo(it.exchange)}${esc(it.exchange)}</span>${isNew ? '<span class="pc-new">Нове</span>' : ""}</div>
-      <span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>${st.all && it.work && it.work !== "core" ? `<span class="pc-minor">${it.work === "hide" ? "не для ворку" : "другорядне"}</span>` : ""}
+      <div class="pc-tags"><span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>${it.free ? `<span class="pc-free" title="Не потрібно вносити власні гроші: квіз, завдання чи безкоштовний клейм">🆓 Без вкладень</span>` : ""}</div>${st.all && it.work && it.work !== "core" ? `<span class="pc-minor">${it.work === "hide" ? "не для ворку" : "другорядне"}</span>` : ""}
       <h3>${esc(it.title)}</h3>
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
@@ -219,6 +224,8 @@
     if (e.target.closest("#prMore")) { st.shown += PAGE; render(); return; }
     const ab = e.target.closest("#prAll");
     if (ab) { st.all = !st.all; ab.setAttribute("aria-pressed", st.all); st.type = "all"; st.shown = PAGE; render(); return; }
+    const fb = e.target.closest("#prFree");
+    if (fb) { st.free = !st.free; fb.setAttribute("aria-pressed", st.free); st.type = "all"; st.shown = PAGE; render(); return; }
     const ub = e.target.closest("#prUa");
     if (ub) { st.ua = !st.ua; ub.classList.toggle("on", st.ua); ub.setAttribute("aria-pressed", st.ua); st.shown = PAGE; render(); }
   });

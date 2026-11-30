@@ -525,3 +525,28 @@ def work_level(item: dict) -> str:
     if kind == "competition":
         return "core"
     return "extra"
+
+
+# ---- «Без вкладень»: акції, де не треба вносити власні гроші
+PAY_RX = re.compile(r"\btrad(e|es|ing)\b|deposit|\bstak(e|ing)\b|subscri|\bhold(ing|ers?)?\b|hodler|volume|launchpool|launchpad|megadrop|poolx|"
+                    r"savings|futures|copy|\bspot\b|\bbuy\b|purchase|convert|\block|swap|bridge|\bmint|\bearn\b|invest|\bapr\b|\bapy\b|"
+                    r"loan|margin|inflow|top.?up|\bcard\b|candy ?bomb|\bvip\b|jumpstart|trade to|net (buy|deposit)|\bp2p\b|"
+                    r"booster|alpha points|listing campaign|fiat|leaderboard|tournament|competition|challenge|prize pool", re.I)
+FREE_RX = re.compile(r"quiz|word of the day|learn (&|and) earn|giveaway|lucky draw|red packet|check-?in|mystery box|\bspin\b|social|"
+                     r"follow|retweet|repost|survey|feedback|\bama\b|free|no deposit|sign.?up|register|\bkyc\b|verif|meme|"
+                     r"writ(e|ing)|answer|puzzle|guess|predict|vote|community|telegram|quest|badge|\bpoap\b|share (and|&) win|"
+                     r"comment|like|invite|welcome gift|newcomer gift", re.I)
+FREE_TEXT_RX = re.compile(r"no deposit (is )?required|without (any |making a )?deposit|free to (join|participate)|no (trading|purchase) (is )?required", re.I)
+
+
+def no_deposit(title: str, text: str, kind: str) -> bool:
+    """Чи можна взяти участь без власних грошей (евристика)."""
+    if kind in ("earn", "competition", "cashback", "referral", "rewards"):
+        return False
+    if re.search(r"invite|referr|refer a friend", title, re.I):
+        return False
+    if PAY_RX.search(title):
+        return False
+    if kind == "quiz" or FREE_RX.search(title):
+        return True
+    return bool(FREE_TEXT_RX.search(text or ""))
