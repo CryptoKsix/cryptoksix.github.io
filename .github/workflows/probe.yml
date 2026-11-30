@@ -1,0 +1,31 @@
+name: probe
+on: { push: { branches: [work], paths: ['.github/workflows/probe.yml'] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > t.py <<'PY'
+          import re,urllib.request,html
+          C="""binance_ukraine BinanceUkraine binanceukraine binance_ua BinanceUkrainian binance_ukrainian
+          Bybit_Ukraine bybit_ukraine BybitUkraine Bybit_Ukrainian bybitukrainian bybit_ua Bybit_UA BybitUkrainianOfficial
+          okx_ukraine OKXUkraine okxukrainian OKX_UA okx_ua OKX_Ukrainian okxua
+          bitget_ukraine Bitget_UA bitget_ua BitgetUkraine
+          kucoin_ukraine KuCoinUkraine kucoin_ua KucoinUkrainian Kucoin_Ukrainian kucoinua
+          gateio_ukraine gate_ukraine Gateio_UA gate_ua gateio_ua GateUkraine Gate_Ukrainian
+          BingX_Ukraine bingx_ukraine BingXUkraine bingx_ua BingXUkrainian BingX_UA BingXUkrainianOfficial
+          WhiteBIT_UA whitebit_ua whitebitukraine WhiteBIT_Ukraine WhiteBITUkraine whitebit_official_ua
+          mexc_ukraine MEXC_UA mexcukraine htx_ukraine HTX_Ukraine bitget_ukr bybit_ukr""".split()
+          for c in C:
+            try:
+              s=urllib.request.urlopen(urllib.request.Request("https://t.me/s/"+c,headers={"User-Agent":"Mozilla/5.0"}),timeout=20).read().decode()
+            except Exception as e: print("ERR",c,e); continue
+            if "tgme_channel_info" not in s: print("--",c); continue
+            g=lambda p:(lambda m:html.unescape(re.sub("<[^>]+>"," ",m.group(1))).strip()[:120] if m else "")(re.search(p,s,re.S))
+            t=g(r'tgme_channel_info_header_title[^>]*>(.*?)</div>'); d=g(r'tgme_channel_info_description[^>]*>(.*?)</div>')
+            sub=g(r'counter_value">([^<]+)</span>\s*<span class="counter_type">subscribers')
+            ver="VERIFIED" if "verified-icon" in s else ""
+            dts=re.findall(r'datetime="([^"]+)"',s); n=len(re.findall('tgme_widget_message_wrap',s))
+            print("OK",c,"|",t,"|",sub,ver,"|",dts[-1][:10] if dts else "-",n,"|",d)
+          PY
+          python3 t.py
