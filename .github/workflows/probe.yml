@@ -1,0 +1,12 @@
+name: probe
+on:
+  push:
+    branches: [promo-parser-probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/probe.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: probe, path: probe }
