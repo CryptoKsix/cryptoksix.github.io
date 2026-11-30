@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import extract_geo  # noqa: E402
 from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
-                      extract_apr, fmt_apr, work_level, no_deposit, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
+                      extract_apr, fmt_apr, work_level, no_deposit, extract_winners, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
 
 UTC = timezone.utc
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -220,6 +220,7 @@ def main():
             "payout": iso(payout[0]) if payout else None,
             "payout_approx": bool(payout and payout[1]),
             "winners": iso(winners[0]) if winners else None,
+            "winners_count": extract_winners(text),
             "via": r.get("via", "official"),
             "image": r.get("image"),
             "first_seen": cache[r["id"]]["seen"] if r["id"] in cache else iso(now),

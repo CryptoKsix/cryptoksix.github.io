@@ -550,3 +550,25 @@ def no_deposit(title: str, text: str, kind: str) -> bool:
     if kind == "quiz" or FREE_RX.search(title):
         return True
     return bool(FREE_TEXT_RX.search(text or ""))
+
+
+# ---- кількість переможців
+_N = r"(\d{1,3}(?:,\d{3})+|\d+)"
+WIN_RX = re.compile(r"(?:\btop|\bfirst|randomly (?:selected|chosen|drawn|pick(?:ed)?)|\blucky|\bup to|\btotal of)\s+" + _N +
+                    r"\s+(?:eligible\s+|qualified\s+|valid\s+|new\s+|verified\s+|lucky\s+|qualifying\s+)?(?:users?|participants?|winners?|traders?|kols?|creators?|referrers?|people|entries|accounts)\b", re.I)
+WIN_RX2 = re.compile(_N + r"\s+(?:lucky\s+)?winners\b", re.I)
+SHARE_RX = re.compile(r"\btrade to share\b|equal(?:ly)? share|(?:shared?|split|distributed)\s+(?:equally\s+|proportionally\s+|pro.?rata\s+)?among\s+all|among all (?:eligible|qualified)|pro.?rata|proportional(?:ly)? to", re.I)
+
+
+def extract_winners(text: str) -> dict | None:
+    """{'n': макс. кількість переможців, 'single': чи одна цифра (тоді можна рахувати на одного), 'share': пул ділять між усіма}"""
+    t = text or ""
+    nums = []
+    for m in list(WIN_RX.finditer(t)) + list(WIN_RX2.finditer(t)):
+        n = int(m.group(1).replace(",", ""))
+        if 2 <= n <= 2_000_000 and not (2000 <= n <= 2100 and "," not in m.group(1)):
+            nums.append(n)
+    share = bool(SHARE_RX.search(t))
+    if not nums:
+        return {"n": None, "single": False, "share": True} if share else None
+    return {"n": max(nums), "single": len(set(nums)) == 1, "share": share}
