@@ -1,0 +1,342 @@
+"""Парсер публічних продажів токенів (ICO / IDO / IEO / ICM / пресейли / лаунчпади).
+
+Джерела:
+  * ICO Drops (icodrops.com): списки Active / Upcoming / Ended + сторінка кожного проєкту
+  * KuCoin Spotlight (офіційні дані біржі)
+Результат: data/ico.json (+ кеш сторінок data/ico-cache.json).
+"""
+import gzip, html, json, os, re, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "data", "ico.json")
+CACHE = os.path.join(ROOT, "data", "ico-cache.json")
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "Accept": "text/html,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9", "Accept-Encoding": "gzip"}
+NOW = datetime.now(timezone.utc)
+DETAIL_TTL = timedelta(hours=6)
+SALE_RX = re.compile(r"\bIC[OM]\b|\bID[OS]\b|\bIEO\b|\bIKO\b|\bIPO\b|pre-?sale|presale|private sale|token sale|public sale|wallet sale|prime sale|"
+                     r"strategic round|launchpad|launchpool|spotlight|\bsale\b|auction|community round|seed round", re.I)
+MON = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30)
+            b = r.read()
+            if r.headers.get("Content-Encoding") == "gzip":
+                b = gzip.decompress(b)
+            return b.decode("utf-8", "replace")
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            time.sleep(2 + 3 * i)
+
+
+def strip(t):
+    return re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<noscript.*?</noscript>", "", t, flags=re.S)
+
+
+def txt(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+def iso(d):
+    return d.astimezone(timezone.utc).isoformat(timespec="minutes") if d else None
+
+
+def pdate(s):
+    """'Jul 27, 2026' / 'July 20, 2026' -> datetime (UTC, 12:00)."""
+    m = re.search(r"\b([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}),? (\d{4})", s or "")
+    if not m or m.group(1).lower() not in MON:
+        return None
+    return datetime(int(m.group(3)), MON[m.group(1).lower()], int(m.group(2)), 12, tzinfo=timezone.utc)
+
+
+def money(s):
+    """'$1.2 M' -> 1200000.0"""
+    m = re.match(r"\$?\s*([\d.,]+)\s*([KMB])?", (s or "").strip())
+    if not m:
+        return None
+    v = float(m.group(1).replace(",", ""))
+    return v * {"K": 1e3, "M": 1e6, "B": 1e9}.get(m.group(2) or "", 1)
+
+
+def kind_of(sale):
+    s = sale.lower()
+    for k, rx in [("IPO", r"\bipo\b"), ("IEO", r"\bieo\b|spotlight|launchpad|launchpool|wallet sale|prime sale"), ("IDO", r"\bido\b|\biko\b"),
+                  ("ICM", r"\bicm\b"), ("Пресейл", r"pre-?sale|presale"), ("Приватний раунд", r"private|strategic|seed"),
+                  ("ICO", r"\bico\b|token sale|public sale|auction|sale")]:
+        if re.search(rx, s):
+            return k
+    return "ICO"
+
+
+# ---------------------------------------------------------------- ICO Drops
+def icodrops_list():
+    t = strip(get("https://icodrops.com/"))
+    rows = []
+    sections = [(m.start(), m.group(1)) for m in re.finditer(r'id="(activeList|upcomingList|endedList)"', t)]
+    for m in re.finditer(r'<a class="All-Projects__item" href="([^"]+)"(.*?)</a>\s*(?=<a class="All-Projects__item"|</div>\s*</div>|<a class="All-Projects__btn)', t, re.S):
+        h, c = m.group(1), m.group(2)
+        sec = None
+        for pos, name in sections:
+            if pos < m.start():
+                sec = name
+        g = lambda rx: (lambda x: txt(x.group(1)) if x else "")(re.search(rx, c, re.S))
+        name_html = re.search(r'Project-Card__name[^>]*>(.*?)</span>', c, re.S)
+        ticker = g(r'Project-Card__ticker[^>]*>(.*?)</abbr>')
+        name = txt(re.sub(r"<abbr.*?</abbr>", "", name_html.group(1), flags=re.S)) if name_html else ""
+        rows.append({
+            "slug": h.strip("/"), "url": "https://icodrops.com" + h, "section": sec, "name": name, "ticker": ticker,
+            "sale": g(r'data-go-to-sale="([^"]+)"'), "when": g(r'Platform-Time__time">(.*?)</time>'),
+            "category": g(r'Project-Card__type">(.*?)</div>'), "funding": g(r'Tvl-Investors__value">(.*?)</span>'),
+            "logo": (re.search(r'Project-Card__avt" data-src="([^"]+)"', c) or [None, None])[1],
+            "investors": list(dict.fromkeys(re.findall(r'data-tooltip-text="([^"]+)"', c)))[:6],
+        })
+    # якщо розмітка секцій не знайшлася: на головній по 20 карток на секцію
+    if rows and not sections:
+        for i, r in enumerate(rows):
+            r["section"] = ["activeList", "upcomingList", "endedList"][min(i // 20, 2)]
+    return rows
+
+
+def parse_detail(page, sale):
+    d = strip(page)
+    links = {}
+    for href, label in re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', d, re.S):
+        lb = txt(label).lower()
+        if lb in ("website", "whitepaper", "twitter", "x", "telegram", "token sale", "docs") and lb not in links and "icodrops" not in href:
+            links[lb] = href
+    j = d.find("breadcrumbs")
+    t = txt(d[j:] if j > 0 else d)
+    t = t.split("Report Issue")[0] + " ||| " + (t.split("Show More", 1)[1][:1500] if "Show More" in t else "")
+    act = re.search(r"Current and Past .*? Activities (.*?)(?:Project Details|\|\|\|)", t)
+    acts = act.group(1) if act else t
+    info = {"links": links}
+    # блок потрібного раунду
+    blk = ""
+    if sale:
+        k = acts.find(sale + " ")
+        if k >= 0:
+            rest = acts[k + len(sale):]
+            e = re.search(r"Source: \S+|Additional Links:", rest)
+            blk = rest[: e.end() if e else 1500]
+            src = re.search(r"Source: (\S+)", blk)
+            if src:
+                info["source"] = src.group(1)
+    if not blk:
+        blk = acts[:1500]
+    f = lambda rx, s=blk: (lambda m: m.group(1).strip() if m else None)(re.search(rx, s))
+    info["status_txt"] = f(r"^\s*((?:Active|Upcoming|Ended|Live)(?: (?:until|from|on))? ?(?:[A-Z][a-z]{2} \d{1,2}, \d{4}|Q\d, \d{4}|\d+ Days? left)?)")
+    info["price"] = f(r"Price (\$[\d.,]+)")
+    info["goal"] = f(r"Goal (\$[\d.,]+ ?[KMB]?)")
+    info["raised"] = f(r"Raised (\$[\d.,]+ ?[KMB]?)")
+    tk = re.search(r"Tokens For Round ([\d.,]+ ?[KMB]?) (\S+) ([\d.]+)%", blk)
+    if tk:
+        info["tokens"] = f"{tk.group(1)} {tk.group(2)}"; info["tokens_pct"] = float(tk.group(3))
+    else:
+        tk = re.search(r"Tokens For Round ([\d.,]+ ?[KMB]?) (\S+)", blk)
+        if tk:
+            info["tokens"] = f"{tk.group(1)} {tk.group(2)}"
+    info["valuation"] = f(r"Pre-Valuation (\$[\d.,]+ ?[KMB]?)")
+    info["platform"] = f(r"Platform ([A-Z][\w.]*(?: (?:Launchpad|Wallet|Prime|Foundry|Finance|Starter|Pad))?)")
+    info["chain"] = f(r"Blockchain ([A-Z][\w]*(?: (?:Chain|Mainnet))?)")
+    info["roi"] = f(r"ROI ([\d.]+x)")
+    desc = re.sub(r"^.*?(?:Blockchain [A-Z]\w*(?: (?:Chain|Mainnet))?|Platform [A-Z][\w.]*|Pre-Valuation \$[\d.,]+ ?[KMB]? #\d+ Price \$[\d.,]+) ", "", blk, count=1)
+    desc = re.split(r"Source: |Additional Links:", desc)[0].strip()
+    if len(desc) > 30 and not desc.startswith(("Price", "Goal", "Raised")):
+        info["desc"] = desc[:700]
+    vest = re.search(r"((?:Distribution|Vesting|Unlock)[^.]{5,200}\.?)", blk)
+    if vest:
+        info["vesting"] = vest.group(1).strip()
+    # загальні метрики проєкту
+    g = lambda rx: (lambda m: m.group(1) if m else None)(re.search(rx, t))
+    info["fdv"] = g(r"FDV (\$[\d.,]+ ?[KMB])")
+    info["mcap"] = g(r"Market Cap (\$[\d.,]+ ?[KMB])")
+    info["total_raised"] = g(r"Total Raised (\$[\d.,]+ ?[KMB])")
+    info["ecosystem"] = g(r"Ecosystem ([A-Z]\w+)")
+    tge = re.search(r"TGE and Distribution (?:Token Launch )?(Upcoming|Launched|Today)? ?((?:[A-Z][a-z]{2} \d{1,2}, \d{4})|\d+ Days ago)?", t)
+    if tge:
+        info["tge_status"] = tge.group(1)
+        info["tge"] = iso(pdate(tge.group(2) or "")) if tge.group(2) and "ago" not in tge.group(2) else None
+    # точні дати продажу з опису
+    dts = [pdate(x) for x in re.findall(r"[A-Z][a-z]+ \d{1,2},? \d{4}", info.get("desc", ""))]
+    dts = [x for x in dts if x]
+    if len(dts) >= 2:
+        info["start"], info["end"] = iso(min(dts[:3])), iso(max(dts[:3]))
+    return info
+
+
+def icodrops():
+    cache = load(CACHE, {})
+    rows = [r for r in icodrops_list() if SALE_RX.search(r["sale"]) and not re.search(r"airdrop|retrodrop|points|incentiv|token launch", r["sale"], re.I)]
+    seen, uniq = set(), []
+    for r in rows:
+        key = (r["slug"], r["sale"])
+        if key not in seen:
+            seen.add(key); uniq.append(r)
+
+    def detail(r):
+        c = cache.get(r["slug"])
+        if c and NOW - datetime.fromisoformat(c["at"]) < DETAIL_TTL:
+            page = c["html"]
+        else:
+            try:
+                page = get(r["url"])
+                cache[r["slug"]] = {"at": iso(NOW), "html": compact(page)}
+            except Exception as e:
+                print("  деталі не вдалися:", r["url"], e)
+                page = (c or {}).get("html", "")
+        try:
+            return parse_detail(page, r["sale"]) if page else {}
+        except Exception as e:
+            print("  розбір не вдався:", r["url"], e)
+            return {}
+
+    with ThreadPoolExecutor(4) as ex:
+        details = list(ex.map(detail, uniq))
+    items = []
+    for r, d in zip(uniq, details):
+        status = {"activeList": "active", "upcomingList": "upcoming", "endedList": "ended"}.get(r["section"], "active")
+        when = r["when"]
+        start = end = None
+        if status == "ended":
+            end = pdate(when)
+        elif when.startswith("from"):
+            start = pdate(when)
+        m = re.search(r"(\d+)d left", when)
+        if m:
+            end = NOW + timedelta(days=int(m.group(1)))
+        st_txt = d.get("status_txt") or ""
+        if re.search(r"until", st_txt):
+            end = pdate(st_txt) or end
+        elif re.search(r"Ended", st_txt):
+            end = pdate(st_txt) or end
+        elif re.search(r"Upcoming|from", st_txt):
+            start = pdate(st_txt) or start
+        if d.get("start") and d.get("end"):
+            ds, de = datetime.fromisoformat(d["start"]), datetime.fromisoformat(d["end"])
+            if not start or abs((ds - start).days) < 40:
+                start = ds
+            if not end or abs((de - end).days) < 40:
+                end = de
+        plat = None
+        m = re.search(r"\bon (.+)$", r["sale"])
+        if m:
+            plat = m.group(1)
+        plat = plat or d.get("platform")
+        if status != "ended" and end and end < NOW - timedelta(days=1):
+            status = "ended"
+        items.append({
+            "id": "icodrops-" + r["slug"] + "-" + re.sub(r"\W+", "-", r["sale"].lower()),
+            "name": r["name"], "ticker": r["ticker"], "logo": r["logo"], "category": r["category"],
+            "sale": r["sale"], "kind": kind_of(r["sale"]), "platform": plat, "status": status,
+            "when_txt": when, "start": iso(start), "end": iso(end),
+            "price": d.get("price"), "goal": d.get("goal"), "raised": d.get("raised"),
+            "goal_usd": money(d.get("raised") or d.get("goal")),
+            "tokens": d.get("tokens"), "tokens_pct": d.get("tokens_pct"), "valuation": d.get("valuation"),
+            "fdv": d.get("fdv"), "mcap": d.get("mcap"), "roi": d.get("roi") if status == "ended" else None,
+            "chain": d.get("chain") or d.get("ecosystem"), "vesting": d.get("vesting"),
+            "tge": d.get("tge"), "tge_status": d.get("tge_status"),
+            "funding": r["funding"] if r["funding"] not in ("--", "") else (d.get("total_raised")),
+            "investors": r["investors"], "desc": d.get("desc"),
+            "links": d.get("links", {}), "sale_url": d.get("source") or d.get("links", {}).get("token sale"),
+            "url": r["url"], "via": "ICO Drops",
+        })
+    # кеш: тримаємо лише актуальні сторінки
+    keep = {r["slug"] for r in uniq}
+    save(CACHE, {k: v for k, v in cache.items() if k in keep})
+    return items
+
+
+def compact(page):
+    """У кеші зберігаємо лише потрібну частину сторінки (без скриптів і стилів)."""
+    s = strip(page)
+    j = s.find("breadcrumbs")
+    s = s[j - 50:] if j > 0 else s
+    s = re.sub(r'\s(class|x-data|@\w+|data-[\w-]+|width|height|alt|loading)="[^"]*"', "", s)
+    return re.sub(r"\s+", " ", s)[:60000]
+
+
+# ---------------------------------------------------------------- KuCoin Spotlight
+def kucoin():
+    t = get("https://www.kucoin.com/spotlight-center")
+    nd = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', t, re.S).group(1))
+    s = nd["props"]["pageProps"]["spotlightCenterState"]["summary"]
+    items = []
+    for key, status in (("ongoingCampaigns", "active"), ("incomingCampaigns", "upcoming")):
+        for c in s.get(key) or []:
+            ms = lambda k: datetime.fromtimestamp(c[k] / 1000, timezone.utc) if c.get(k) else None
+            price = c.get("tokenPrice") or c.get("settlementPrice")
+            pr = f"${float(price):g}" if price else (f"${float(c['minPrice']):g}–${float(c['maxPrice']):g}" if c.get("minPrice") else None)
+            amt = float(c["saleAmount"]) if c.get("saleAmount") else None
+            goal = amt * float(price) if amt and price else None
+            items.append({
+                "id": "kucoin-" + str(c.get("code")), "name": c.get("tokenName") or c.get("baseCurrencyName") or c.get("token"),
+                "ticker": c.get("token"), "logo": c.get("tokenIcon"), "category": "", "sale": "KuCoin Spotlight",
+                "kind": "IEO", "platform": "KuCoin Spotlight", "status": status,
+                "when_txt": "", "start": iso(ms("subStartTime") or ms("bookStartTime")), "end": iso(ms("subEndTime")),
+                "price": pr, "goal": f"${goal:,.0f}" if goal else None, "raised": None, "goal_usd": goal,
+                "tokens": f"{amt:,.0f} {c.get('token')}" if amt else None, "tokens_pct": None, "valuation": None,
+                "fdv": None, "mcap": None, "roi": None, "chain": None,
+                "vesting": None, "tge": iso(ms("distributeStartTime")), "tge_status": "Розподіл токенів",
+                "funding": None, "investors": [], "desc": f"Підписка за {c.get('subscriptionCurrency') or 'USDT'} на KuCoin Spotlight. Бронювання з {iso(ms('bookStartTime'))[:10] if c.get('bookStartTime') else '—'}.",
+                "links": {}, "sale_url": "https://www.kucoin.com" + (c.get("link") or "/spotlight-center"),
+                "url": "https://www.kucoin.com/spotlight-center", "via": "KuCoin",
+            })
+    return items
+
+
+# ---------------------------------------------------------------- utils
+def load(p, d):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return d
+
+
+def save(p, obj):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":") if p.endswith("cache.json") else None, indent=None if p.endswith("cache.json") else 1)
+
+
+def main():
+    dry = "--dry" in sys.argv
+    prev = load(OUT, {})
+    items, status = [], {}
+    for name, fn, link in (("ICO Drops", icodrops, "https://icodrops.com/"), ("KuCoin Spotlight", kucoin, "https://www.kucoin.com/spotlight-center")):
+        try:
+            got = fn()
+            items += got
+            status[name] = {"ok": True, "count": len(got), "link": link}
+            print(f"{name}: {len(got)}")
+        except Exception as e:
+            print(f"{name}: помилка {e!r}")
+            status[name] = {"ok": False, "count": 0, "link": link}
+            items += [it for it in prev.get("items", []) if it.get("via") == name.split()[0] or it.get("via") == name]
+    # завершені: лише за останні 45 днів
+    items = [it for it in items if it["status"] != "ended" or (it.get("end") and datetime.fromisoformat(it["end"]) > NOW - timedelta(days=45))]
+    order = {"active": 0, "upcoming": 1, "ended": 2}
+    items.sort(key=lambda it: (order[it["status"]], it.get("end") or it.get("start") or "9999") if it["status"] != "ended"
+               else (2, "~" + str(10**12 - int(datetime.fromisoformat(it["end"]).timestamp()))))
+    data = {"generated": iso(NOW), "count": len(items), "sources": status, "items": items}
+    if dry:
+        for it in items:
+            print(f"  {it['status']:8} {it['kind']:8} {str(it['start'])[:10]:10} {str(it['end'])[:10]:10} {it['name'][:22]:22} {it['ticker'] or '':8} "
+                  f"{it['platform'] or '':18} price={it['price']} goal={it['goal']} raised={it['raised']} val={it['valuation']} fdv={it['fdv']} tok={it['tokens']} "
+                  f"chain={it['chain']} tge={it['tge']} roi={it['roi']} vest={(it['vesting'] or '')[:50]} desc={(it['desc'] or '')[:80]}")
+        return
+    old = dict(prev); old.pop("generated", None); new = dict(data); new.pop("generated", None)
+    if old == new and prev.get("generated") and NOW - datetime.fromisoformat(prev["generated"]) < timedelta(hours=6):
+        print("ICO: змін немає"); return
+    save(OUT, data)
+    print("Записано", OUT, len(items))
+
+
+if __name__ == "__main__":
+    main()
