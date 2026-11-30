@@ -18,7 +18,7 @@
     other: ["Акція", "#9aa0ad", "📣"],
   };
   const PAGE = 24;
-  const st = { ex: "all", type: "all", sort: "new", q: "", ua: false, free: false, all: false, shown: PAGE, data: null };
+  const st = { ex: new Set(), type: new Set(), sort: "new", q: "", ua: false, free: false, all: false, shown: PAGE, data: null };
   const UA = {
     yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить"],
     likely: ["ok", "UA ✓", "Україна підходить"], unknown: ["mid", "UA ?", "Україна: не вказано"],
@@ -80,8 +80,8 @@
   const filtered = () => {
     const q = st.q.trim().toLowerCase();
     let a = base().filter(it =>
-      (st.ex === "all" || it.exchange === st.ex) &&
-      (st.type === "all" || it.type === st.type) &&
+      (!st.ex.size || st.ex.has(it.exchange)) &&
+      (!st.type.size || st.type.has(it.type)) &&
       (!st.free || it.free) &&
       (!st.ua || ["yes", "partial", "likely"].includes(it.geo?.ua)) &&
       (!q || (it.title + " " + it.exchange + " " + it.summary + " " + (it.excerpt || "")).toLowerCase().includes(q)));
@@ -99,13 +99,13 @@
     const ab = $("#prAll");
     if (ab) { ab.classList.toggle("on", st.all); ab.innerHTML = st.all ? "Лише для ворку" : `Показати все <small>+${hidden}</small>`; ab.title = st.all ? "Сховати другорядні й непотрібні акції" : "Показати також Earn, великі турніри, реферальні, VIP, кешбек і акції для інших регіонів"; }
     const cnt = k => items.filter(i => i.exchange === k).length;
-    const exs = ORDER.filter(cnt).concat([...new Set(items.map(i => i.exchange))].filter(x => !ORDER.includes(x)));
-    $("#prEx").innerHTML = `<button class="chip ${st.ex === "all" ? "on" : ""}" data-ex="all">Усі біржі <small>${items.length}</small></button>` +
-      exs.map(x => { const e = EXC[x] || {}; return `<button class="chip ${st.ex === x ? "on" : ""}" data-ex="${esc(x)}"><span class="dot" style="background:${e.c};color:${e.fg}">${esc(x[0])}</span>${esc(x)} <small>${cnt(x)}</small></button>`; }).join("");
-    const exItems = items.filter(i => st.ex === "all" || i.exchange === st.ex);
+    const exs = ORDER.filter(x => cnt(x) || st.ex.has(x)).concat([...new Set(items.map(i => i.exchange))].filter(x => !ORDER.includes(x)));
+    $("#prEx").innerHTML = `<button class="chip ${!st.ex.size ? "on" : ""}" data-ex="all">Усі біржі <small>${items.length}</small></button>` +
+      exs.map(x => { const e = EXC[x] || {}; return `<button class="chip ${st.ex.has(x) ? "on" : ""}" aria-pressed="${st.ex.has(x)}" data-ex="${esc(x)}"><span class="dot" style="background:${e.c};color:${e.fg}">${esc(x[0])}</span>${esc(x)} <small>${cnt(x)}</small></button>`; }).join("");
+    const exItems = items.filter(i => !st.ex.size || st.ex.has(i.exchange));
     const tcount = t => exItems.filter(i => i.type === t).length;
-    $("#prType").innerHTML = `<button class="chip ${st.type === "all" ? "on" : ""}" data-type="all">Усі типи</button>` +
-      Object.keys(TYPES).filter(tcount).map(t => `<button class="chip ${st.type === t ? "on" : ""}" data-type="${t}">${TYPES[t][2]} ${TYPES[t][0]} <small>${tcount(t)}</small></button>`).join("");
+    $("#prType").innerHTML = `<button class="chip ${!st.type.size ? "on" : ""}" data-type="all">Усі типи</button>` +
+      Object.keys(TYPES).filter(t => tcount(t) || st.type.has(t)).map(t => `<button class="chip ${st.type.has(t) ? "on" : ""}" aria-pressed="${st.type.has(t)}" data-type="${t}">${TYPES[t][2]} ${TYPES[t][0]} <small>${tcount(t)}</small></button>`).join("");
   };
 
   const uaBadge = it => {
@@ -229,16 +229,18 @@
       `<a href="${esc(s[n].link)}" target="_blank" rel="noopener" class="${s[n].ok ? "" : "bad"}" title="${s[n].ok ? "Працює" : "Тимчасово недоступне, показуємо останні дані"}">${s[n].ok ? "✓" : "⚠"} ${esc(n)}</a>`).join("");
   };
 
+  // кілька фільтрів одночасно: натиснув — додав, ще раз — зняв; «Усі …» скидає все
+  const toggle = (set, v) => { if (v === "all") set.clear(); else if (set.has(v)) set.delete(v); else set.add(v); };
   root.addEventListener("click", e => {
     const ex = e.target.closest("[data-ex]");
-    if (ex) { st.ex = ex.dataset.ex; st.type = "all"; st.shown = PAGE; render(); return; }
+    if (ex) { toggle(st.ex, ex.dataset.ex); st.shown = PAGE; render(); return; }
     const ty = e.target.closest("[data-type]");
-    if (ty) { st.type = ty.dataset.type; st.shown = PAGE; render(); return; }
+    if (ty) { toggle(st.type, ty.dataset.type); st.shown = PAGE; render(); return; }
     if (e.target.closest("#prMore")) { st.shown += PAGE; render(); return; }
     const ab = e.target.closest("#prAll");
-    if (ab) { st.all = !st.all; ab.setAttribute("aria-pressed", st.all); st.type = "all"; st.shown = PAGE; render(); return; }
+    if (ab) { st.all = !st.all; ab.setAttribute("aria-pressed", st.all); st.shown = PAGE; render(); return; }
     const fb = e.target.closest("#prFree");
-    if (fb) { st.free = !st.free; fb.setAttribute("aria-pressed", st.free); st.type = "all"; st.shown = PAGE; render(); return; }
+    if (fb) { st.free = !st.free; fb.setAttribute("aria-pressed", st.free); st.shown = PAGE; render(); return; }
     const ub = e.target.closest("#prUa");
     if (ub) { st.ua = !st.ua; ub.classList.toggle("on", st.ua); ub.setAttribute("aria-pressed", st.ua); st.shown = PAGE; render(); }
   });
