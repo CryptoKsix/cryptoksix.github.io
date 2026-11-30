@@ -1,14 +1,21 @@
-import urllib.request, json, gzip, re
-UA={"User-Agent":"Mozilla/5.0 Chrome/131.0","Accept":"application/json","Accept-Encoding":"gzip"}
-def get(u):
-    r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25); b=r.read()
-    if r.headers.get("Content-Encoding")=="gzip": b=gzip.decompress(b)
-    return json.loads(b)
-import time
-for code in ["a1a0d0d5212a4ecf980caaaebb04173b","bfbd7302d6fb495bba1258498df889a9"]:
-    d=get("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query?articleCode="+code)["data"]
-    body=d.get("body") or ""
-    txt=re.sub(r"\s+"," ",re.sub(r'"[a-z]+":|[{}\[\]"]'," ",body))
-    print("ART",d.get("title"),time.strftime('%Y-%m-%d',time.gmtime((d.get("publishDate") or d.get("releaseDate") or 0)/1000)))
-    m=re.search(r"(Promotion|Activity|Campaign) Period[^.]{0,200}",txt); print("  PERIOD",m.group(0) if m else txt[:600])
-    print("  LINKS",re.findall(r"https://www\.binance\.com/[^\s\"\\]*activity[^\s\"\\]*",body)[:5])
+import urllib.request, re, html
+UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36","Accept-Language":"en"}
+GW=re.compile(r"giveaway|give away|airdrop|win\b|winners?|lucky|red packet|reward|prize|quiz|contest|share \$|USDT|retweet|comment|tag \d|first \d+",re.I)
+chs="""binance_announcements Binance_Ukrainian binance_russian BinanceUkr
+Bybit_Announcements BybitEnglish Bybit_Official bybit_news BybitUkraine Bybit_Ukraine bybitukrainian
+OKXAnnouncements OKXOfficial_English okx okx_ua OKXUkraine OKX_Ukrainian
+BitgetAnnouncements Bitget_Announcements bitget_global BitgetGlobal bitget_ukraine Bitget_Ukrainian bitgetukraine
+Kucoin_News KuCoin_Announcements kucoin_exchange KuCoinUkraine kucoin_ukraine Kucoin_Ukrainian
+gateio_ann Gateio_Announcements gate_io gateio gateio_en GateUkraine gateio_ukraine
+BingXAnnouncement BingX_Announcements BingXOfficial bingx_ukraine BingXUkraine
+WhiteBIT whitebit_ua WhiteBIT_ukr MEXC_English""".split()
+for ch in chs:
+    try:
+        t=urllib.request.urlopen(urllib.request.Request("https://t.me/s/"+ch,headers=UA),timeout=20).read().decode("utf-8","replace")
+        posts=re.findall(r'(?s)<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',t)
+        dts=re.findall(r'datetime="([^"]+)"',t)
+        if not posts: print("NONE",ch); continue
+        gw=[re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",p)))[:140] for p in posts if re.search(r"giveaway|give away|lucky|red packet|winners?\b|quiz|contest|retweet",re.sub(r"<[^>]+>"," ",p),re.I)]
+        print("CH",ch,len(posts),dts[0][:10] if dts else "",dts[-1][:10] if dts else "", "gw",len(gw))
+        for g in gw[:4]: print("    ",g)
+    except Exception as e: print("ERR",ch,repr(e)[:80])
