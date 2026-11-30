@@ -141,7 +141,7 @@ def main():
     need = []
     for r in items:
         c = cache.get(r["id"])
-        if c:
+        if c and (c.get("text") or c.get("tried") or not SOURCES[r["exchange"]][1]):
             r.setdefault("text", c.get("text", ""))
             continue
         if r.get("text") or r.get("no_detail"):
@@ -156,6 +156,7 @@ def main():
         r, fn = pair
         try:
             r["text"] = fn(r) or ""
+            r["_fetched"] = True
         except Exception as e:  # noqa: BLE001
             print(f"  деталі {r['id']}: {e}")
             r["text"] = ""
@@ -196,7 +197,8 @@ def main():
         if desc and clean(desc).lower() == clean(r["title"]).lower():
             desc = first_sentence(text, r["title"]) if text else ""
         if not r.get("_detail_failed"):
-            cache[r["id"]] = {"text": text[:6000], "seen": cache.get(r["id"], {}).get("seen") or iso(now)}
+            cache[r["id"]] = {"text": text[:6000], "seen": cache.get(r["id"], {}).get("seen") or iso(now),
+                              "tried": bool(cache.get(r["id"], {}).get("tried") or r.get("_fetched"))}
         out.append({
             "id": r["id"],
             "exchange": r["exchange"],
