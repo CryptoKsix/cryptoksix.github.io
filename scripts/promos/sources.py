@@ -361,8 +361,12 @@ COMMUNITY_RX = re.compile(r"giveaway|give away|retweet|repost|comment (below|and
                           r"follow us|meme|caption|\bAMA\b|trivia|розіграш|гівевей|переможц|конкурс|квіз|коментар|репост|вгадай", re.I)
 COMMUNITY_EXCL = re.compile(r"winner announcement|meet the winners|winners? list|congratulations to|results are (in|out)|"
                             r"оголошення переможців|переможці (визначені|оголошені)|вітаємо переможців", re.I)
+# офіційні канали бірж для української аудиторії: звідти беремо ще й акції саме для України
+UA_CHANNELS = {"okx_ukraine", "bitget_ukraine"}
+UA_PROMO_RX = re.compile(r"(україн|ukrain|\bUAH\b|гривн|\bUA\b).{0,400}(акці|бонус|винагород|приз|airdrop|аірдроп|ейрдроп|розіграш|кешбек|cashback|ваучер|voucher|USDT|USDC)|"
+                         r"(акці|бонус|винагород|приз|airdrop|аірдроп|ейрдроп|розіграш|кешбек|cashback|ваучер|voucher).{0,400}(україн|ukrain|\bUAH\b|гривн)", re.I | re.S)
 COMMUNITY_CHANNELS = {
-    "Binance": [], "OKX": ["OKXAnnouncements"], "Bybit": ["Bybit_Announcements"],
+    "Binance": [], "OKX": ["OKXAnnouncements", "okx_ukraine"], "Bybit": ["Bybit_Announcements"],
     "Bitget": ["Bitget_Announcements", "bitget_ukraine"], "KuCoin": ["Kucoin_News"],
     "BingX": ["BingXAnnouncement"], "WhiteBIT": ["WhiteBIT"], "Gate": [],
 }
@@ -378,10 +382,13 @@ def community(exchange: str, domain: str):
             continue
         for p in posts:
             full = p["title"] + "\n" + p["text"]
-            if COMMUNITY_RX.search(full) and not COMMUNITY_EXCL.search(full):
+            ua = ch.lower() in UA_CHANNELS
+            hit = COMMUNITY_RX.search(full) or (ua and UA_PROMO_RX.search(full))
+            if hit and not COMMUNITY_EXCL.search(full):
                 p["id"] = p["id"].replace("-tg-", f"-tgc-{ch.lower()}-")
                 p["curated"] = True
                 p["community"] = True
+                p["ua_channel"] = ua
                 out.append(p)
     return out
 
@@ -398,7 +405,7 @@ def with_community(fn, exchange, domain):
 
 SOURCES = {
     "Binance": (fetch_binance, detail_binance),
-    "OKX": (fetch_okx, detail_okx),
+    "OKX": (with_community(fetch_okx, "OKX", "okx.com"), detail_okx),
     "Bybit": (with_community(fetch_bybit, "Bybit", "bybit.com"), detail_bybit),
     "Bitget": (with_community(fetch_bitget, "Bitget", "bitget.com"), detail_bitget),
     "KuCoin": (with_community(fetch_kucoin, "KuCoin", "kucoin.com"), detail_kucoin),
