@@ -174,6 +174,37 @@ def parse_detail(page, sale):
     return info
 
 
+NUM = r"\$?\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:\s?(?:[KkMm]|million|thousand)\b)?)\s?(?:USD[CT]?|USD|\$)?"
+
+
+def limits(text):
+    """Мінімальний і максимальний внесок з опису продажу."""
+    t = text or ""
+    lo = hi = None
+    m = re.search(r"(?:contribution|commit(?:ment)?|allocation|investment|subscription|purchase|ticket|participation)s?[^.;]{0,40}?"
+                  r"(?:of|range[^.;]{0,20}?|from|between|is|are)\s*" + NUM + r"\s*(?:to|-|–|and|up to)\s*" + NUM, t, re.I)
+    if m:
+        lo, hi = m.group(1), m.group(2)
+    if not lo:
+        m = re.search(r"min(?:imum)?\.?\s*(?:contribution|commit(?:ment)?|allocation|investment|purchase|ticket|amount)?\s*(?:is|of|:)?\s*" + NUM, t, re.I)
+        lo = m.group(1) if m else None
+    if not hi:
+        m = re.search(r"max(?:imum)?\.?\s*(?:contribution|commit(?:ment)?|allocation|investment|purchase|ticket|amount)?\s*(?:is|of|:|per (?:user|wallet|entity|person))?\s*" + NUM, t, re.I)
+        hi = m.group(1) if m else None
+    f = lambda x: ("$" + re.sub(r"\s*(million|m)$", " M", re.sub(r"\s*(thousand|k)$", " K", x.strip(), flags=re.I), flags=re.I)) if x else None
+    return f(lo), f(hi)
+
+
+ACCESS = [(r"\bKYC\b|verification", "KYC"), (r"whitelist|allowlist", "Whitelist"), (r"\bFCFS\b|first.come", "FCFS (хто перший)"),
+          (r"lottery|raffle|lucky draw", "Лотерея"), (r"auction", "Аукціон"), (r"overflow|oversubscri|pro.?rata", "Пропорційний розподіл"),
+          (r"registration|register", "Реєстрація заздалегідь"), (r"stak(e|ing)|hold(ing)? (BNB|KCS|GT|BGB|platform)", "Стейкінг / утримання токена платформи"),
+          (r"Binance Alpha Points|Alpha Points", "Binance Alpha Points"), (r"restricted|not available (in|for)|excluded (countries|jurisdictions)|US persons", "Є обмеження за країнами")]
+
+
+def access_tags(text):
+    return [name for rx, name in ACCESS if re.search(rx, text or "", re.I)]
+
+
 def tidy_desc(desc, name, ticker):
     if not desc:
         return None
@@ -259,6 +290,7 @@ def icodrops():
             "tge": d.get("tge"), "tge_status": d.get("tge_status"),
             "funding": r["funding"] if r["funding"] not in ("--", "") else (d.get("total_raised")),
             "investors": r["investors"], "desc": (lambda x: None if x and d.get("vesting") and (x in d["vesting"] or len(x) < 40) else x)(tidy_desc(d.get("desc"), r["name"], r["ticker"])), "currency": d.get("currency"),
+            "min": limits(d.get("desc", ""))[0], "max": limits(d.get("desc", ""))[1], "access": access_tags(d.get("desc", "")),
             "links": d.get("links", {}), "sale_url": d.get("source") or d.get("links", {}).get("token sale"),
             "url": r["url"], "via": "ICO Drops",
         })
@@ -299,7 +331,7 @@ def kucoin():
                 "tokens": f"{amt:,.0f} {c.get('token')}" if amt else None, "tokens_pct": None, "valuation": None,
                 "fdv": None, "mcap": None, "roi": None, "chain": None,
                 "vesting": None, "tge": iso(ms("distributeStartTime")), "tge_status": "Розподіл токенів",
-                "currency": c.get("subscriptionCurrency"), "funding": None, "investors": [], "desc": f"Підписка за {c.get('subscriptionCurrency') or 'USDT'} на KuCoin Spotlight. Бронювання з {iso(ms('bookStartTime'))[:10] if c.get('bookStartTime') else '—'}.",
+                "currency": c.get("subscriptionCurrency"), "min": (f"{float(c['orderThreshold']):g} {(c.get('subscriptionCurrency') or 'USDT').split(',')[0]}" if c.get("orderThreshold") else None), "max": None, "access": ["KYC"], "funding": None, "investors": [], "desc": f"Підписка за {c.get('subscriptionCurrency') or 'USDT'} на KuCoin Spotlight. Бронювання з {iso(ms('bookStartTime'))[:10] if c.get('bookStartTime') else '—'}.",
                 "links": {}, "sale_url": "https://www.kucoin.com" + (c.get("link") or "/spotlight-center"),
                 "url": "https://www.kucoin.com/spotlight-center", "via": "KuCoin",
             })

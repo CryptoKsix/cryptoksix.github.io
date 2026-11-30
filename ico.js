@@ -34,7 +34,7 @@
     <div class="pr-src" id="icSrc"></div>`;
 
   const pop = document.createElement("div");
-  pop.className = "ic-modal"; pop.hidden = true;
+  pop.className = "ic-pop"; pop.hidden = true; pop.setAttribute("role", "dialog");
   document.body.appendChild(pop);
 
   const when = it => {
@@ -54,70 +54,84 @@
     ? `<img class="ic-logo" src="${esc(it.logo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ic-logo ph',textContent:'${esc((it.ticker || it.name || "?")[0])}'}))">`
     : `<span class="ic-logo ph">${esc((it.ticker || it.name || "?")[0])}</span>`;
 
+  const lim = it => it.min && it.max ? `${it.min} – ${it.max}` : it.min ? `від ${it.min}` : it.max ? `до ${it.max}` : "";
+  const priceVal = it => [it.price, it.valuation ? `оцінка ${it.valuation}` : it.fdv ? `FDV ${it.fdv}` : ""].filter(Boolean).join(" · ");
   const card = it => {
     const k = KIND[it.kind] || KIND.ICO, s = STATUS[it.status], m = money(it);
-    return `<article class="ic-card" data-id="${esc(it.id)}" tabindex="0">
+    return `<article class="ic-card" data-id="${esc(it.id)}">
       <div class="ic-top">${logo(it)}<div class="ic-name"><b>${esc(it.name)}</b><small>${esc([it.ticker, it.category].filter(Boolean).join(" · "))}</small></div>
         <span class="ic-kind" style="--k:${k[0]}" title="${esc(k[1])}">${esc(it.kind)}</span></div>
       <div class="ic-when" style="--s:${s[1]}"><i></i>${esc(s[0])} · ${esc(when(it))}</div>
       <div class="ic-facts">
         ${fact("Платформа", it.platform || "Напряму в проєкту")}
-        ${m ? fact(m[0], m[1]) : fact("Збирають", "не вказано")}
-        ${fact("Ціна токена", it.price || "—")}
-        ${fact(it.valuation ? "Оцінка до раунду" : "FDV", it.valuation || it.fdv || "—", it.valuation ? "Pre-valuation: у скільки оцінено проєкт за ціною раунду" : "Повністю розбавлена капіталізація за поточною ціною")}
-        ${it.status === "ended" && it.roi ? fact("ROI від ціни продажу", it.roi) : fact("Мережа", it.chain || "—")}
-        ${fact("Токенів у раунді", it.tokens ? it.tokens + (it.tokens_pct ? ` (${it.tokens_pct}%)` : "") : "—", "Скільки токенів продають у цьому раунді і яка це частка від загальної емісії")}
+        ${fact(m ? m[0] : "Збирають", m ? m[1] : "не вказано")}
+        ${fact("Мін. / макс. внесок", lim(it) || "не вказано", "Скільки мінімально і максимально можна вкласти одному учаснику")}
+        ${it.status === "ended" && it.roi ? fact("ROI від ціни продажу", it.roi) : fact("Ціна токена", priceVal(it) || "—")}
       </div>
-      <div class="ic-go"><button class="pill ghost ic-more" type="button">Детальніше</button><a class="pill" href="${esc(it.sale_url || it.url)}" target="_blank" rel="noopener">До продажу →</a></div>
+      <div class="ic-go"><button class="pill ghost ic-quick" type="button" data-q="${esc(it.id)}">Швидкі деталі</button><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі →</a></div>
     </article>`;
   };
 
   const row = (k, v) => v ? `<tr><th>${k}</th><td>${v}</td></tr>` : "";
-  const detail = it => {
-    const k = KIND[it.kind] || KIND.ICO, s = STATUS[it.status];
-    const seenU = new Set();
-    const links = Object.entries(it.links || {}).filter(([n, u]) => !seenU.has(u) && seenU.add(u)).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc({ website: "Сайт", whitepaper: "Whitepaper", twitter: "X (Twitter)", x: "X (Twitter)", telegram: "Telegram", "token sale": "Сторінка продажу", docs: "Документація" }[n] || n)}</a>`);
-    if (it.sale_url && !Object.values(it.links || {}).includes(it.sale_url)) links.unshift(`<a href="${esc(it.sale_url)}" target="_blank" rel="noopener">Офіційне джерело</a>`);
-    links.push(`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.via)}</a>`);
-    const tge = it.tge ? fd(D(it.tge)) + (D(it.tge) < new Date() ? " (вже був)" : "") : (it.tge_status === "Upcoming" ? "очікується, дата не оголошена" : it.tge_status === "Launched" ? "вже відбувся" : "");
-    return `<div class="ic-box" role="dialog" aria-modal="true" aria-label="${esc(it.name)}">
-      <button class="ic-x" type="button" aria-label="Закрити">✕</button>
-      <div class="ic-top">${logo(it)}<div class="ic-name"><b>${esc(it.name)}</b><small>${esc([it.ticker, it.category].filter(Boolean).join(" · "))}</small></div>
-        <span class="ic-kind" style="--k:${k[0]}" title="${esc(k[1])}">${esc(it.kind)}</span></div>
-      <div class="ic-when" style="--s:${s[1]}"><i></i>${esc(s[0])} · ${esc(when(it))}</div>
+  const quick = it => {
+    const k = KIND[it.kind] || KIND.ICO;
+    const tge = it.tge ? fd(D(it.tge)) + (D(it.tge) < new Date() ? " (вже був)" : "") : (it.tge_status === "Upcoming" ? "дата ще не оголошена" : it.tge_status === "Launched" ? "вже відбувся" : "");
+    const site = (it.links || {}).website;
+    return `<div class="ic-qh"><b>${esc(it.name)}${it.ticker ? ` · ${esc(it.ticker)}` : ""}</b><span class="ic-kind" style="--k:${k[0]}">${esc(it.kind)}</span><button class="ic-x" type="button" aria-label="Закрити">✕</button></div>
       ${it.desc ? `<p class="ic-desc">${esc(it.desc)}</p>` : ""}
       <table class="ic-tab">
-        ${row("Тип продажу", esc(it.sale) + ` <small>${esc(k[1])}</small>`)}
-        ${row("Платформа", esc(it.platform || "Напряму в проєкту"))}
+        ${row("Тип продажу", esc(it.sale))}
         ${row("Старт", it.start ? esc(tfmt.format(D(it.start))) : "")}
         ${row("Кінець", it.end ? esc(tfmt.format(D(it.end))) : "")}
         ${row("Ціна токена", esc(it.price))}
         ${row(it.raised ? "Зібрали" : "Мета збору", esc(it.raised || it.goal))}
+        ${row("Мін. / макс. внесок", esc(lim(it)))}
+        ${row("Оплата", esc(it.currency))}
+        ${row("Умови участі", esc((it.access || []).join(", ")))}
         ${row("Токенів у раунді", esc(it.tokens ? it.tokens + (it.tokens_pct ? ` (${it.tokens_pct}% емісії)` : "") : ""))}
         ${row("Оцінка до раунду", esc(it.valuation))}
-        ${row("Оплата", esc(it.currency))}
-        ${row("Розблокування / вестинг", esc(it.vesting))}
+        ${row("Вестинг", esc(it.vesting))}
         ${row("TGE (запуск токена)", esc(tge))}
         ${row("Мережа", esc(it.chain))}
-        ${row("FDV зараз", esc(it.fdv))}
-        ${row("Капіталізація зараз", esc(it.mcap))}
+        ${row("FDV / капіталізація", esc([it.fdv, it.mcap].filter(Boolean).join(" / ")))}
         ${row("ROI від ціни продажу", esc(it.roi))}
-        ${row("Залучено інвестицій усього", esc(it.funding))}
+        ${row("Інвестиції в проєкт", esc(it.funding))}
         ${row("Інвестори", esc((it.investors || []).join(", ")))}
       </table>
-      <div class="ic-links">${links.join("")}</div>
-      <p class="ic-note">Не фінансова порада. Перевір умови участі, KYC і чи доступний продаж для України.</p>
-    </div>`;
+      <div class="ic-links">
+        <a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі (${esc(it.via)}) →</a>
+        ${it.sale_url && it.sale_url !== it.url ? `<a href="${esc(it.sale_url)}" target="_blank" rel="noopener">Офіційна сторінка продажу</a>` : ""}
+        ${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">Сайт проєкту</a>` : ""}
+      </div>
+      <p class="ic-hint">Не фінансова порада. Перевір, чи доступний продаж для України.</p>`;
   };
-  const open = id => {
-    const it = st.data.items.find(x => x.id === id);
+
+  // віконце «Швидкі деталі»: поверх сторінки, поки курсор на кнопці; натискання закріплює (щоб клікати посилання)
+  let pinned = false, hideT = 0;
+  const place = btn => {
+    const r = btn.getBoundingClientRect(), w = Math.min(460, innerWidth - 24);
+    pop.style.width = w + "px";
+    const h = pop.offsetHeight;
+    let left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
+    let top = r.top - h - 10;
+    if (top < 12) top = Math.min(r.bottom + 10, innerHeight - h - 12);
+    pop.style.left = left + "px"; pop.style.top = Math.max(12, top) + "px";
+  };
+  const show = (btn, pin) => {
+    const it = st.data.items.find(x => x.id === btn.dataset.q);
     if (!it) return;
-    pop.innerHTML = detail(it); pop.hidden = false; document.body.style.overflow = "hidden";
-    pop.querySelector(".ic-x").focus();
+    clearTimeout(hideT);
+    if (pop.dataset.id !== it.id) { pop.innerHTML = quick(it); pop.dataset.id = it.id; }
+    pop.hidden = false; pinned = !!pin; pop.classList.toggle("pinned", pinned);
+    place(btn);
   };
-  const close = () => { pop.hidden = true; document.body.style.overflow = ""; };
-  pop.addEventListener("click", e => { if (e.target === pop || e.target.closest(".ic-x")) close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) close(); });
+  const hide = () => { pop.hidden = true; pinned = false; pop.classList.remove("pinned"); pop.dataset.id = ""; };
+  root.addEventListener("mouseover", e => { const b = e.target.closest(".ic-quick"); if (b && !pinned && matchMedia("(hover:hover)").matches) show(b, false); });
+  root.addEventListener("mouseout", e => { const b = e.target.closest(".ic-quick"); if (b && !pinned && !b.contains(e.relatedTarget)) hideT = setTimeout(hide, 80); });
+  pop.addEventListener("click", e => { if (e.target.closest(".ic-x")) hide(); });
+  document.addEventListener("click", e => { if (pinned && !pop.contains(e.target) && !e.target.closest(".ic-quick")) hide(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) hide(); });
+  addEventListener("scroll", () => { if (!pop.hidden && !pinned) hide(); }, { passive: true });
 
   const list = () => {
     const q = st.q.trim().toLowerCase();
@@ -141,11 +155,9 @@
     if (s) { st.status = s.dataset.st; st.kind = "all"; render(); return; }
     const k = e.target.closest("[data-kind]");
     if (k) { st.kind = k.dataset.kind; render(); return; }
-    if (e.target.closest("a")) return;
-    const c = e.target.closest(".ic-card");
-    if (c) open(c.dataset.id);
+    const q = e.target.closest(".ic-quick");
+    if (q) { if (pinned && pop.dataset.id === q.dataset.q) hide(); else show(q, true); }
   });
-  root.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList?.contains("ic-card")) open(e.target.dataset.id); });
   root.addEventListener("input", e => { if (e.target.id === "icQ") { st.q = e.target.value; render(); } });
 
   fetch("data/ico.json?v=" + Math.floor(Date.now() / 6e5), { cache: "no-cache" })
