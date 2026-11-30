@@ -1,0 +1,28 @@
+name: probe
+on: { push: { branches: [work], paths: ['.github/workflows/probe.yml'] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          A="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+          t(){ c=$(curl -s -m 25 -o /tmp/o -w '%{http_code}' -A "$A" -H 'Accept: application/json' -H 'clienttype: web' -H 'lang: en' "$@"); echo "EP $c $(wc -c </tmp/o) ${@: -1} :: $(head -c 350 /tmp/o | tr '\n' ' ')"; }
+          t "https://www.binance.com/bapi/earn/v1/friendly/finance-earn/simple/product/simpleEarnProducts?pageIndex=1&pageSize=20&includeEthStaking=true&includeSolStaking=true"
+          t "https://www.binance.com/bapi/earn/v2/friendly/finance-earn/simple/product/simpleEarnProducts?pageIndex=1&pageSize=20"
+          t "https://www.binance.com/bapi/earn/v1/friendly/finance-earn/homepage/overview/products?searchCoin=USDT"
+          t "https://www.binance.com/bapi/earn/v1/friendly/pos/union?pageSize=20&pageIndex=1&status=ALL"
+          t "https://www.okx.com/api/v5/finance/savings/lending-rate-summary"
+          t "https://www.okx.com/api/v5/finance/staking-defi/offers"
+          t "https://www.okx.com/priapi/v1/earn/simple-earn/all-products?limit=20"
+          t "https://api.gateio.ws/api/v4/earn/uni/currencies"
+          t "https://www.gate.com/apiw/v2/uni-loan/earn/market/list?page=1&limit=10"
+          t "https://api.kucoin.com/api/v1/earn/saving/products"
+          t "https://www.kucoin.com/_api/earn-saving/products/list?lang=en_US"
+          t "https://api.bybit.com/v5/earn/product?category=FlexibleSaving"
+          t "https://api2.bybit.com/s1/byfi/get-saving-homepage-product-cards"
+          t "https://api.bitget.com/api/v2/earn/savings/product?filter=available"
+          t -X POST -H 'Content-Type: application/json' -d '{"pageNo":1,"pageSize":10}' "https://www.bitget.com/v1/finance/savings/product/list"
+          t "https://open-api.bingx.com/openApi/wealth/v1/products"
+          t "https://whitebit.com/api/v4/public/fee"
+          t "https://whitebit.com/api/v4/public/collateral/markets"
+          t "https://whitebit.com/api/v4/public/plans"
