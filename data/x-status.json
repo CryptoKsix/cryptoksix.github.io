@@ -50,31 +50,37 @@
    "errors": []
   },
   "kucoincom": {
-   "tried": "2026-11-30T18:22:17Z",
+   "tried": "2026-11-30T19:22:08Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 12,
-   "at": "2026-11-30T18:22:17Z",
+   "method": "syndication",
+   "posts": 14,
+   "at": "2026-11-30T19:22:08Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-11-30T18:23:07Z",
-   "ok": false,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "tried": "2026-11-30T19:22:58Z",
+   "ok": true,
+   "errors": [],
+   "method": "syndication",
+   "posts": 15,
+   "at": "2026-11-30T19:22:59Z"
   },
   "BingXOfficial": {
-   "tried": "2026-11-30T18:23:18Z",
+   "tried": "2026-11-30T19:23:04Z",
    "ok": true,
-   "method": "fxtwitter",
+   "method": "syndication",
    "posts": 20,
-   "at": "2026-11-30T18:23:18Z",
+   "at": "2026-11-30T19:23:05Z",
    "errors": []
   },
-  "WhiteBit": {}
+  "WhiteBit": {
+   "tried": "2026-11-30T19:23:10Z",
+   "ok": true,
+   "method": "syndication",
+   "posts": 0,
+   "at": "2026-11-30T19:23:11Z",
+   "errors": []
+  }
  },
  "deep_checked": "2026-11-30T18:18:21Z",
  "methods": {
@@ -140,6 +146,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 6,
+ "ok": 8,
  "total": 8
 }
