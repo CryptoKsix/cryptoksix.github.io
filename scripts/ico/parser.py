@@ -210,7 +210,7 @@ def access_tags(text):
     return [name for rx, name in ACCESS if re.search(rx, text or "", re.I)]
 
 
-EXCHANGES = ["Binance", "Coinbase", "OKX", "Bybit", "Bitget", "KuCoin", "Gate", "MEXC", "HTX", "BingX", "Kraken", "Upbit", "Bithumb", "WhiteBIT",
+EXCHANGES = ["Binance", "Coinbase", "OKX", "Bybit", "Bitget", "KuCoin", "Gate", "HTX", "BingX", "Kraken", "Upbit", "Bithumb", "WhiteBIT",
              "Uniswap", "PancakeSwap", "Raydium", "Jupiter", "Meteora", "Aerodrome", "Hyperliquid", "Binance Alpha"]
 LIST_RX = re.compile(r"list(?:ed|ing|s)? on ((?:[A-Z][\w.]+)(?:,? (?:and )?[A-Z][\w.]+){0,4})", re.I)
 CONFIRM_RX = re.compile(r"scheduled|confirmed|officially|will (?:be )?(?:launch|list|go live|open trading)|announced|opens trading", re.I)
@@ -284,7 +284,7 @@ def spot_prices():
 
 # ---- фільтр якості: лише продажі, які варті уваги інвестора
 MAJOR_RX = re.compile(r"binance|bybit|\bokx\b|bitget|kucoin|\bgate\b|coinlist|\becho\b|sonar|legion|buidlpad|coinbase|kraken|metadao|"
-                      r"hyperliquid|upbit|bithumb|mexc|\bhtx\b|bingx|cookie launchpad|kaito", re.I)
+                      r"hyperliquid|upbit|bithumb|\bhtx\b|bingx|cookie launchpad|kaito", re.I)
 VC_RX = re.compile(r"a16z|6th man|6mv|anagram|susquehanna|andreessen|paradigm|polychain|binance labs|yzi labs|coinbase ventures|multicoin|pantera|sequoia|dragonfly|"
                    r"framework|jump (crypto|trading)|galaxy|animoca|okx ventures|hack vc|delphi|electric capital|placeholder|variant|"
                    r"spartan|hashed|founders fund|lightspeed|brevan howard|mechanism|robot ventures|1kx|blockchain capital|"
