@@ -1,23 +1,17 @@
-import urllib.request, json, gzip, time
-UA={"User-Agent":"Mozilla/5.0 Chrome/131.0","Accept":"application/json","Accept-Encoding":"gzip"}
+import urllib.request, json, gzip, re
+UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36","Accept":"text/html,*/*","Accept-Encoding":"gzip","Accept-Language":"en"}
 def get(u):
     r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25); b=r.read()
     if r.headers.get("Content-Encoding")=="gzip": b=gzip.decompress(b)
-    return json.loads(b)
-for cat in [93,128,48,49,161,157,51,50]:
-    for pg in range(1,6):
-        try:
-            d=get(f"https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId={cat}&pageNo={pg}&pageSize=20")
-            for c in d["data"]["catalogs"]:
-                if pg==1: print("CAT",cat,c.get("catalogName"),c.get("total"))
-                for a in c.get("articles",[]):
-                    if "SXT" in a["title"] or "Space and Time" in a["title"] or "trading-competition" in json.dumps(a):
-                        print("  HIT",cat,pg,a["code"],time.strftime('%Y-%m-%d',time.gmtime(a["releaseDate"]/1000)),a["title"])
-        except Exception as e: print("ERR",cat,pg,repr(e)[:120]); break
-try:
-    d=get("https://www.binance.com/bapi/composite/v1/public/cms/article/search?type=1&keyword=SXT&pageNo=1&pageSize=10")
-    print("SEARCH",json.dumps(d)[:1500])
-except Exception as e: print("ERRS",e)
-for u in ["https://www.binance.com/bapi/growth/v1/friendly/growth-paas/resource/summary/list?resourceType=TRADING_COMPETITION","https://www.binance.com/bapi/growth/v1/public/growth-paas/activity/trading-competition/list"]:
-    try: print("ACT",u,json.dumps(get(u))[:800])
-    except Exception as e: print("ERRA",u,repr(e)[:150])
+    return b.decode("utf-8","replace")
+for u in ["https://www.binance.com/en/activity/trading-competition/Earn-with-SXT-and-ETH","https://www.binance.com/en/activity/trading-competition"]:
+    try:
+        t=get(u); print("OK",u,len(t), re.search(r"<title>(.*?)</title>",t,re.S).group(1) if "<title>" in t else "")
+        for m in re.finditer(r'<script[^>]*id="([^"]+)"[^>]*>(.{0,200})',t): print("  SCRIPT",m.group(1),len(m.group(2)))
+        for k in ["startTime","endTime","SXT","resourceId","competition","rewardPool","activityName"]:
+            i=t.find(k); print("  ",k,i, re.sub(r"\s+"," ",t[max(0,i-150):i+300]) if i>=0 else "")
+        urls=sorted(set(re.findall(r'/(?:en/)?activity/trading-competition/([A-Za-z0-9_-]+)',t)))
+        print("  COMPS",len(urls),urls[:80])
+        apis=sorted(set(re.findall(r'(/bapi/[a-z0-9/_-]+)',t)))
+        print("  APIS",apis[:60])
+    except Exception as e: print("ERR",u,repr(e)[:200])
