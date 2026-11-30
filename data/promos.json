@@ -1,53 +1,53 @@
 {
- "generated": "2026-11-30T13:52:50Z",
- "count": 65,
+ "generated": "2026-11-30T14:13:41Z",
+ "count": 66,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 30,
-   "checked": "2026-11-30T13:52:50Z",
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 60,
-   "checked": "2026-11-30T13:52:50Z",
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 31,
-   "checked": "2026-11-30T13:52:50Z",
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 40,
-   "checked": "2026-11-30T13:52:50Z",
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
    "count": 9,
-   "checked": "2026-11-30T13:52:50Z",
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-11-30T13:52:50Z",
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 8,
-   "checked": "2026-11-30T13:52:50Z",
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
-   "count": 6,
-   "checked": "2026-11-30T13:52:50Z",
+   "count": 7,
+   "checked": "2026-11-30T14:13:41Z",
    "link": "https://whitebit.com/promotions"
   }
  },
@@ -82,6 +82,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T13:02:42Z",
+   "work": "hide",
    "status": "upcoming"
   },
   {
@@ -114,6 +115,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:43:03Z",
+   "work": "hide",
    "status": "upcoming"
   },
   {
@@ -146,6 +148,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "upcoming"
   },
   {
@@ -178,6 +181,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "upcoming"
   },
   {
@@ -189,8 +193,8 @@
    "summary": "Пройди квіз або прості завдання й отримай нагороду.",
    "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Trust in Binance AI”. Read selected articles to learn more about this topic and participate in this week’s WOTD to grab…",
    "prize": "14 BNB",
-   "prize_usd": 7707.0,
-   "prize_usd_fmt": "$7 710",
+   "prize_usd": 7699.3,
+   "prize_usd_fmt": "$7 700",
    "start": "2026-11-30T00:00:00Z",
    "deadline": "2026-12-06T23:59:00Z",
    "published": "2026-11-30T02:00:05Z",
@@ -212,6 +216,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -244,6 +249,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -278,6 +284,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -310,6 +317,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -352,6 +360,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -384,6 +393,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -416,6 +426,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -427,8 +438,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate GAIB (GAIB) being listed on KuCoin, we will be launching a campaign to give away a 2,600,000 GAIB prize pool to qualified KuCoin users!",
    "prize": "2.6 млн GAIB",
-   "prize_usd": 38495.6,
-   "prize_usd_fmt": "$38 500",
+   "prize_usd": 38404.6,
+   "prize_usd_fmt": "$38 400",
    "start": "2026-11-27T12:00:00Z",
    "deadline": "2026-12-14T08:00:00Z",
    "published": "2026-11-27T08:50:00Z",
@@ -448,6 +459,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -459,7 +471,7 @@
    "summary": "Акція біржі: деталі й умови за посиланням. Потрібна верифікація (KYC).",
    "excerpt": "OKX Europe - Have you heard about the OKX Card Black Friday Spend & Win campaign and want to take part? Follow the steps below for a chance to win €100 worth of USDG.",
    "prize": "100 USDG",
-   "prize_usd": 100.1,
+   "prize_usd": 100.11,
    "prize_usd_fmt": "$100",
    "start": null,
    "deadline": null,
@@ -482,6 +494,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -493,8 +506,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Kinetiq (KNTQ) being listed on KuCoin, we will be launching a campaign to give away a 328,400 KNTQ prize pool to qualified KuCoin users!",
    "prize": "328 400 KNTQ",
-   "prize_usd": 75499.16,
-   "prize_usd_fmt": "$75 500",
+   "prize_usd": 74316.92,
+   "prize_usd_fmt": "$74 320",
    "start": "2026-11-27T09:00:00Z",
    "deadline": "2026-12-15T08:00:00Z",
    "published": "2026-11-27T07:36:00Z",
@@ -514,6 +527,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -555,6 +569,7 @@
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/NsfwSddOV6nPArM2yrsJwKQxVaShjS23iHKGMiZn9h5yBPEvNvcg89wI237UJJNDo4hKIxWyUpl51b7D0tBgw5EeIxWr2zViXwTpl7m9tVIvofdN2GrNgHFmQuatHrDA3GHDLwB_KuV_wuoSvzWfrXjTULXbyydvj80h9Tukz-spa9eng7Zt1s2T9G7h4BaG2I-8QjcdgAxi_ZUjuTC73mVbFnBWBbThkWLaSOlsXI6b7IQCTxtTDznrTjGx-8m-0WqaSzprf80McEAuEgEZgWg6YRRi-WOFNFkOMVyMZ-PhdPPrqEqFtlpPWXuqb8HwPEqUNX-K8jzhGStvREwJkw.jpg",
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -593,6 +608,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -625,6 +641,7 @@
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/t--Jcz1HF8kjVu9DUkwXrJXTneu1UW6iUHyma7hfBNQzZEKLxx3zDOEFFx86hPHM5s2JEv-ymdrKwFWwyapmDiNxE5L2Jb7u8qE-jew6Fbqk0zUksXTZohDWL8vAyOHwCICMhKj6qVzfPtHyhthSkOHWmM6siIMGyZFU5iIL5IDIvqARbK1SHq5K444ZMHjdzOjdrohiWxRnkb14yQ5W0B8YoNd4c1cZCubfNkwx8DxNgyP9BEnLungSXIl6oVAg99m68wdkeWlhqyUzY40DwNd3gSzBDIntR-5ThXGEVHHZeRVmXztrMkMALgFOJqwOeKhF2j-kI_djNBxizeJZ8Q.jpg",
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "hide",
    "status": "ending"
   },
   {
@@ -657,6 +674,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -689,6 +707,7 @@
    "via": "telegram",
    "image": "https://cdn4.telesco.pe/file/lLA7aT0Jhy0UHAIcjpLcgXwCWY82RVg_lPEv81SOIhOoRYE5gJy8rejGJSPtSKNnDbuS3SrUoLLLPU9qZUxLvdfbs8noF_lhgNqXL9EJECY4ZDAgf5tJbgqG8SYKvSrg70bjC3FBCDMn-GrsfWWGTyBwxiuBY2noAVgI_-fkbvTAqSISpHGWhrKNm02woP2GnMHsq26KcS3xuOm_93FE__VD7wwWABUdRjBz2X2ayFZMRiyQOIUaH127FcoYc_Nv6nux6k9Uevkj7hTOghsxSwIsYHMuJXWk_btvX37NRUYwqudfvHcRZFilDv0JqwPsW8RfZ-yg_J1DQqBWd2T_8w.jpg",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -723,6 +742,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -755,6 +775,7 @@
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/jNDHV8LwkvxjcDbUomSUzCuQt-YbqS39LxjWtRaPqOcDSF-6JeHmNWBi-ZUtf_AQpyAlkKBNl_3ShuH2aotmjufpyrp7chfgCriXd82Hq3By4MmiShibssgqNepyVKoMPocBGoflV8R3ixtdjt3QvvYkhzwCSPi3C9QaR_-TtLmDcQLTytK_5rOmmGi7ItXhrZ4hUMWoDTkHxzUbWGOQvBF5VeuTfbmtKJpM4oGIbpbJIO6C5PQTZbk7MkayQmB5Y1XldAiFBTfySL0zkMiLNdumWpXq0qFVfDvBWEJZuaVuc9VjcUXl5uapSNAj_pO0Zn6sLn8ZUEkQy7v_0dJAlA.jpg",
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -789,6 +810,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -800,7 +822,7 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 400 BNB in token vouchers!",
    "prize": "400 BNB",
-   "prize_usd": 220200.0,
+   "prize_usd": 219980.0,
    "prize_usd_fmt": "$220 тис.",
    "start": "2026-11-26T10:00:00Z",
    "deadline": "2026-12-03T10:00:00Z",
@@ -823,6 +845,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -834,7 +857,7 @@
    "summary": "Акція біржі: деталі й умови за посиланням. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is excited to launch Phase 3 of the bStocks Recurring Transactions Campaign, giving eligible users more opportunities to explore bStocks through scheduled, automated purchases.",
    "prize": "50 SPCXB",
-   "prize_usd": 6525.5,
+   "prize_usd": 6527.0,
    "prize_usd_fmt": "$6 530",
    "start": "2026-11-26T00:00:00Z",
    "deadline": "2026-12-23T23:59:00Z",
@@ -855,6 +878,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -866,8 +890,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate VerityAI (VERITY) being listed on KuCoin, we will be launching a campaign to give away a 92,000 VERITY prize pool to qualified KuCoin users!",
    "prize": "92 000 VERITY",
-   "prize_usd": 222483.6,
-   "prize_usd_fmt": "$222 тис.",
+   "prize_usd": 214838.4,
+   "prize_usd_fmt": "$215 тис.",
    "start": "2026-11-26T08:00:00Z",
    "deadline": "2026-12-10T08:00:00Z",
    "published": "2026-11-26T03:35:00Z",
@@ -887,6 +911,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -919,6 +944,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -951,6 +977,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -983,6 +1010,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -994,8 +1022,8 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 5,000,000 NIGHT (Midnight) in token vouchers!",
    "prize": "5 млн NIGHT",
-   "prize_usd": 253500.0,
-   "prize_usd_fmt": "$254 тис.",
+   "prize_usd": 250950.0,
+   "prize_usd_fmt": "$251 тис.",
    "start": "2026-11-25T10:00:00Z",
    "deadline": "2026-12-02T10:00:00Z",
    "published": "2026-11-25T09:00:19Z",
@@ -1017,6 +1045,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1049,6 +1078,7 @@
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/IdheYov93NJAJMzrHRuEVu3uLpefG0tm9DwBQRviKQgIzQENtPAKSLY4oKwvei0z4wb8jHy1mO_5HLhqfdAFodNBppaxWjDanQeUxWrWdWkHos2YIIZDVCZhkEv3bnqULiuC1pL6dqTw1LaGvLDT0kRfayTbGOFueZbaNQIOpfnsAVRzAdWQ7d_UR8CvWbbyN24EfqVzvU6oF096DAshTxbEcS5m2Ryfc6EMn4G7hE0-ReL_QazB971HA8D56xHKxnVa6M3IqyEtM5lgI-h9iUUmazgx6nDaifZ_odyKJuY5_ynyiN027HvtIHLiXl5RMtP7qh23AqK_FmD41d5yfg.jpg",
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -1081,6 +1111,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1113,6 +1144,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1145,6 +1177,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -1189,6 +1222,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -1221,6 +1255,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1253,6 +1288,7 @@
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/HiJDekheUTVGdH4UBE8vnB-yao_nxMLWLliDnVdFwypLWLShX_30hsTHYnt_oUmZok6lWnKwFinPYeEdqGAMzAOzTqXzGH6yBgXCIPYxdQ813O05dUL5ADBbJiYApiK8qr1JLENwyd5kGLDp7ctDgPopX0QWH8BQ8RZyy089pQ0123uSuVjNkuG32_bPnQ-gVzJ3AoVpKNomqya8IhkLDRcf843cVOA4nk5OGV241KXES_dJBjgDyunS2hLMe7RgnHlbWz-1OkmdxJVEYCNRAN81Qx2tuKgBO9wleNEiFLeMO5ibiOxMKnQIb1S06Ah4lvF9Faw_GNqynURa5IJQTw.jpg",
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -1285,6 +1321,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1332,6 +1369,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1377,6 +1415,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -1415,6 +1454,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1453,6 +1493,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1485,6 +1526,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1528,6 +1570,7 @@
    "via": "telegram",
    "image": "https://cdn5.telesco.pe/file/vcG-rkJQO609odeLJxQvH_CtW5jya9X98Dpj5cAr4X6cmhaUikDaOnlEYaaY1b1kPV6VdlUlSYkF0MxwsbySuDKQN_ff2O3-EXhgXgv5ypLgEPeElc9eN6xhSYd8GGwMVBwlavU1b0udw-tWXVpTT7TUBE6muDCoodt-FrrGfV7Xz7D-IBppLxhi5Oe2hZCt0OZsTJFQT3ZrzO9x9vXdNKOpHwVOOKi6h6KGum-kfELGJijO0bvTO2sV0FcNefOgocICzWq_Pp4LZEgUKUc9azWaOaOTOxMzqWxnxjOjppMUocWNXq8cYlMLRC2SjHiQjO1ClrA4JBAGzoRx4VMsSg.jpg",
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1560,6 +1603,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/bafdb34d529efca68ad83cea1166f314.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -1592,6 +1636,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/da7bdedf3fc68038083d25531bff9884.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1626,6 +1671,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/471cff728564975820727260994a107e.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1658,6 +1704,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/3adca9f5e8cdc155fdbffeff59ba19f9.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1690,6 +1737,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "upcoming"
   },
   {
@@ -1701,8 +1749,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate infiniFi (INFI) being listed on KuCoin, we will be launching a campaign to give away a 46,000 INFI prize pool to qualified KuCoin users!",
    "prize": "46 000 INFI",
-   "prize_usd": 3201.6,
-   "prize_usd_fmt": "$3 200",
+   "prize_usd": 3146.4,
+   "prize_usd_fmt": "$3 150",
    "start": "2026-11-17T15:30:00Z",
    "deadline": "2026-12-03T08:00:00Z",
    "published": "2026-11-17T13:34:00Z",
@@ -1722,6 +1770,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1754,6 +1803,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1786,6 +1836,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -1818,6 +1869,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1850,6 +1902,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -1882,6 +1935,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/763a2856d606304ad8cbadbd9d2e1798.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "ending"
   },
   {
@@ -1914,6 +1968,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/352f21636162d77f36c6158cb2043a9b.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -1948,6 +2003,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:26:50Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -1983,6 +2039,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -2015,6 +2072,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "ending"
   },
   {
@@ -2047,6 +2105,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   },
   {
@@ -2095,6 +2154,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "extra",
    "status": "active"
   },
   {
@@ -2127,6 +2187,7 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "ending"
   },
   {
@@ -2161,6 +2222,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/e79cb82600642e200cf013230cf4711a.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -2195,6 +2257,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/07f43810566fbc72c9d264b0ee743d5f.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
   },
   {
@@ -2227,7 +2290,41 @@
    "via": "official",
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "hide",
    "status": "active"
+  },
+  {
+   "id": "bitget-12560603900791",
+   "exchange": "Bitget",
+   "title": "NVIDIA, Nasdaq 100, and S&P 500 launch on Bitget PoolX: Stake U.S. stocks to share a 50,000 USDT airdrop",
+   "type": "airdrop",
+   "type_uk": "Аірдроп / клейм",
+   "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
+   "excerpt": "The limited-time Bitget Stock PoolX promotion is now live! During the promotion, eligible users can stake designated U.S. stock rTokens for a chance to share 50,000 USDT in rewards. Stake three popular U.S. stock…",
+   "prize": "50 000 USDT",
+   "prize_usd": 50000.0,
+   "prize_usd_fmt": null,
+   "start": "2026-11-17T11:00:00Z",
+   "deadline": "2026-12-01T11:00:00Z",
+   "published": "2026-11-01T00:00:00Z",
+   "url": "https://www.bitget.com/support/articles/12560603900791",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "apr": null,
+   "payout": null,
+   "payout_approx": false,
+   "winners": null,
+   "via": "official",
+   "image": null,
+   "first_seen": "2026-11-30T14:13:41Z",
+   "work": "core",
+   "status": "ending"
   },
   {
    "id": "bybit-article.art8c8354c6faec",
@@ -2259,6 +2356,7 @@
    "via": "official",
    "image": "https://static.bybit.com/download/noce/announcement_img/ecd7c309e4ee59dd4462e98ef41f0b10.png",
    "first_seen": "2026-11-30T12:23:59Z",
+   "work": "core",
    "status": "active"
   }
  ]

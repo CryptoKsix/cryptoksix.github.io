@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T13:52:50Z",
+ "generated": "2026-11-30T14:13:41Z",
  "count": 123,
  "events": [
   {
@@ -16,6 +16,19 @@
    "url": "https://www.kucoin.com/announcement/en-chartcontrol-ai-x-kucoin-special-trading-competition-is-live?lang=en_US"
   },
   {
+   "id": "bitget-12560603900791:start",
+   "promo": "bitget-12560603900791",
+   "exchange": "Bitget",
+   "kind": "start",
+   "at": "2026-11-17T11:00:00Z",
+   "approx": false,
+   "title": "NVIDIA, Nasdaq 100, and S&P 500 launch on Bitget PoolX: Stake U.S. stocks to share a 50,000 USDT airdrop",
+   "type": "airdrop",
+   "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603900791"
+  },
+  {
    "id": "kucoin-357101:start",
    "promo": "kucoin-357101",
    "exchange": "KuCoin",
@@ -25,7 +38,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$3 200",
+   "prize_usd_fmt": "$3 150",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -64,7 +77,7 @@
    "title": "Kor Protocol (KOR) Listing Campaign — 1,800,000 KOR Giveaway",
    "type": "airdrop",
    "prize": "1.8 млн KOR",
-   "prize_usd_fmt": "$200",
+   "prize_usd_fmt": "$180",
    "url": "https://www.kucoin.com/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US"
   },
   {
@@ -105,19 +118,6 @@
    "prize": "200 USDT",
    "prize_usd_fmt": null,
    "url": "https://www.binance.com/en/support/announcement/detail/ee97d525160e4eb8b8b3ac40bda48323"
-  },
-  {
-   "id": "bitget-12560603901284:start",
-   "promo": "bitget-12560603901284",
-   "exchange": "Bitget",
-   "kind": "start",
-   "at": "2026-11-23T13:00:00Z",
-   "approx": false,
-   "title": "Bitget CFD Championship (phase 23): Four reward pools, 75,000 USDT to share",
-   "type": "competition",
-   "prize": "75 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603901284"
   },
   {
    "id": "bitget-12560603901336:start",
@@ -194,7 +194,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
-   "prize_usd_fmt": "$254 тис.",
+   "prize_usd_fmt": "$251 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -220,7 +220,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$222 тис.",
+   "prize_usd_fmt": "$215 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -324,7 +324,7 @@
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
    "type": "airdrop",
    "prize": "70 000 MTX",
-   "prize_usd_fmt": "$50 130",
+   "prize_usd_fmt": "$56 000",
    "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US"
   },
   {
@@ -337,7 +337,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$75 500",
+   "prize_usd_fmt": "$74 320",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -363,7 +363,7 @@
    "title": "Get a share of 50K USDG in rewards when you trade ANTx on our DEX.",
    "type": "earn",
    "prize": "50 000 USDG",
-   "prize_usd_fmt": "$50 050",
+   "prize_usd_fmt": "$50 060",
    "url": "https://web3.okx.com/ul/S7xw1J?channelid=ACE505900"
   },
   {
@@ -389,7 +389,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$38 500",
+   "prize_usd_fmt": "$38 400",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -443,19 +443,6 @@
    "prize": "75 000 USDT",
    "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902004"
-  },
-  {
-   "id": "bitget-12560603901284:end",
-   "promo": "bitget-12560603901284",
-   "exchange": "Bitget",
-   "kind": "end",
-   "at": "2026-11-30T13:00:00Z",
-   "approx": false,
-   "title": "Bitget CFD Championship (phase 23): Four reward pools, 75,000 USDT to share",
-   "type": "competition",
-   "prize": "75 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603901284"
   },
   {
    "id": "bitget-12560603902018:start",
@@ -588,6 +575,19 @@
    "url": "https://www.bitget.com/support/articles/12560603901747"
   },
   {
+   "id": "bitget-12560603900791:end",
+   "promo": "bitget-12560603900791",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-01T11:00:00Z",
+   "approx": false,
+   "title": "NVIDIA, Nasdaq 100, and S&P 500 launch on Bitget PoolX: Stake U.S. stocks to share a 50,000 USDT airdrop",
+   "type": "airdrop",
+   "prize": "50 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603900791"
+  },
+  {
    "id": "kucoin-352892:end",
    "promo": "kucoin-352892",
    "exchange": "KuCoin",
@@ -636,7 +636,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
-   "prize_usd_fmt": "$254 тис.",
+   "prize_usd_fmt": "$251 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -701,7 +701,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$3 200",
+   "prize_usd_fmt": "$3 150",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -805,7 +805,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$7 710",
+   "prize_usd_fmt": "$7 700",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
@@ -987,7 +987,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$222 тис.",
+   "prize_usd_fmt": "$215 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -1103,7 +1103,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$38 500",
+   "prize_usd_fmt": "$38 400",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -1155,7 +1155,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$75 500",
+   "prize_usd_fmt": "$74 320",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -1194,7 +1194,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
-   "prize_usd_fmt": "$254 тис.",
+   "prize_usd_fmt": "$251 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -1272,7 +1272,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$7 710",
+   "prize_usd_fmt": "$7 700",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
