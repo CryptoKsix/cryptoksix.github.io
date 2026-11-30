@@ -30,8 +30,7 @@
       </div>
     </div>
     <div class="ic-grid" id="icGrid">${'<div class="sk"></div>'.repeat(6)}</div>
-    <p class="ic-note">Дані збираються автоматично з ICO Drops і KuCoin Spotlight та можуть бути неповними. Частина проєктів на агрегаторах розміщена як реклама. Це не фінансова порада: перед участю перевір проєкт сам (DYOR), умови, KYC і доступність для України.</p>
-    <div class="pr-src" id="icSrc"></div>`;
+    <p class="ic-note">Дані збираються автоматично з відкритих джерел і можуть бути неповними. Частина проєктів у відкритих джерелах розміщена як реклама. Це не фінансова порада: перед участю перевір проєкт сам (DYOR), умови, KYC і доступність для України.</p>`;
 
   const pop = document.createElement("div");
   pop.className = "ic-pop"; pop.hidden = true; pop.setAttribute("role", "dialog");
@@ -89,6 +88,13 @@
     if ((it.premarket || []).length) return tile("Премаркет", "відкрито", esc(it.premarket.map(x => x.venue).join(", ")), "ok");
     return tile("Премаркет", "немає", "", "na", "Премаркету на OKX, Gate, KuCoin і Whales Market поки немає");
   };
+  const profitTile = it => {
+    const x = it.profit_x;
+    if (!x) return tile("Профіт", "не визначено", it.price ? "немає ціни після лістингу" : "невідома ціна продажу", "na");
+    const pct = Math.round((x - 1) * 100);
+    return tile("Профіт", `x${x.toFixed(2)}`, `${pct >= 0 ? "+" : ""}${pct}% · ${esc(it.profit_src || "")}`, x >= 1 ? "ok" : "hot",
+      "Скільки разів змінилась ціна токена від ціни продажу. Комісії платформи враховані, лише якщо вони відомі");
+  };
   const card = it => {
     const k = KIND[it.kind] || KIND.ICO, s = STATUS[it.status], m = money(it);
     return `<article class="ic-card" data-id="${esc(it.id)}">
@@ -99,7 +105,7 @@
         ${fact("Платформа", it.platform || "Напряму в проєкту")}
         ${fact(m ? m[0] : "Збирають", m ? m[1] : "не вказано")}
         ${fact("Мін. / макс. внесок", lim(it) || "не вказано", "Скільки мінімально і максимально можна вкласти одному учаснику")}
-        ${it.status === "ended" && it.roi ? fact("ROI від ціни продажу", it.roi) : fact("Ціна токена", priceVal(it) || "—")}
+        ${it.status === "ended" ? profitTile(it) : fact("Ціна токена", priceVal(it) || "—")}
         ${startTile(it)}${endTile(it)}${listTile(it)}${pmTile(it)}
       </div>
       <div class="ic-go"><button class="pill ghost ic-quick" type="button" data-q="${esc(it.id)}">Швидкі деталі</button><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі →</a></div>
@@ -131,12 +137,12 @@
         ${row("Спот", esc((it.spot || []).map(x => `${x.venue} ${px(x.price)}`).join(", ")))}
         ${row("Мережа", esc(it.chain))}
         ${row("FDV / капіталізація", esc([it.fdv, it.mcap].filter(Boolean).join(" / ")))}
-        ${row("ROI від ціни продажу", esc(it.roi))}
+        ${row("Профіт від ціни продажу", esc(it.profit_x ? `x${it.profit_x.toFixed(2)} (${it.profit_src})` : ""))}
         ${row("Інвестиції в проєкт", esc(it.funding))}
         ${row("Інвестори", esc((it.investors || []).join(", ")))}
       </table>
       <div class="ic-links">
-        <a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі (${esc(it.via)}) →</a>
+        <a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі →</a>
         ${it.sale_url && it.sale_url !== it.url ? `<a href="${esc(it.sale_url)}" target="_blank" rel="noopener">Офіційна сторінка продажу</a>` : ""}
         ${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">Сайт проєкту</a>` : ""}
       </div>
@@ -203,8 +209,6 @@
       st.data = d;
       const upd = document.getElementById("icoUpdated");
       if (upd && d.generated) upd.innerHTML = `<i></i>Оновлено ${esc(tfmt.format(new Date(d.generated)))} · ${(n => n ? n + " вартих уваги зараз" : "поки немає вартих уваги")(d.items.filter(i => i.status !== "ended").length)}`;
-      $("#icSrc").innerHTML = "Джерела: " + Object.entries(d.sources || {}).map(([n, s]) =>
-        `<a href="${esc(s.link)}" target="_blank" rel="noopener" class="${s.ok ? "" : "bad"}">${s.ok ? "✓" : "⚠"} ${esc(n)}</a>`).join("");
       render();
     })
     .catch(() => { $("#icGrid").innerHTML = `<div class="pr-empty">Не вдалося завантажити дані. Онови сторінку трохи пізніше.</div>`; });

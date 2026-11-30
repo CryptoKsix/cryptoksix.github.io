@@ -18,7 +18,7 @@
     other: ["Акція", "#9aa0ad", "📣"],
   };
   const PAGE = 24;
-  const st = { ex: new Set(), type: new Set(), sort: "new", q: "", ua: false, free: false, all: false, shown: PAGE, data: null };
+  const st = { ex: new Set(), type: new Set(), sort: "new", q: "", ua: false, free: false, comm: false, all: false, shown: PAGE, data: null };
   const UA = {
     yes: ["ok", "UA ✓", "Україна підходить"], partial: ["ok", "UA ✓", "Україна підходить"],
     likely: ["ok", "UA ✓", "Україна підходить"], unknown: ["mid", "UA ?", "Україна: не вказано"],
@@ -50,6 +50,7 @@
       <div class="pr-row">
         <div class="pr-row scroll" id="prType"></div>
         <div class="pr-tools">
+          <button class="chip" id="prComm" aria-pressed="false" title="Розіграші, конкурси й квізи, які біржі проводять у своїх Telegram-спільнотах">🔥 Гівевеї спільнот</button>
           <button class="chip" id="prFree" aria-pressed="false" title="Лише акції, де не треба вносити свої гроші: квізи, завдання, безкоштовні клейми, розіграші">🆓 Без вкладень</button>
           <button class="chip" id="prAll" aria-pressed="false">Показати все</button>
           <button class="chip" id="prUa" aria-pressed="false" title="Показати лише акції, де Україна підходить">UA ✓ Тільки для України</button>
@@ -83,6 +84,7 @@
       (!st.ex.size || st.ex.has(it.exchange)) &&
       (!st.type.size || st.type.has(it.type)) &&
       (!st.free || it.free) &&
+      (!st.comm || it.community) &&
       (!st.ua || ["yes", "partial", "likely"].includes(it.geo?.ua)) &&
       (!q || (it.title + " " + it.exchange + " " + it.summary + " " + (it.excerpt || "")).toLowerCase().includes(q)));
     if (st.sort === "deadline") a = a.slice().sort((x, y) => (x.deadline ? +new Date(x.deadline) : 9e15) - (y.deadline ? +new Date(y.deadline) : 9e15));
@@ -92,8 +94,10 @@
 
   const chips = () => {
     const all0 = base();
-    const items = st.free ? all0.filter(i => i.free) : all0;
+    const items = all0.filter(i => (!st.free || i.free) && (!st.comm || i.community));
     const hidden = st.data.items.length - all0.length;
+    const cbn = $("#prComm");
+    if (cbn) { cbn.classList.toggle("on", st.comm); cbn.innerHTML = `🔥 Гівевеї спільнот <small>${all0.filter(i => i.community).length}</small>`; }
     const fbn = $("#prFree");
     if (fbn) { fbn.classList.toggle("on", st.free); fbn.innerHTML = `🆓 Без вкладень <small>${all0.filter(i => i.free).length}</small>`; }
     const ab = $("#prAll");
@@ -175,6 +179,23 @@
     ? `<div class="pc-fact pay"><b>Виплата нагород</b><span>${it.payout_approx ? "орієнтовно " : ""}до ${esc(fmtDay.format(new Date(it.payout)))}</span></div>`
     : `<div class="pc-fact"><b>Виплата нагород</b><span class="na">не вказано</span></div>`;
   const usdShort = v => v >= 1000 ? "$" + Math.round(v).toLocaleString("uk-UA") : v >= 1 ? "$" + (Math.round(v * 10) / 10).toLocaleString("uk-UA") : "$" + v.toFixed(2);
+  const perWinner = it => {
+    const w = it.winners_count;
+    if (!w || !w.n) return 0;
+    const usd = it.prize_usd || (/USDT|USDC|USD|\$/.test(it.prize || "") ? (m => m ? parseFloat(m[1].replace(/\s/g, "").replace(",", ".")) * (m[2] ? 1e6 : 1) : 0)((it.prize || "").match(/([\d\s.,]+)\s*(млн)?/)) : 0);
+    const p = w.single && !w.share && usd ? usd / w.n : 0;
+    return p <= 2000 ? p : 0;
+  };
+  const profitHtml = it => {
+    const u = it.per_user || {}, f = v => usdShort(v);
+    let v = "", sub = "";
+    if (u.lo && u.hi && Math.abs(u.hi - u.lo) > 0.01) v = `від ${f(u.lo)} до ${f(u.hi)}`;
+    else if (u.lo || (u.hi && u.lo === u.hi)) v = `≈ ${f(u.lo || u.hi)}`;
+    else if (u.hi) v = `до ${f(u.hi)}`;
+    else if (perWinner(it) >= 0.01) { v = `≈ ${f(perWinner(it))}`; sub = "призовий фонд ÷ переможці"; }
+    if (!v && u.cap) sub = `ліміт ${f(u.cap)} на одного`;
+    return `<div class="pc-fact wide profit ${v ? "" : "nil"}" title="Орієнтовна винагорода одного учасника за умовами акції"><b>Профіт на одного</b><span>${v ? esc(v) : "не визначено"}${sub ? ` <small>${esc(sub)}</small>` : ""}</span></div>`;
+  };
   const winHtml = it => {
     const w = it.winners_count;
     if (!w) return `<div class="pc-fact"><b>Переможців</b><span class="na">не вказано</span></div>`;
@@ -204,12 +225,12 @@
       info = `<div class="pc-info"><b>Призовий фонд</b><span title="${esc(it.prize)}">${esc(it.prize)}</span>${it.prize_usd_fmt ? `<small>(≈ ${esc(it.prize_usd_fmt)})</small>` : ""}</div>`;
     return `<article class="pc">
       <div class="pc-top"><span class="pc-ex">${logo(it.exchange)}${esc(it.exchange)}</span>${isNew ? '<span class="pc-new">Нове</span>' : ""}</div>
-      <div class="pc-tags"><span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>${it.free ? `<span class="pc-free" title="Не потрібно вносити власні гроші: квіз, завдання чи безкоштовний клейм">🆓 Без вкладень</span>` : ""}</div>${st.all && it.work && it.work !== "core" ? `<span class="pc-minor">${it.work === "hide" ? "не для ворку" : "другорядне"}</span>` : ""}
+      <div class="pc-tags"><span class="pc-type" style="--t:${tCol}">${tIc} ${esc(tName)}</span>${it.community ? `<span class="pc-comm" title="Гівевей у Telegram-спільноті біржі">🔥 Спільнота</span>` : ""}${it.free ? `<span class="pc-free" title="Не потрібно вносити власні гроші: квіз, завдання чи безкоштовний клейм">🆓 Без вкладень</span>` : ""}</div>${st.all && it.work && it.work !== "core" ? `<span class="pc-minor">${it.work === "hide" ? "не для ворку" : "другорядне"}</span>` : ""}
       <h3>${esc(it.title)}</h3>
       <p class="sum">${esc(it.summary)}</p>
       ${it.excerpt ? `<p class="ex-txt" lang="en">${esc(it.excerpt)}</p>` : ""}
       <div class="pc-facts">${startHtml}${dlHtml}</div>
-      <div class="pc-facts">${payHtml(it)}${winHtml(it)}</div>
+      <div class="pc-facts">${payHtml(it)}${winHtml(it)}${profitHtml(it)}</div>
       <div class="pc-go ${info ? "" : "noinfo"}">${info}<a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">До акції →</a>${geoBtn(it)}</div>
       <div class="pc-foot">${uaBadge(it)}<small>${it.via === "telegram" ? "з Telegram біржі" : "Опубліковано " + esc(fmtDay.format(new Date(it.published)))}</small></div>
     </article>`;
@@ -239,6 +260,8 @@
     if (e.target.closest("#prMore")) { st.shown += PAGE; render(); return; }
     const ab = e.target.closest("#prAll");
     if (ab) { st.all = !st.all; ab.setAttribute("aria-pressed", st.all); st.shown = PAGE; render(); return; }
+    const cb = e.target.closest("#prComm");
+    if (cb) { st.comm = !st.comm; cb.setAttribute("aria-pressed", st.comm); st.shown = PAGE; render(); return; }
     const fb = e.target.closest("#prFree");
     if (fb) { st.free = !st.free; fb.setAttribute("aria-pressed", st.free); st.shown = PAGE; render(); return; }
     const ub = e.target.closest("#prUa");

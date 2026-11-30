@@ -131,3 +131,10 @@
 .pc-fact.pay span{color:var(--blue)}
 .pc-fact span.na{color:var(--mute);font-weight:700}
 .pc-fact.win small{font-size:12px;font-weight:800;color:var(--grn)}
+.pc-fact.profit span{color:#34d399}
+.pc-fact.profit.nil span{color:var(--mute);font-weight:700}
+.pc-fact.profit small{font-size:12px;font-weight:700;color:var(--mute);margin-left:4px}
+.pc-comm{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;font-weight:800;font-size:12.5px;background:rgba(251,146,60,.15);color:#fb923c;border:1px solid rgba(251,146,60,.5)}
+#prComm{border:1.5px solid #fb923c;font-weight:800}
+#prComm small{background:#fb923c;color:#2a1300;border-radius:99px;padding:1px 7px;opacity:1}
+#prComm.on{background:#fb923c;color:#2a1300}
