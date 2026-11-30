@@ -512,6 +512,8 @@ def work_level(item: dict) -> str:
     geo = (item.get("geo") or {}).get("ua")
     if geo == "no" or kind in ("cashback", "referral") or WORK_HIDE.search(title):
         return "hide"
+    if item.get("community"):
+        return "core"
     if kind == "rewards":
         return "core"
     if kind == "competition" and BIG_TOURNAMENT.search(title):
@@ -572,3 +574,46 @@ def extract_winners(text: str) -> dict | None:
     if not nums:
         return {"n": None, "single": False, "share": True} if share else None
     return {"n": max(nums), "single": len(set(nums)) == 1, "share": share}
+
+
+# ---- профіт на одного учасника (у доларах/стейблах)
+_AMT = r"(?:\$\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?(?:USDT|USDC|FDUSD|USD1|USDG|USD)\b)"
+PER_RX = [
+    re.compile(_AMT + r"[^.\n]{0,40}?\b(?:each|per (?:user|winner|person|participant|account|eligible user))", re.I),
+    re.compile(r"\b(?:each|per) (?:user|winner|participant|eligible user)s?[^.\n]{0,30}?" + _AMT, re.I),
+    re.compile(r"(?:receive|get|win|earn|claim|share of)\s+(?:up to\s+)?(?:a\s+)?" + _AMT + r"[^.\n]{0,25}?(?:voucher|reward|bonus|token voucher|trial fund)", re.I),
+]
+UPTO_TITLE = re.compile(r"(?:earn|get|win|receive|claim|enjoy)\s+up to\s+" + _AMT, re.I)
+
+
+def _num(m):
+    v = m.group(1) or m.group(2)
+    try:
+        return float(v.replace(",", ""))
+    except Exception:
+        return None
+
+
+def extract_per_user(title: str, text: str) -> dict | None:
+    vals, caps = [], []
+    t = text or ""
+    for rx in PER_RX:
+        for m in rx.finditer(t):
+            v = _num(m)
+            if not v or not 0.1 <= v <= 100000:
+                continue
+            ctx = t[max(0, m.start() - 60):m.start() + 10].lower()
+            (caps if re.search(r"max(imum)?|cap(ped)?|limit|up to|not exceed|at most", ctx) else vals).append(v)
+    hi_t = None
+    m = UPTO_TITLE.search(title or "")
+    if m and not re.search(r"\bshare\b|prize pool|pool", title, re.I):
+        hi_t = _num(m)
+    if not vals and not hi_t:
+        return {"lo": None, "hi": None, "cap": max(caps)} if caps else None
+    lo = min(vals) if vals else None
+    hi = max(vals + ([hi_t] if hi_t else [])) if (vals or hi_t) else None
+    if lo and hi and hi / lo > 2000:  # явно різні речі (наприклад, пул і мінімальна угода)
+        lo = None
+    if hi_t and not vals:
+        lo = None
+    return {"lo": lo, "hi": hi, "cap": max(caps) if caps else None}

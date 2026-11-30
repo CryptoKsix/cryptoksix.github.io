@@ -484,6 +484,17 @@ def main():
         it["spot"] = spot or None
         if spot and it.get("listing") and it["listing"].get("state") != "done":
             it["listing"]["state"] = "done"
+        # профіт для завершених: поточна ціна / ціна продажу (або ROI з джерела)
+        sale = money(it.get("price") or "") if it.get("price") and "–" not in (it.get("price") or "") else None
+        it["profit_x"], it["profit_src"] = None, None
+        if spot and sale:
+            now_px = sorted(x["price"] for x in spot)[len(spot) // 2]
+            it["profit_x"], it["profit_src"] = round(now_px / sale, 3), "за поточною ціною, без комісій"
+        elif it.get("roi"):
+            try:
+                it["profit_x"], it["profit_src"] = float(it["roi"].rstrip("x")), "ROI від ціни продажу"
+            except ValueError:
+                pass
         # токен ще на премаркеті і без споту — значить, лістингу ще не було
         if it["premarket"] and not spot and (it.get("listing") or {}).get("state") == "done":
             it["listing"]["state"] = None

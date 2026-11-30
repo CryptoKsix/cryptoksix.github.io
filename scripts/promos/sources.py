@@ -64,6 +64,45 @@ def fetch_binance():
                     id=f"binance-{a['code']}", exchange="Binance", title=a["title"],
                     url=f"https://www.binance.com/en/support/announcement/detail/{a['code']}",
                     published=ms(a["releaseDate"]), curated=True, _code=a["code"]))
+    try:
+        extra = fetch_binance_earn({i["id"] for i in out})
+        print(f"[ok]   Binance Earn (банери й анонси Earn): {len(extra)}")
+        out += extra
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] Binance Earn: {e}")
+    return out
+
+
+def fetch_binance_earn(have):
+    """Акції з розділу Binance Earn: банери (часто БЕЗ анонсу, напр. Simple Earn Leaderboard) і стрічка анонсів Earn."""
+    out = []
+    banners = jget("https://www.binance.com/bapi/earn/v1/friendly/finance-earn/new/banner/summary?page=EARN_HOMEPAGE&platform=WEB")
+    for b in (banners.get("data") or {}).get("bannerList") or []:
+        link = b.get("link") or ""
+        m = re.search(r"/activity/([A-Za-z0-9_\-/]+)", link)
+        if not m:
+            continue  # банер веде на звичайний анонс: його вже бачимо з каталогу
+        slug = m.group(1).strip("/")
+        iid = "binance-act-" + re.sub(r"[^a-z0-9]+", "-", slug.lower())
+        if iid in have:
+            continue
+        title = clean(f"{b.get('majorTitle') or ''}: {b.get('secondTitle') or ''}".strip(": "), 180)
+        out.append(dict(id=iid, exchange="Binance", title=title, url=f"https://www.binance.com/en/activity/{slug}",
+                        published=datetime.now(UTC), curated=True, text=b.get("secondTitle") or "", no_detail=True,
+                        activity_slug=slug, sticky_pub=True, via="binance-earn",
+                        image=b.get("darkImageUrl") or b.get("lightImageUrl") or None))
+    ann = jget("https://www.binance.com/bapi/earn/v1/friendly/finance-earn/announcement/list?platform=WEB&page=EARN_HOMEPAGE_OVERVIEW&types=ALL")
+    for a in (ann.get("data") or {}).get("contentList") or []:
+        code = a.get("referId")
+        if not code or f"binance-{code}" in have:
+            continue
+        txt = html_to_text(a.get("content") or "")
+        pub = a.get("publishTime") or a.get("releaseDate") or a.get("createTime")
+        out.append(dict(id=f"binance-{code}", exchange="Binance", title=a.get("title") or "",
+                        url=f"https://www.binance.com/en/support/announcement/detail/{code}",
+                        published=ms(pub) if pub else datetime.now(UTC), curated=True, text=txt, no_detail=True,
+                        sticky_pub=not pub))
+        have.add(f"binance-{code}")
     return out
 
 
@@ -316,14 +355,55 @@ def telegram(channel: str, exchange: str, prefer_domains=()):
     return out
 
 
+# ---- гівевеї спільнот: офіційні Telegram-канали бірж (конкурси, квізи, розіграші для підписників)
+COMMUNITY_RX = re.compile(r"giveaway|give away|retweet|repost|comment (below|and|with)|post your|share your|tag \w* ?friends?|\bquiz\b|guess|"
+                          r"lucky draw|red packet|first \d+ (users|people|participants)|\d+ (lucky )?winners|winners? (each|will)|"
+                          r"follow us|meme|caption|\bAMA\b|trivia|розіграш|гівевей|переможц|конкурс|квіз|коментар|репост|вгадай", re.I)
+COMMUNITY_EXCL = re.compile(r"winner announcement|meet the winners|winners? list|congratulations to|results are (in|out)|"
+                            r"оголошення переможців|переможці (визначені|оголошені)|вітаємо переможців", re.I)
+COMMUNITY_CHANNELS = {
+    "Binance": [], "OKX": ["OKXAnnouncements"], "Bybit": ["Bybit_Announcements"],
+    "Bitget": ["Bitget_Announcements", "bitget_ukraine"], "KuCoin": ["Kucoin_News"],
+    "BingX": ["BingXAnnouncement"], "WhiteBIT": ["WhiteBIT"], "Gate": [],
+}
+
+
+def community(exchange: str, domain: str):
+    out = []
+    for ch in COMMUNITY_CHANNELS.get(exchange, []):
+        try:
+            posts = telegram(ch, exchange, prefer_domains=(domain,))
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] Telegram {ch}: {e}")
+            continue
+        for p in posts:
+            full = p["title"] + "\n" + p["text"]
+            if COMMUNITY_RX.search(full) and not COMMUNITY_EXCL.search(full):
+                p["id"] = p["id"].replace("-tg-", f"-tgc-{ch.lower()}-")
+                p["curated"] = True
+                p["community"] = True
+                out.append(p)
+    return out
+
+
+def with_community(fn, exchange, domain):
+    def run():
+        items = fn()
+        have = {i["id"] for i in items}
+        extra = [c for c in community(exchange, domain) if c["id"] not in have]
+        print(f"[ok]   гівевеї спільноти {exchange}: {len(extra)}")
+        return items + extra
+    return run
+
+
 SOURCES = {
     "Binance": (fetch_binance, detail_binance),
     "OKX": (fetch_okx, detail_okx),
-    "Bybit": (fetch_bybit, detail_bybit),
-    "Bitget": (fetch_bitget, detail_bitget),
-    "KuCoin": (fetch_kucoin, detail_kucoin),
+    "Bybit": (with_community(fetch_bybit, "Bybit", "bybit.com"), detail_bybit),
+    "Bitget": (with_community(fetch_bitget, "Bitget", "bitget.com"), detail_bitget),
+    "KuCoin": (with_community(fetch_kucoin, "KuCoin", "kucoin.com"), detail_kucoin),
     "Gate": (fetch_gate, None),
-    "BingX": (fetch_bingx, None),
+    "BingX": (with_community(fetch_bingx, "BingX", "bingx.com"), None),
     "WhiteBIT": (fetch_whitebit, None),
 }
 

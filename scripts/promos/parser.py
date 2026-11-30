@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import extract_geo  # noqa: E402
 from sources import SOURCES, SOURCE_LINKS, load_prices, price_of  # noqa: E402
 from textutil import (TYPE_UK, classify, extract_period, extract_prize,  # noqa: E402
-                      extract_apr, fmt_apr, work_level, no_deposit, extract_winners, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
+                      extract_apr, fmt_apr, work_level, no_deposit, extract_winners, extract_per_user, extract_payouts, extract_prize_raw, fmt_usd, first_sentence, looks_like_promo, summary_uk, clean)
 
 UTC = timezone.utc
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -178,8 +178,16 @@ def main():
         return round(raw[0] * p[0], 2)
 
     # ---- нормалізація
+    act_dates = load(os.path.join(os.path.dirname(OUT), "activity-dates.json"), {})
     out = []
     for r in items:
+        if r.get("sticky_pub") and r["id"] in cache and cache[r["id"]].get("seen"):
+            r["published"] = parse_iso(cache[r["id"]]["seen"])
+        if r.get("activity_slug") and r["activity_slug"] in act_dates:
+            ad = act_dates[r["activity_slug"]]
+            r["start"], r["end"] = parse_iso(ad.get("start")), parse_iso(ad.get("end"))
+            if ad.get("title") and ad["title"].lower() not in r["title"].lower():
+                r["text"] = (ad["title"] + ". " + (r.get("text") or "")).strip()
         text = r.get("text") or ""
         start, end = r.get("start"), r.get("end")
         if not end and text:
@@ -221,7 +229,10 @@ def main():
             "payout_approx": bool(payout and payout[1]),
             "winners": iso(winners[0]) if winners else None,
             "winners_count": extract_winners(text),
+            "per_user": extract_per_user(r["title"], text),
             "via": r.get("via", "official"),
+            "community": bool(r.get("community")),
+            "activity_slug": r.get("activity_slug"),
             "image": r.get("image"),
             "first_seen": cache[r["id"]]["seen"] if r["id"] in cache else iso(now),
         })
