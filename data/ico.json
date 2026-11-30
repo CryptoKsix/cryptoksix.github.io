@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T15:02+00:00",
+ "generated": "2026-11-30T15:16+00:00",
  "count": 16,
  "sources": {
   "ICO Drops": {
@@ -41,6 +41,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": "$1.39 M",
    "investors": [],
    "desc": null,
@@ -55,7 +61,9 @@
    },
    "sale_url": null,
    "url": "https://icodrops.com/subbd/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-clix-ido-on-kingdomstarter",
@@ -84,6 +92,12 @@
    "vesting": "Vesting is 25% unlock at IDO, followed by a 3 month cliff and 75% vesting over 6 months.",
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": "CLIX IDO on KingdomStarter is listed on BSC with a 300,000 USDC community FCFS raise, 3,000,000 CLIX token raise and $0.10 token price. Vesting is 25% unlock at IDO, followed by a 3 month cliff and 75% vesting over 6 months. Commit range is listed as 30-3,750 USDC.",
@@ -101,7 +115,9 @@
    },
    "sale_url": "https://kingdomstarter.io/launchpad/CLIX",
    "url": "https://icodrops.com/clix/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-hero-arena-play-iko-on-kommunitas",
@@ -130,6 +146,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": "HAP distribution on BEP-20 Blockchain Binance coin Platform Kommunitas Hero Arena Play Secure IKO on Kommunitas targets $100,000 at $0.01 per HAP, implying a $10M FDV and $160,000 initial market cap. Last staking and voting is September 14, 2026 at 03:00 UTC; the preparation period begins at 09:00 UTC. Listing and TGE dates are TBA. The round includes a 24-hour refund period.",
@@ -149,7 +171,9 @@
    },
    "sale_url": "https://kommunitas.net/pool/HAP/PublicCross",
    "url": "https://icodrops.com/hero-arena-play/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-sproutly-ido-on-rwa-inc-",
@@ -178,6 +202,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": "Sproutly IDO on the RWA Inc. Investor Platform starts September 14, 2026 at 12:00 CET and continues until the allocation is fully subscribed. The round targets $50,000 at $0.30 per SEED, implying a $12M FDV and approximately 166,667 tokens for sale. RWA Inc. staking tiers can increase a participant's allocation.",
@@ -196,7 +226,9 @@
    },
    "sale_url": "https://launch.rwa.inc/pools",
    "url": "https://icodrops.com/sproutly/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-allox-icm-on-sonar",
@@ -225,6 +257,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [
     "Zerra Ventures"
@@ -244,7 +282,9 @@
    },
    "sale_url": "https://sale.allox.ai/",
    "url": "https://icodrops.com/allox/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-earnbit-ieo",
@@ -273,6 +313,12 @@
    "vesting": null,
    "tge": "2026-12-01T12:00+00:00",
    "tge_status": "Upcoming",
+   "listing": {
+    "date": "2026-12-01T12:00+00:00",
+    "q": null,
+    "state": "confirmed",
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": "The EarnBIT team has extended the EBT IEO until March 1, 2027. This update concerns the IEO closing date only; a revised TGE date was not provided with the extension notice. Refer to the official token page for purchase terms.",
@@ -287,7 +333,9 @@
    },
    "sale_url": "https://earnbit.com/token",
    "url": "https://icodrops.com/earnbit/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-zns-connect-pre-sale-phase-3",
@@ -316,6 +364,12 @@
    "vesting": "Distribution: 50% TGE + 6 months vesting",
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": null,
@@ -330,7 +384,9 @@
    },
    "sale_url": "https://docs.znsconnect.io/legal/token",
    "url": "https://icodrops.com/zns-connect/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-opendelta-private-sale",
@@ -359,6 +415,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": null,
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": "$2.15 M",
    "investors": [
     "6MV (6th Man Ventures)",
@@ -377,7 +439,9 @@
    },
    "sale_url": "https://www.coindesk.com/business/2024/04/26/bitcoin-linked-stablecoin-firm-opendelta-raises-25m/",
    "url": "https://icodrops.com/opendelta/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-ateg-capital-private-sale",
@@ -406,6 +470,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": null,
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": "According to information from open sources (including the project's website and tokenomics), an investment round was conducted for this project, but no details, including dates, could be found in open sources. Past Overview",
@@ -418,7 +488,9 @@
    },
    "sale_url": null,
    "url": "https://icodrops.com/ateg-capital/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-usdai-binance-wallet-sale",
@@ -447,6 +519,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Launched",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": "done",
+    "where": null
+   },
    "funding": null,
    "investors": [
     "The token is traded on the market",
@@ -462,7 +540,9 @@
    },
    "sale_url": "https://www.binance.com/en/alpha",
    "url": "https://icodrops.com/usdai/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-chatllat-ido-on-kommunitas",
@@ -491,6 +571,12 @@
    "vesting": "Distribution: 10% at TGE, 3 Months linear vesting",
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": null,
@@ -505,7 +591,9 @@
    },
    "sale_url": "https://kommunitas.net/pool/CLAT/PublicCross",
    "url": "https://icodrops.com/chatllat/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-antdrop-ido-on-spores",
@@ -534,6 +622,12 @@
    "vesting": "Distribution: TGE 10.00%, 0m Cliff, 6m Linear Monthly vesting",
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": null,
@@ -548,7 +642,9 @@
    },
    "sale_url": "https://launchpad.spores.app/ido/antdrop-ido",
    "url": "https://icodrops.com/antdrop/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-chainers-presale",
@@ -577,6 +673,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": null,
@@ -591,7 +693,9 @@
    },
    "sale_url": "https://gems.vip/chainers",
    "url": "https://icodrops.com/chainers/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-anthropic-ipo-xstocks-on-binance-wallet",
@@ -620,6 +724,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Launched",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": "done",
+    "where": null
+   },
    "funding": "$117.5 B",
    "investors": [
     "The token is traded on the market",
@@ -641,7 +751,9 @@
    },
    "sale_url": "https://www.binance.com/en/support/announcement/detail/81e5668f2453429593002ad515a06b4c",
    "url": "https://icodrops.com/anthropic/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-slop-cash-icm-on-umia",
@@ -670,6 +782,12 @@
    "vesting": "Distribution: 100% unlocked at TGE; no lock-up or vesting for auction purchasers.",
    "tge": null,
    "tge_status": "Upcoming",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": null
+   },
    "funding": null,
    "investors": [],
    "desc": "The SLOP auction on Umia opens November 5, 2026 at 17:00 UTC and closes November 10 at 17:00 UTC. The first two days are reserved for eligible verified participants; public bidding starts November 7 at 17:00 UTC. Bids are denominated in USDG on Robinhood Chain. The minimum raise is $400,000, with 45 million SLOP (45% of the 100 million supply) offered. The initial auction price is $0.008889 and the displayed maximum is approximately $0.02196; these are auction bounds, not a fixed final purchase price. Purchased tokens have no vesting. Twenty percent of proceeds seed protocol-owned liquidity. Eligibility and geographical restrictions apply; review the official terms. No completed fundraising",
@@ -686,7 +804,9 @@
    },
    "sale_url": "https://app.umia.finance/p/slop-cash/auction",
    "url": "https://icodrops.com/slop-cash/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": null,
+   "spot": null
   },
   {
    "id": "icodrops-predict-binance-prime-sale",
@@ -715,6 +835,12 @@
    "vesting": null,
    "tge": null,
    "tge_status": "Launched",
+   "listing": {
+    "date": null,
+    "q": null,
+    "state": null,
+    "where": "Binance"
+   },
    "funding": null,
    "investors": [
     "The token is traded on the market",
@@ -734,7 +860,18 @@
    },
    "sale_url": "https://x.com/BinanceWallet/status/2115345773865181458",
    "url": "https://icodrops.com/predict/",
-   "via": "ICO Drops"
+   "via": "ICO Drops",
+   "premarket": [
+    {
+     "venue": "Gate Pre-Market",
+     "price": 1.1132
+    },
+    {
+     "venue": "KuCoin Pre-Market",
+     "price": 1.1122
+    }
+   ],
+   "spot": null
   }
  ]
 }
