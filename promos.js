@@ -90,15 +90,15 @@
 
   const chips = () => {
     const items = base();
-    const hidden = st.data.items.length - base().length;
+    const hidden = st.data.items.length - items.length;
     const ab = $("#prAll");
     if (ab) { ab.classList.toggle("on", st.all); ab.innerHTML = st.all ? "Лише для ворку" : `Показати все <small>+${hidden}</small>`; ab.title = st.all ? "Сховати другорядні й непотрібні акції" : "Показати також Earn, великі турніри, реферальні, VIP, кешбек і акції для інших регіонів"; }
     const cnt = k => items.filter(i => i.exchange === k).length;
     const exs = ORDER.filter(cnt).concat([...new Set(items.map(i => i.exchange))].filter(x => !ORDER.includes(x)));
     $("#prEx").innerHTML = `<button class="chip ${st.ex === "all" ? "on" : ""}" data-ex="all">Усі біржі <small>${items.length}</small></button>` +
       exs.map(x => { const e = EXC[x] || {}; return `<button class="chip ${st.ex === x ? "on" : ""}" data-ex="${esc(x)}"><span class="dot" style="background:${e.c};color:${e.fg}">${esc(x[0])}</span>${esc(x)} <small>${cnt(x)}</small></button>`; }).join("");
-    const base = items.filter(i => st.ex === "all" || i.exchange === st.ex);
-    const tcount = t => base.filter(i => i.type === t).length;
+    const exItems = items.filter(i => st.ex === "all" || i.exchange === st.ex);
+    const tcount = t => exItems.filter(i => i.type === t).length;
     $("#prType").innerHTML = `<button class="chip ${st.type === "all" ? "on" : ""}" data-type="all">Усі типи</button>` +
       Object.keys(TYPES).filter(tcount).map(t => `<button class="chip ${st.type === t ? "on" : ""}" data-type="${t}">${TYPES[t][2]} ${TYPES[t][0]} <small>${tcount(t)}</small></button>`).join("");
   };
