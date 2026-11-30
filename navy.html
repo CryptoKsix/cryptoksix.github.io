@@ -39,9 +39,9 @@ header{background:rgba(12,22,54,.9);backdrop-filter:blur(12px);border-bottom:1px
 .nick{display:flex;align-items:center;gap:10px;font:800 19px Unbounded;text-decoration:none;white-space:nowrap}
 .nick{flex:none}.nick img{flex:none;width:44px;height:44px;min-width:44px;aspect-ratio:1;object-fit:cover;border-radius:50%;transition:transform .3s}.nick:hover img{transform:rotate(-8deg) scale(1.06)}.nick i{width:34px;height:34px;display:grid;grid-template-columns:1fr 1fr;gap:3px}.nick i b{border-radius:4px}.nick i b:nth-child(1){background:var(--red)}.nick i b:nth-child(2){background:var(--blue)}.nick i b:nth-child(3){background:var(--yel)}.nick i b:nth-child(4){background:var(--grn)}
 nav{display:flex;gap:2px}
-nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;white-space:nowrap;color:var(--mute)}
+nav a{flex:none;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;white-space:nowrap;color:var(--mute)}
 nav a:hover{background:var(--soft);color:var(--ink)}
-nav a.on{color:var(--ink);background:var(--soft);box-shadow:inset 0 -2px 0 var(--cta)}
+.homebtn{display:grid!important;place-items:center;width:42px;height:42px;padding:0!important}.homebtn svg{width:20px;height:20px;fill:currentColor}nav a.on{color:var(--ink);background:var(--soft);box-shadow:inset 0 -2px 0 var(--cta)}
 .right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .search{position:relative}
 .search input{width:220px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--soft);padding:0 16px 0 40px;font-size:16px}
@@ -146,18 +146,17 @@ h2{font-size:clamp(28px,3.6vw,44px)}
 <body>
 <div id="loader"><div class="ld"><img class="lg" src="logo.png" alt="" width="120" height="120"><b>CryptoKsix</b><small>Завантаження <span id="pct">0</span>%</small></div></div>
 
-<div class="promo"><a href="#exchanges">Бонуси на біржах по моєму реферальному посиланню →</a></div>
+<div class="promo"><a href="#bonus">Виводні $ за реєстрацію по моєму посиланню →</a></div>
 <header>
   <div class="top">
     <a class="nick" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener" title="Мій Telegram-канал"><img src="logo.png" alt="Логотип CryptoKsix" width="44" height="44">CryptoKsix</a>
     <nav id="nav">
-      <a href="#home">Головна</a>
-      <a href="#exchanges">Біржі</a>
-      <a href="#soft">Кнопка 1</a>
-      <a href="#resources">Кнопка 2</a>
-      <a href="#guides">Кнопка 3</a>
-      <a href="#about">Кнопка 4</a>
-      <a href="#contact">Кнопка 5</a>
+      <a href="#home" class="homebtn" aria-label="Головна" title="Головна"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+      <a href="#bonus">Виводні $ за реєстрацію</a>
+      <a href="#abuse">Абуз</a>
+      <a href="#cards">Криптокарти</a>
+      <a href="#promo">Промки</a>
+      <a href="#guides">Гайди</a>
     </nav>
     <div class="right">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Пошук" autocomplete="off"><div class="results" id="results"></div></label>
@@ -170,49 +169,44 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   <section class="page" id="p-home">
     <div class="hero">
       <div>
-        <h1>Біржі з бонусами, мій софт і корисні штуки</h1>
-        <p class="sub">Привіт, це CryptoKsix. Тут усе, чим я сам користуюсь: перевірені біржі з бонусом по моєму посиланню, мої програми та ресурси. Обирай розділ у меню зверху.</p>
-        <div class="acts"><a class="pill" href="#exchanges">Забрати бонус</a><a class="pill ghost" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">Мій Telegram</a></div>
+        <h1>Виводні $ за реєстрацію, абузи і промки</h1>
+        <p class="sub">Привіт, це CryptoKsix. Тут усе, чим я сам користуюсь: біржі, які дають $ за реєстрацію по моєму посиланню, абузи, криптокарти, промокоди й гайди. Обирай розділ у меню зверху.</p>
+        <div class="acts"><a class="pill" href="#bonus">Забрати $ за реєстрацію</a><a class="pill ghost" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">Мій Telegram</a></div>
         <p class="fine">Я офіційний партнер бірж. Умови бонусів встановлюють самі біржі.</p>
       </div>
       <div class="stack" id="stack"></div>
     </div>
   </section>
 
-  <section class="page" id="p-exchanges">
-    <div class="ph"><div><h2>Біржі</h2><p class="sub">Реєструйся по моєму посиланню і отримай бонус. Обери біржу зліва або гортай список.</p></div></div>
+  <section class="page" id="p-bonus">
+    <div class="ph"><div><h2>Виводні $ за реєстрацію</h2><p class="sub">Реєструйся на біржі по моєму посиланню і отримуй долари, які можна вивести. Обери біржу зліва або гортай список.</p></div></div>
     <div class="ex-wrap">
       <div class="ex-tabs" id="exTabs"></div>
       <div class="ex-list" id="exList"></div>
     </div>
   </section>
 
-  <section class="page" id="p-soft">
-    <div class="ph"><div><h2>Кнопка 1</h2><p class="sub">Наприклад, мій софт: програми й боти, якими я користуюсь.</p></div></div>
+  <section class="page" id="p-abuse">
+    <div class="ph"><div><h2>Абуз</h2><p class="sub">Робочі схеми, як забрати бонуси й нагороди. Обирай і роби по кроках.</p></div></div>
     <div class="grid" id="softGrid"></div>
     <p class="note">Це приклади: назви й описи заміниш на свої.</p>
   </section>
 
-  <section class="page" id="p-resources">
-    <div class="ph"><div><h2>Кнопка 2</h2><p class="sub">Наприклад, корисні ресурси: канали, чати, сервіси.</p></div></div>
+  <section class="page" id="p-cards">
+    <div class="ph"><div><h2>Криптокарти</h2><p class="sub">Картки, якими можна платити криптою в магазинах і онлайн.</p></div></div>
     <div class="grid" id="resGrid"></div>
     <p class="note">Це приклади: посилання додаси свої.</p>
   </section>
 
   <section class="page" id="p-guides">
-    <div class="ph"><div><h2>Кнопка 3</h2><p class="sub">Наприклад, гайди: короткі інструкції для новачків.</p></div></div>
+    <div class="ph"><div><h2>Гайди</h2><p class="sub">Короткі інструкції, щоб почати без помилок.</p></div></div>
     <div class="grid" id="guideGrid"></div>
   </section>
 
-  <section class="page" id="p-about">
-    <div class="about">
-      <div><h2>Кнопка 4</h2><p class="sub">Тут буде кілька речень про тебе: скільки ти в крипті, чим займаєшся, чому тобі можна довіряти. Коротко і по-людськи.</p><div class="acts"><a class="pill" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">Підписатись у Telegram</a></div></div>
-      <div class="facts"><div style="--c:var(--red)"><b>Партнер бірж</b><span>Binance, Bybit, Bitget</span></div><div style="--c:var(--blue)"><b>Свій софт</b><span>Тут коротко, що за програми</span></div><div style="--c:var(--grn)"><b>Telegram-канал</b><span>Тут коротко, про що канал</span></div></div>
-    </div>
-  </section>
-
-  <section class="page" id="p-contact">
-    <div class="contact"><h2>Кнопка 5</h2><p class="sub">Найшвидше відповідаю в Telegram: @CryptoKsix</p><div class="acts"><a class="pill" href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">Відкрити Telegram</a><a class="pill ghost" href="#exchanges">До бірж</a></div></div>
+  <section class="page" id="p-promo">
+    <div class="ph"><div><h2>Промки</h2><p class="sub">Промокоди на бонуси. Натисни «Копіювати» і встав при реєстрації.</p></div></div>
+    <div class="grid" id="promoGrid"></div>
+    <p class="note">Коди тут для прикладу: заміниш на свої.</p>
   </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -227,29 +221,31 @@ h2{font-size:clamp(28px,3.6vw,44px)}
     {id:"bitget",n:"Bitget",c:"#00c4c4",fg:"#fff",d:"Сильний копітрейдинг і багато акцій для новачків.",bonus:"Тут коротко опиши бонус, який дає Bitget по твоєму посиланню.",f:["Копітрейдинг","Регулярні акції","Простий старт"],code:"КОД789"}
   ];
   const IC={bot:'<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',tg:'<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',tool:'<path d="M14 7a4 4 0 1 0 3 3l4 4-3 3-4-4a4 4 0 0 1-3-3"/>',book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>'};
-  const SOFT=[["bot","Торговий бот","Що робить і для кого. Коротко."],["chart","Скринер монет","Показує, що зараз росте або падає."],["bell","Сповіщення","Пише в Telegram, коли ціна дійде до потрібної."]];
-  const RES=[["tg","Мій Telegram-канал","Новини, сигнали й розбори."],["chat","Чат спільноти","Питання, відповіді, обмін досвідом."],["tool","Корисні сервіси","Графіки, калькулятори, гаманці."]];
+  const SOFT=[["key","Абуз 1","Тут коротко опишеш першу схему: що треба зробити і скільки можна отримати."],["chart","Абуз 2","Друга схема. Коротко: кроки та результат."],["bell","Абуз 3","Третя схема. Коротко: кроки та результат."]];
+  const RES=[["tool","Криптокарта 1","Яка картка, де замовити, який кешбек."],["shield","Криптокарта 2","Яка картка, де замовити, який кешбек."],["chat","Криптокарта 3","Яка картка, де замовити, який кешбек."]];
+  const PROMO=[["Binance","PROMO1","Що дає цей промокод."],["Bybit","PROMO2","Що дає цей промокод."],["Bitget","PROMO3","Що дає цей промокод."]];
   const GUIDES=[["key","Як зареєструватись","Покроково: реєстрація і верифікація на біржі."],["shield","Безпека акаунта","2FA, паролі і як не втратити гроші."],["book","Перша угода","Як купити першу монету за 5 хвилин."]];
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/[&<>"']/g,m=>"&#"+m.charCodeAt(0)+";");
   const logo=(e,cls="logo")=>`<span class="${cls}" style="background:${e.c};color:${e.fg}">${esc(e.n[0])}</span>`;
 
-  $("stack").innerHTML=EX.map(e=>`<a class="fc" href="#exchanges" data-ex="${e.id}" style="text-decoration:none">${logo(e)}<span><b>${esc(e.n)}</b><small>Бонус по моїй рефці</small></span><span class="tag">Бонус</span></a>`).join("");
+  $("stack").innerHTML=EX.map(e=>`<a class="fc" href="#bonus" data-ex="${e.id}" style="text-decoration:none">${logo(e)}<span><b>${esc(e.n)}</b><small>Бонус по моїй рефці</small></span><span class="tag">Бонус</span></a>`).join("");
   $("exTabs").innerHTML=EX.map((e,i)=>`<button data-ex="${e.id}" class="${i?"":"on"}">${logo(e)}<span>${esc(e.n)}</span></button>`).join("");
   $("exList").innerHTML=EX.map(e=>`<article class="ex" id="ex-${e.id}">${logo(e)}<div><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p><div class="bonus"><b>Бонус по моєму посиланню</b>${esc(e.bonus)}</div><ul>${e.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="side"><a class="pill" href="https://example.com/" target="_blank" rel="noopener" style="justify-content:center">Зареєструватись</a><div class="code"><span>${esc(e.code)}</span><button data-copy="${esc(e.code)}">Копіювати</button></div></div></article>`).join("");
   const COLS=["var(--red)","var(--blue)","var(--yel)","var(--grn)"];const cards=(arr,label)=>arr.map(([i,t,d],k)=>`<div class="card" style="--c:${COLS[k%4]}"><span class="ic"><svg viewBox="0 0 24 24">${IC[i]}</svg></span><h3>${esc(t)}</h3><p>${esc(d)}</p><a href="https://t.me/+5u8c4GeHQU9mZjEy" target="_blank" rel="noopener">${label} →</a></div>`).join("");
   $("softGrid").innerHTML=cards(SOFT,"Детальніше");
   $("resGrid").innerHTML=cards(RES,"Відкрити");
   $("guideGrid").innerHTML=cards(GUIDES,"Читати");
+  $("promoGrid").innerHTML=PROMO.map(([n,c,d],k)=>`<div class="card" style="--c:${COLS[k%4]}"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="code"><span>${esc(c)}</span><button data-copy="${esc(c)}">Копіювати</button></div></div>`).join("");
 
-  const PAGES=["home","exchanges","soft","resources","guides","about","contact"];
+  const PAGES=["home","bonus","abuse","cards","promo","guides"];
   let pendingEx=null;
   const show=()=>{
     const h=location.hash.slice(1);const id=PAGES.includes(h)?h:"home";
     for(const p of PAGES)$("p-"+p).classList.toggle("on",p===id);
     for(const a of $("nav").children)a.classList.toggle("on",a.getAttribute("href")==="#"+id);
     window.scrollTo(0,0);
-    if(id==="exchanges"&&pendingEx){pickEx(pendingEx);pendingEx=null}
+    if(id==="bonus"&&pendingEx){pickEx(pendingEx);pendingEx=null}
   };
   const pickEx=id=>{for(const b of $("exTabs").children)b.classList.toggle("on",b.dataset.ex===id);$("ex-"+id).scrollIntoView({behavior:"smooth",block:"start"})};
   addEventListener("hashchange",show);show();
@@ -264,7 +260,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
   });
   $("exList").addEventListener("scroll",()=>{let best=null,top=1e9;for(const a of $("exList").children){const d=Math.abs(a.getBoundingClientRect().top-$("exList").getBoundingClientRect().top);if(d<top){top=d;best=a.id.slice(3)}}for(const b of $("exTabs").children)b.classList.toggle("on",b.dataset.ex===best)});
 
-  const INDEX=[...EX.map(e=>[e.n,"Біржі","exchanges",e.id]),...SOFT.map(s=>[s[1],"Кнопка 1","soft"]),...RES.map(s=>[s[1],"Кнопка 2","resources"]),...GUIDES.map(s=>[s[1],"Кнопка 3","guides"]),["Кнопка 4","Сторінка","about"],["Кнопка 5","Сторінка","contact"],["Бонус","Біржі","exchanges"]];
+  const INDEX=[...EX.map(e=>[e.n,"Виводні $","bonus",e.id]),...SOFT.map(s=>[s[1],"Абуз","abuse"]),...RES.map(s=>[s[1],"Криптокарти","cards"]),...PROMO.map(p=>["Промокод "+p[0],"Промки","promo"]),...GUIDES.map(s=>[s[1],"Гайди","guides"]),["Бонус за реєстрацію","Виводні $","bonus"]];
   $("q").addEventListener("input",()=>{
     const q=$("q").value.trim().toLowerCase();
     if(!q){$("results").classList.remove("open");return}
