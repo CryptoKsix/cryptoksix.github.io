@@ -144,3 +144,5 @@
 .visits svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .page:not(.on) .visits{display:none}
 .pc-uach{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;font-weight:800;font-size:12.5px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(250,204,21,.55)}
+.pc-low{display:inline-flex;align-items:center;border-radius:99px;padding:4px 10px;font-weight:800;font-size:12.5px;background:rgba(74,222,128,.13);color:#86efac;border:1px solid rgba(74,222,128,.45)}
+#prLow.on{background:rgba(74,222,128,.18);color:#86efac;border-color:rgba(74,222,128,.6)}
