@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01T09:47:27Z",
- "count": 133,
+ "generated": "2026-12-01T10:17:23Z",
+ "count": 134,
  "events": [
   {
    "id": "kucoin-357101:start",
@@ -12,7 +12,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$2 970",
+   "prize_usd_fmt": "$2 980",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -168,7 +168,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$157 тис.",
+   "prize_usd_fmt": "$160 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -272,7 +272,7 @@
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
    "type": "airdrop",
    "prize": "70 000 MTX",
-   "prize_usd_fmt": "$37 950",
+   "prize_usd_fmt": "$39 270",
    "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US"
   },
   {
@@ -285,7 +285,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$94 420",
+   "prize_usd_fmt": "$92 940",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -337,7 +337,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$38 000",
+   "prize_usd_fmt": "$36 910",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -675,7 +675,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$2 970",
+   "prize_usd_fmt": "$2 980",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -818,7 +818,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$7 920",
+   "prize_usd_fmt": "$7 910",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
@@ -1039,7 +1039,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$157 тис.",
+   "prize_usd_fmt": "$160 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -1168,7 +1168,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$38 000",
+   "prize_usd_fmt": "$36 910",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -1220,7 +1220,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$94 420",
+   "prize_usd_fmt": "$92 940",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -1363,7 +1363,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$7 920",
+   "prize_usd_fmt": "$7 910",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
@@ -1402,7 +1402,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 890",
+   "prize_usd_fmt": "$6 910",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
@@ -1653,6 +1653,19 @@
    "url": "https://www.binance.com/en/support/announcement/detail/acde0dccdaad45268b091f363dc6988c"
   },
   {
+   "id": "okx-tg-7449:end",
+   "promo": "okx-tg-7449",
+   "exchange": "OKX",
+   "kind": "end",
+   "at": "2027-01-04T07:00:00Z",
+   "approx": false,
+   "title": "200K USDG in liquidity incentives up for grabs on @XLayerOfficial",
+   "type": "other",
+   "prize": "200 000 USDG",
+   "prize_usd_fmt": "$200 тис.",
+   "url": "https://web3.okx.com/ul/i53NnS?channelid=ACE505900"
+  },
+  {
    "id": "bingx-18432261007375:end",
    "promo": "bingx-18432261007375",
    "exchange": "BingX",
@@ -1675,7 +1688,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 890",
+   "prize_usd_fmt": "$6 910",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
