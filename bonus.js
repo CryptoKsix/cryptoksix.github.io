@@ -25,7 +25,10 @@
     const cnt = k => k === "all" ? banks.length : banks.filter(b => b.cat === k).length;
     const chips = [["all", "Всі"], ...Object.entries(CATS).map(([k, v]) => [k, v.n])]
       .map(([k, n]) => `<button class="chip${k === cur ? " on" : ""}" type="button" data-cat="${k}">${esc(n)} <small>${cnt(k)}</small></button>`).join("");
-    feed.innerHTML = `<div class="bn-bar">${chips}</div>
+    const total = banks.reduce((s, b) => s + (b.bonus || 0), 0);
+    const banner = `<div class="bn-total"><span class="bn-total-ic">💰</span><div><small>За реєстрацію в усіх ${banks.length} банках і застосунках можна отримати</small><b>до ${total.toLocaleString("uk-UA")} грн</b></div></div>`;
+    const tb = document.getElementById("bonusTotal"); if (tb) tb.innerHTML = banner;
+    feed.innerHTML = `${tb ? "" : banner}<div class="bn-bar">${chips}</div>
       <div class="bn-grid">${list.length ? list.map(card).join("") : `<div class="pr-empty">У цій категорії поки нічого нема</div>`}</div>
       <p class="bn-fine">Умови банки час від часу міняють, перед реєстрацією перевір їх у застосунку. Бонуси оподатковуються (ПДФО і військовий збір).</p>`;
   };
