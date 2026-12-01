@@ -32,9 +32,8 @@
   const svg = document.createElementNS(NS, "svg"); svg.classList.add("nav-weave"); svg.setAttribute("aria-hidden", "true");
   const path = document.createElementNS(NS, "path"); svg.append(path); nav.prepend(svg);
   const draw = () => {
-    if (!matchMedia("(max-width:980px)").matches) { path.setAttribute("d", ""); return; }
     const links = [...nav.querySelectorAll("a")];
-    const W = nav.scrollWidth, H = nav.clientHeight;
+    const last = links[links.length - 1], W = last.offsetLeft + last.offsetWidth, H = nav.clientHeight;
     svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     // точки «квадратної хвилі»: горизонтально вздовж кнопки, у проміжку прямий кут униз/вгору
     const ys = links.map((a, i) => i % 2 ? a.offsetTop + a.offsetHeight + 4 : a.offsetTop - 4);
