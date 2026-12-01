@@ -17,7 +17,7 @@
       <div class="bn-top">${icon(b)}<div class="bn-name"><b>${esc(b.name)}</b><small>${esc(b.app)}</small></div></div>
       <div class="bn-sum${b.bonus ? "" : " na"}"><span>${esc(b.bonusText)}</span><small>${esc(b.sub || (b.bonus ? "тобі на картку" : "умови уточнюються"))}</small></div>
       ${cat ? `<span class="bn-cat" style="--t:${cat.c}">${esc(cat.s)}</span>` : `<span class="bn-cat" style="--t:var(--mute)">Скоро</span>`}
-      <div class="bn-go"><button class="pill ghost bn-q" type="button" data-id="${esc(b.id)}">Швидкі деталі</button><a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener">Забрати</a></div>
+      <div class="bn-go"><button class="pill ghost bn-q" type="button" data-id="${esc(b.id)}">Деталі реєстрації</button><a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener">Забрати</a></div>
     </article>`;
   };
   const render = () => {
