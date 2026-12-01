@@ -9,7 +9,7 @@
     spend: { n: "Витратити ~500 грн", s: "Витратити ~500 грн", c: "var(--yel)" },
   };
   let banks = [], cur = "all";
-  const link = b => /^https?:\/\//.test(b.ref || "") ? b.ref : b.store;
+  const link = b => /^https?:\/\//.test(b.ref || "") ? b.ref : "https://t.me/+5u8c4GeHQU9mZjEy";
   const icon = (b, cls = "bn-ic") => `<img class="${cls}" src="${esc(b.icon)}" alt="${esc(b.name)}" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;${cls} txt&quot;>${esc(b.name[0])}</span>'">`;
   const card = b => {
     const cat = CATS[b.cat];
