@@ -114,19 +114,20 @@
 #prFree small{background:#34d399;color:#062;border-radius:99px;padding:1px 7px;opacity:1}
 #prFree.on{background:#34d399;color:#06281c}
 
-/* лічильник оновлення в шапці */
-.pulse{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 14px 0 6px;border-radius:99px;border:1px solid var(--line);background:var(--soft);text-decoration:none;color:var(--ink);flex:none}
-.pulse svg{width:34px;height:34px;transform:rotate(-90deg)}
+/* кружечок оновлення під шапкою справа */
+.pulse-dock{position:absolute;top:calc(100% + 10px);right:max(max(3vw,16px),calc((100% - 1320px)/2 + max(3vw,16px)));z-index:21}
+.pulse{display:block;width:30px;height:30px;cursor:help;border-radius:50%;outline:none!important;box-shadow:none}
+.pulse svg{width:30px;height:30px;transform:rotate(-90deg);display:block}
 .pulse circle{fill:none;stroke-width:3.5}
 .pulse .bg{stroke:rgba(255,255,255,.12)}
 .pulse .fg{stroke:#34d399;stroke-linecap:round;transition:stroke-dashoffset .8s}
-.pulse.due .fg{stroke:var(--cta);animation:pulseBlink 1.2s ease-in-out infinite}
+.pulse .dot{fill:#34d399;stroke:none;filter:drop-shadow(0 0 4px rgba(52,211,153,.8))}
+.pulse-dock.due .fg,.pulse-dock.due .dot{animation:pulseBlink 1.2s ease-in-out infinite}
 @keyframes pulseBlink{50%{opacity:.35}}
-.pulse .pt{display:flex;flex-direction:column;line-height:1.1}
-.pulse b{font-size:14px;font-weight:800}
-.pulse small{font-size:11px;color:var(--mute);font-weight:600;white-space:nowrap}
-@media(max-width:1260px) and (min-width:981px){.pulse .pt small{display:none}.pulse{padding-right:10px}}
-@media(max-width:600px){.pulse .pt{display:none}.pulse{padding:0 6px;height:42px}}
+.pulse-tip{display:none;position:absolute;right:0;top:38px;width:max-content;max-width:min(280px,80vw);background:#151821;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.pulse-dock:hover .pulse-tip,.pulse:focus+.pulse-tip{display:block}
+.pulse-tip b{display:block;font-size:14px;font-weight:800;color:#34d399}
+.pulse-tip small{display:block;margin-top:4px;font-size:12px;color:var(--mute);line-height:1.35}
 .pc-fact.pay span{color:var(--blue)}
 .pc-fact span.na{color:var(--mute);font-weight:700}
 .pc-fact.win small{font-size:12px;font-weight:800;color:var(--grn)}

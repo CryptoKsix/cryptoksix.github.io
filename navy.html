@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://cryptoksix.github.io/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CryptoKsix","url":"https://cryptoksix.github.io/","inLanguage":"uk","description":"Крипто-бонуси, промоакції бірж, аірдропи та ICO в одному місці. Свіжі акції Binance, Bybit, OKX, Bitget і не тільки, оновлення кожні 30 хвилин."}</script>
 <title>CryptoKsix, темно-синій</title>
-<link rel="stylesheet" href="promos.css?v=202611301840">
+<link rel="stylesheet" href="promos.css?v=202612011700">
 <link rel="stylesheet" href="staking.css?v=202611301816">
 <link rel="stylesheet" href="ico.css?v=202612011230">
 <link rel="stylesheet" href="bonus.css?v=202612011600">
@@ -199,9 +199,6 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
       <a href="#staking">Стейкінг</a>
       <a href="#guides">Гайди</a>
     </nav>
-    <div class="right">
-      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Пошук" autocomplete="off"><div class="results" id="results"></div></label>
-    </div>
   </div>
 </header>
 
@@ -291,28 +288,16 @@ header nav a.two{font-size:13.5px;line-height:1.15;padding:4px 12px;text-align:c
     const fc=e.target.closest(".fc");if(fc){pendingEx=fc.dataset.ex;return}
     const tb=e.target.closest(".ex-tabs button");if(tb){pickEx(tb.dataset.ex);return}
     const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>toast("Код скопійовано")).catch(()=>toast("Код: "+cp.dataset.copy));return}
-    if(!e.target.closest(".search"))$("results").classList.remove("open");
-    const r=e.target.closest(".results a");if(r){$("results").classList.remove("open");$("q").value=""}
   });
   $("exList").addEventListener("scroll",()=>{let best=null,top=1e9;for(const a of $("exList").children){const d=Math.abs(a.getBoundingClientRect().top-$("exList").getBoundingClientRect().top);if(d<top){top=d;best=a.id.slice(3)}}for(const b of $("exTabs").children)b.classList.toggle("on",b.dataset.ex===best)});
 
-  const INDEX=[["Виводні $ за реєстрацію (скоро)","Виводні $","bonus"],["Абуз (скоро)","Абуз","abuse"],["Криптокарти (скоро)","Криптокарти","cards"],["ICO, IDO, продажі токенів","ICO","ico"],["Стейкінг, ставки Earn, APR","Стейкінг","staking"],["Промки: турніри, аірдропи, нагороди","Промки","promo"],["Календар подій бірж","Календар","calendar"],["Переможці й виплати нагород","Календар","calendar"],["Аірдроп","Промки","promo"],["Торговий турнір","Промки","promo"],["Гайди (скоро)","Гайди","guides"]];
-  $("q").addEventListener("input",()=>{
-    const q=$("q").value.trim().toLowerCase();
-    if(!q){$("results").classList.remove("open");return}
-    const hits=INDEX.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q));
-    $("results").innerHTML=hits.length?hits.map(x=>`<a href="#${x[2]}" ${x[3]?`onclick="void 0" data-pick="${x[3]}"`:""}><span>${esc(x[0])}</span><small>${esc(x[1])}</small></a>`).join(""):`<p>Нічого не знайдено</p>`;
-    $("results").classList.add("open");
-  });
-  $("results").addEventListener("click",e=>{const a=e.target.closest("[data-pick]");if(a)pendingEx=a.dataset.pick});
-  $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const a=$("results").querySelector("a");if(a)a.click()}});
 
   let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.ceil(Math.random()*8));$("pct").textContent=p;if(p>=100){clearInterval(t);setTimeout(()=>$("loader").classList.add("done"),300)}},60);
 }
 </script>
 <script src="promos.js?v=202611301840" defer></script>
 <script src="visits.js?v=202611301616" defer></script>
-<script src="pulse.js?v=202611301808" defer></script>
+<script src="pulse.js?v=202612011700" defer></script>
 <script src="ico.js?v=202612011230" defer></script>
 <script src="staking.js?v=202611301816" defer></script>
 <script src="bonus.js?v=202612011650"></script>
