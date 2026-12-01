@@ -18,36 +18,52 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-11-30T23:52:28Z",
+   "tried": "2026-12-01T00:52:21Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
    "at": "2026-11-30T23:52:28Z",
-   "errors": []
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: порожня стрічка"
+   ]
   },
   "okx": {
-   "tried": "2026-11-30T23:52:36Z",
+   "tried": "2026-12-01T00:52:30Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 18,
    "at": "2026-11-30T23:52:36Z",
-   "errors": []
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: порожня стрічка",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ]
   },
   "Bybit_Official": {
-   "tried": "2026-11-30T23:52:46Z",
+   "tried": "2026-12-01T00:52:39Z",
    "ok": true,
-   "errors": [],
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: порожня стрічка",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ],
    "method": "syndication",
    "posts": 19,
    "at": "2026-11-30T23:52:48Z"
   },
   "bitgetglobal": {
-   "tried": "2026-11-30T23:52:54Z",
-   "ok": true,
+   "tried": "2026-12-01T00:52:47Z",
+   "ok": false,
    "method": "syndication",
    "posts": 0,
    "at": "2026-11-30T23:52:55Z",
-   "errors": []
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "nitter:nitter.tiekoetter.com: порожня стрічка",
+    "nitter:xcancel.com: HTTP Error 451: "
+   ]
   },
   "kucoincom": {
    "tried": "2026-12-01T00:22:28Z",
@@ -150,6 +166,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 8,
+ "ok": 7,
  "total": 8
 }
