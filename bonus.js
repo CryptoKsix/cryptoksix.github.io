@@ -23,7 +23,7 @@
   const render = () => {
     const list = cur === "all" ? banks : banks.filter(b => b.cat === cur);
     const cnt = k => k === "all" ? banks.length : banks.filter(b => b.cat === k).length;
-    const chips = [["all", "Всі"], ...Object.entries(CATS).map(([k, v]) => [k, v.n])]
+    const chips = [["all", "Всі"], ["reg", CATS.reg.n]]
       .map(([k, n]) => `<button class="chip${k === cur ? " on" : ""}" type="button" data-cat="${k}">${esc(n)} <small>${cnt(k)}</small></button>`).join("");
     const total = banks.reduce((s, b) => s + (b.bonus || 0), 0);
     const banner = `<div class="bn-total"><b>${total.toLocaleString("uk-UA")} грн</b><small>за реєстрацію в усіх ${banks.length} банках нижче</small></div>`;
