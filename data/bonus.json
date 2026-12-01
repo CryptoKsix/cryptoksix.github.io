@@ -229,21 +229,20 @@
    "name": "А-Банк",
    "app": "àbank24",
    "cat": "reg",
-   "bonus": 50,
-   "bonusText": "50 грн",
-   "inviter": "50 грн",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": null,
    "steps": [
-    "Перейди за моїм посиланням-запрошенням",
-    "Встанови àbank24 і зареєструйся",
-    "Оформи картку через запрошення",
-    "50 грн нараховуються після оформлення картки"
+    "Перейди за моїм посиланням і встанови àbank24",
+    "Оформи картку, це займе близько 5 хвилин",
+    "Отримай 100 грн"
    ],
-   "note": "Умови з відкритих джерел, ще перевіряємо.",
-   "src": "https://finance.ua/ua/goodtoknow/referalni-prohramy-vid-ukrainskykh-bankiv-u-2025-rotsi",
-   "checked": false,
+   "note": "",
+   "src": "",
+   "checked": true,
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/96/21/8b/96218b14-76a4-2e51-584f-108f6ca84024/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/200x200bb.png",
    "store": "https://apps.apple.com/ua/app/id1261267716",
-   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+   "ref": "https://link.a-bank.com.ua/ixOm8HIf"
   },
   {
    "id": "izibank",
