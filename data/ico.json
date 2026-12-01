@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01T11:42+00:00",
- "count": 8,
+ "generated": "2026-12-01T12:12+00:00",
+ "count": 7,
  "sources": {
   "ICO Drops": {
    "ok": true,
@@ -34,7 +34,7 @@
   },
   "Telegram Wallet": {
    "ok": true,
-   "count": 1,
+   "count": 0,
    "link": "https://t.me/s/walt_news"
   },
   "Перевірені вручну": {
@@ -105,10 +105,10 @@
    "spot": [
     {
      "venue": "Bitget (rANT)",
-     "price": 103.48
+     "price": 103.87
     }
    ],
-   "profit_x": 1.187,
+   "profit_x": 1.192,
    "profit_src": "ціна акції зараз / ціна з комісією",
    "why": "перевірено вручну"
   },
@@ -169,10 +169,10 @@
    "spot": [
     {
      "venue": "Bitget (rANT)",
-     "price": 103.48
+     "price": 103.87
     }
    ],
-   "profit_x": 1.187,
+   "profit_x": 1.192,
    "profit_src": "ціна акції зараз / ціна з комісією",
    "why": "перевірено вручну"
   },
@@ -235,10 +235,10 @@
    "spot": [
     {
      "venue": "Bitget (rANT)",
-     "price": 103.48
+     "price": 103.87
     }
    ],
-   "profit_x": 1.187,
+   "profit_x": 1.192,
    "profit_src": "ціна акції зараз / ціна з комісією",
    "why": "перевірено вручну"
   },
@@ -300,10 +300,10 @@
    "spot": [
     {
      "venue": "Bitget (rANT)",
-     "price": 103.48
+     "price": 103.87
     }
    ],
-   "profit_x": 1.187,
+   "profit_x": 1.192,
    "profit_src": "ціна акції зараз / ціна з комісією",
    "why": "перевірено вручну"
   },
@@ -364,65 +364,12 @@
    "spot": [
     {
      "venue": "Bitget (rANT)",
-     "price": 103.48
+     "price": 103.87
     }
    ],
-   "profit_x": 1.247,
+   "profit_x": 1.251,
    "profit_src": "ціна акції зараз / ціна IPO",
    "why": "перевірено вручну"
-  },
-  {
-   "id": "telegram-wallet-past",
-   "name": "Past",
-   "ticker": null,
-   "logo": null,
-   "category": "Токенізоване IPO",
-   "sale": "Telegram Wallet (Walt)",
-   "kind": "IPO",
-   "platform": "Telegram Wallet (Walt)",
-   "status": "ended",
-   "when_txt": "",
-   "start": null,
-   "end": "2026-11-16T15:00+00:00",
-   "price": null,
-   "price_usd": null,
-   "goal": null,
-   "raised": null,
-   "goal_usd": null,
-   "tokens": null,
-   "tokens_pct": null,
-   "valuation": null,
-   "fdv": null,
-   "mcap": null,
-   "roi": null,
-   "chain": null,
-   "vesting": null,
-   "tge": null,
-   "tge_status": null,
-   "listing": {
-    "date": null,
-    "q": null,
-    "state": null,
-    "where": null
-   },
-   "currency": null,
-   "min": null,
-   "max": null,
-   "access": [],
-   "funding": null,
-   "investors": [],
-   "desc": "There are just a few days left to apply for the Anthropic IPO. Here’s a look back at past IPOs that came to Walt and how far they rose above their offer price. ● SpaceX : +67% ● Bending Spoons : +105% ● SK hynix : +34% Not every IPO plays out the same way : some stocks keep rising, while others can fall below their IPO price. In the first few weeks, a lot depends on the balance of supply and demand. Next up is Anthropic, the company behind the AI assistant Claude and Claude Code, a tool popular with developers. According to Bloomberg , demand for Anthropic shares in its IPO is already around…",
-   "links": {},
-   "sale_url": "https://walt.io/docs/ipo_xstocks_terms",
-   "url": "https://walt.io/docs/ipo_xstocks_terms",
-   "via": "Telegram Wallet",
-   "alloc": null,
-   "stock": null,
-   "premarket": null,
-   "spot": null,
-   "profit_x": null,
-   "profit_src": null,
-   "why": "великий майданчик"
   },
   {
    "id": "icodrops-predict-binance-prime-sale",
@@ -479,11 +426,11 @@
    "premarket": [
     {
      "venue": "Gate Pre-Market",
-     "price": 1.1084
+     "price": 1.1116
     },
     {
      "venue": "KuCoin Pre-Market",
-     "price": 1.106
+     "price": 1.103
     }
    ],
    "spot": null,
@@ -550,10 +497,10 @@
    "spot": [
     {
      "venue": "Bitget (rSPCX)",
-     "price": 139.42
+     "price": 139.7
     }
    ],
-   "profit_x": 1.033,
+   "profit_x": 1.035,
    "profit_src": "ціна акції зараз / ціна IPO",
    "why": "перевірено вручну"
   }

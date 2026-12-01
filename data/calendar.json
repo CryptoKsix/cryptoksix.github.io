@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01T11:41:02Z",
- "count": 134,
+ "generated": "2026-12-01T12:11:17Z",
+ "count": 132,
  "events": [
   {
    "id": "kucoin-357101:start",
@@ -168,7 +168,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$148 тис.",
+   "prize_usd_fmt": "$161 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -196,19 +196,6 @@
    "prize": "400 BNB",
    "prize_usd_fmt": "$226 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
-  },
-  {
-   "id": "bitget-12560603901747:start",
-   "promo": "bitget-12560603901747",
-   "exchange": "Bitget",
-   "kind": "start",
-   "at": "2026-11-26T11:00:00Z",
-   "approx": false,
-   "title": "CandyBomb x XAUT: Trade to share 25,000 USDT",
-   "type": "airdrop",
-   "prize": "25 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603901747"
   },
   {
    "id": "whitebit-tg-13585:winners",
@@ -272,7 +259,7 @@
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
    "type": "airdrop",
    "prize": "70 000 MTX",
-   "prize_usd_fmt": "$39 350",
+   "prize_usd_fmt": "$36 880",
    "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US"
   },
   {
@@ -285,7 +272,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$98 980",
+   "prize_usd_fmt": "$97 370",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -311,7 +298,7 @@
    "title": "Get a share of 50K USDG in rewards when you trade ANTx on our DEX.",
    "type": "earn",
    "prize": "50 000 USDG",
-   "prize_usd_fmt": "$50 060",
+   "prize_usd_fmt": "$50 050",
    "url": "https://web3.okx.com/ul/S7xw1J?channelid=ACE505900"
   },
   {
@@ -337,7 +324,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$37 090",
+   "prize_usd_fmt": "$37 120",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -510,19 +497,6 @@
    "url": "https://www.gate.com/announcements/article/103080"
   },
   {
-   "id": "gate-103081:start",
-   "promo": "gate-103081",
-   "exchange": "Gate",
-   "kind": "start",
-   "at": "2026-12-01T09:00:00Z",
-   "approx": false,
-   "title": "Gate ETF XRP Bonus Rewards: For New ETF Traders, Futures Points Users, Stock Traders & VIP5+",
-   "type": "airdrop",
-   "prize": "20 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.gate.com/announcements/article/103081"
-  },
-  {
    "id": "bitget-12560603902068:start",
    "promo": "bitget-12560603902068",
    "exchange": "Bitget",
@@ -547,19 +521,6 @@
    "prize": "30 000 USDT",
    "prize_usd_fmt": null,
    "url": "https://www.bitget.com/support/articles/12560603902015"
-  },
-  {
-   "id": "bitget-12560603901747:end",
-   "promo": "bitget-12560603901747",
-   "exchange": "Bitget",
-   "kind": "end",
-   "at": "2026-12-01T11:00:00Z",
-   "approx": false,
-   "title": "CandyBomb x XAUT: Trade to share 25,000 USDT",
-   "type": "airdrop",
-   "prize": "25 000 USDT",
-   "prize_usd_fmt": null,
-   "url": "https://www.bitget.com/support/articles/12560603901747"
   },
   {
    "id": "kucoin-352892:end",
@@ -1039,7 +1000,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$148 тис.",
+   "prize_usd_fmt": "$161 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -1168,7 +1129,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$37 090",
+   "prize_usd_fmt": "$37 120",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -1220,7 +1181,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$98 980",
+   "prize_usd_fmt": "$97 370",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -1402,7 +1363,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 980",
+   "prize_usd_fmt": "$6 990",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
@@ -1653,6 +1614,19 @@
    "url": "https://www.binance.com/en/support/announcement/detail/acde0dccdaad45268b091f363dc6988c"
   },
   {
+   "id": "kucoin-tgc-kucoin_news-37383:end",
+   "promo": "kucoin-tgc-kucoin_news-37383",
+   "exchange": "KuCoin",
+   "kind": "end",
+   "at": "2027-01-02T23:59:00Z",
+   "approx": false,
+   "title": "🟩 KuCoin Points System 12.0 IS LIVE! 🟩",
+   "type": "competition",
+   "prize": "12 IS",
+   "prize_usd_fmt": null,
+   "url": "https://t.me/Kucoin_News/37383"
+  },
+  {
    "id": "okx-tg-7449:end",
    "promo": "okx-tg-7449",
    "exchange": "OKX",
@@ -1688,7 +1662,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 980",
+   "prize_usd_fmt": "$6 990",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
