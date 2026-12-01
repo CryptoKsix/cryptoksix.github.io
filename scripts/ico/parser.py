@@ -516,23 +516,34 @@ def save(p, obj):
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":") if p.endswith("cache.json") else None, indent=None if p.endswith("cache.json") else 1)
 
 
-def stock_profit(it, books):
-    """Токенізоване IPO: профіт = поточна ціна акції / ціна, яку заплатив учасник (з комісією, якщо відома)."""
+ATH_CACHE = os.path.join(ROOT, "data", "ico-ath.json")
+
+
+def peak_profit(it, cache):
+    """Профіт на піку: максимальна ціна (ATH) після продажу / ціна продажу (з комісією, якщо відома)."""
     import platforms
-    it["premarket"], it["spot"], it["profit_x"], it["profit_src"] = None, None, None, None
+    it["profit_x"], it["profit_src"], it["ath"] = None, None, it.get("ath") if it.get("manual") else None
+    if it["status"] != "ended" or not (it.get("end") or it.get("start")):
+        return
+    cost = it.get("price_usd") or (money(it.get("price") or "") if it.get("price") and "–" not in it["price"] else None)
     try:
-        got = platforms.stock_price([it["stock"]], books)
+        got = platforms.ath(it, cache)
     except Exception as e:
-        print("  ціна акції:", it["stock"], e)
+        print("  ATH:", it["name"], e)
         got = None
     if got:
-        px, where = got
-        it["spot"] = [{"venue": where, "price": px}]
-        it["listing"] = {"date": None, "q": None, "state": "done", "where": where.split(" (")[0]}
-        cost = it.get("price_usd") or money(it.get("price") or "")
-        if cost:
-            it["profit_x"] = round(px / cost, 3)
-            it["profit_src"] = "ціна акції зараз / ціна з комісією" if it.get("price_usd") and it.get("fee") and "невідом" not in it["fee"] and "не вказан" not in it["fee"] else "ціна акції зараз / ціна IPO"
+        it["ath"], it["ath_where"] = round(got[0], 6), got[1]
+        if it.get("stock"):
+            it["listing"] = {"date": None, "q": None, "state": "done", "where": (got[1] or "").split(" (")[0] or None}
+    if got and cost:
+        it["profit_x"] = round(got[0] / cost, 3)
+        fee = it.get("fee") or ""
+        it["profit_src"] = "на піку (ATH), з комісією" if it.get("price_usd") and fee and not re.search(r"невідом|не вказан", fee) else "на піку (ATH)"
+    elif it.get("roi"):
+        try:
+            it["profit_x"], it["profit_src"] = float(it["roi"].rstrip("x")), "ROI за ICO Drops"
+        except ValueError:
+            pass
 
 
 def main():
@@ -570,7 +581,7 @@ def main():
     pms, books = premarkets(), spot_prices()
     for it in items:
         if it.get("stock"):
-            stock_profit(it, books)
+            it["premarket"], it["spot"] = None, None
             continue
         t = (it.get("ticker") or "").upper()
         it["premarket"] = pms.get(t) if t and len(t) >= 2 else None
@@ -582,20 +593,16 @@ def main():
         it["spot"] = spot or None
         if spot and it.get("listing") and it["listing"].get("state") != "done":
             it["listing"]["state"] = "done"
-        # профіт для завершених: поточна ціна / ціна продажу (або ROI з джерела)
-        sale = money(it.get("price") or "") if it.get("price") and "–" not in (it.get("price") or "") else None
-        it["profit_x"], it["profit_src"] = None, None
-        if spot and sale:
-            now_px = sorted(x["price"] for x in spot)[len(spot) // 2]
-            it["profit_x"], it["profit_src"] = round(now_px / sale, 3), "за поточною ціною, без комісій"
-        elif it.get("roi"):
-            try:
-                it["profit_x"], it["profit_src"] = float(it["roi"].rstrip("x")), "ROI від ціни продажу"
-            except ValueError:
-                pass
         # токен ще на премаркеті і без споту — значить, лістингу ще не було
         if it["premarket"] and not spot and (it.get("listing") or {}).get("state") == "done":
             it["listing"]["state"] = None
+
+    # профіт на піку (ATH) для завершених
+    athc = load(ATH_CACHE, {})
+    for it in items:
+        peak_profit(it, athc)
+    if not dry:
+        save(ATH_CACHE, {k: v for k, v in athc.items() if any(it["id"] == k for it in items)} or athc)
 
     # фільтр якості: сумнівні продажі прибираємо зовсім
     kept = []

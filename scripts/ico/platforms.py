@@ -310,40 +310,69 @@ def manual():
     return out
 
 
-# ---------------------------------------------------------------- ціна токенізованих акцій (для профіту IPO)
-_STOCK = {}
+# ---------------------------------------------------------------- ATH (максимальна ціна після продажу) для профіту
+def _day(ts):
+    ts = float(ts)
+    return datetime.fromtimestamp(ts / 1000 if ts > 1e11 else ts, UTC)
 
 
-def stock_prices(books):
-    """SYMBOL -> (ціна, звідки). Ф'ючерси Bitget на акції, xStocks на Kraken, спот rToken/xStock на біржах."""
-    if _STOCK:
-        return _STOCK
-    try:
-        for d in jget("https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES")["data"]:
-            if d["symbol"].endswith("USDT") and d.get("lastPr"):
-                _STOCK.setdefault(d["symbol"][:-4], (float(d["lastPr"]), "Bitget (ф'ючерс на акцію)"))
-    except Exception as e:  # noqa: BLE001
-        print("  ціни акцій bitget:", e)
-    _STOCK["_books"] = books
-    return _STOCK
+def _candles(ex, sym, since):
+    """[(день, high, close)] денних свічок біржі після since. sym без USDT."""
+    s = int(since.timestamp())
+    if ex == "Binance":
+        d = jget(f"https://data-api.binance.vision/api/v3/klines?symbol={sym}USDT&interval=1d&startTime={s * 1000}&limit=1000")
+        return [(_day(k[0]), float(k[2]), float(k[4])) for k in d]
+    if ex == "Bitget":
+        d = jget(f"https://api.bitget.com/api/v2/spot/market/candles?symbol={sym}USDT&granularity=1day&limit=1000")["data"]
+        return [(_day(k[0]), float(k[2]), float(k[4])) for k in d]
+    if ex == "Bitget ф'ючерс":
+        d = jget(f"https://api.bitget.com/api/v2/mix/market/candles?symbol={sym}USDT&productType=USDT-FUTURES&granularity=1D&limit=1000")["data"]
+        return [(_day(k[0]), float(k[2]), float(k[4])) for k in d]
+    if ex == "Gate":
+        d = jget(f"https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair={sym}_USDT&interval=1d&from={s}&to={int(NOW.timestamp())}")
+        return [(_day(k[0]), float(k[3]), float(k[2])) for k in d]
+    if ex == "KuCoin":
+        d = jget(f"https://api.kucoin.com/api/v1/market/candles?type=1day&symbol={sym}-USDT&startAt={s}")["data"]
+        return [(_day(k[0]), float(k[3]), float(k[2])) for k in d]
+    if ex == "OKX":
+        d = jget(f"https://my.okx.com/api/v5/market/history-candles?instId={sym}-USDT&bar=1Dutc&limit=100")["data"]
+        return [(_day(k[0]), float(k[2]), float(k[4])) for k in d]
+    return []
 
 
-def stock_price(symbols, books):
-    px = stock_prices(books)
-    for s in symbols:
-        s = s.upper()
-        for key in (s, "R" + s, s + "X"):
-            for ex, b in (px.get("_books") or {}).items():
-                if key != s and key in b:
-                    return b[key], f"{ex} ({'r' + s if key.startswith('R') else s + 'x'})"
-        if s in px and s != "_BOOKS":
-            return px[s]
-        try:
-            d = jget(f"https://api.kraken.com/0/public/Ticker?pair={s}xUSD")
-            if not d.get("error") and d.get("result"):
-                v = next(iter(d["result"].values()))
-                _STOCK[s] = (float(v["c"][0]), f"Kraken ({s}x)")
-                return _STOCK[s]
-        except Exception:  # noqa: BLE001
-            pass
-    return None
+def ath(it, cache):
+    """(ціна ATH, де) після завершення продажу. Не падає між запусками: зберігаємо максимум у кеші.
+    Свічки перезавантажуємо не частіше разу на 6 год, тож навантаження мінімальне."""
+    since = datetime.fromisoformat(it.get("end") or it.get("start")) - timedelta(days=1)
+    key = it["id"]
+    c = cache.get(key) or {}
+    best = (c.get("ath") or 0, c.get("where"))
+    if it.get("ath"):  # пік, підтверджений джерелом (ручні дані)
+        best = max(best, (float(it["ath"]), it.get("ath_where") or "за даними платформи"), key=lambda x: x[0])
+    fresh = c.get("at") and NOW - datetime.fromisoformat(c["at"]) < timedelta(hours=6)
+    if not fresh:
+        if it.get("stock"):
+            s = it["stock"].upper()
+            pairs = [("Bitget", "R" + s), ("Bitget ф'ючерс", s), ("Gate", s + "X"), ("Bitget", s + "ON")]
+        else:
+            t = (it.get("ticker") or "").upper()
+            pairs = [(ex, t) for ex in ("Binance", "Bitget", "Gate", "KuCoin", "OKX")] if len(t) >= 2 else []
+        got = []
+        for ex, sym in pairs:
+            try:
+                cs = [x for x in _candles(ex, sym, since) if x[0] >= since]
+                if cs:
+                    got.append((max(x[1] for x in cs), cs[-1][2] if cs[-1][0] >= cs[0][0] else cs[0][2], ex, sym))
+            except Exception:  # noqa: BLE001
+                pass
+        if got:
+            # захист від чужого токена з тим самим тікером: лише біржі з ціною близькою до медіани
+            closes = sorted(g[1] for g in got)
+            med = closes[len(closes) // 2]
+            ok = [g for g in got if med and abs(g[1] - med) / med < 0.3]
+            if ok:
+                h = max(ok, key=lambda g: g[0])
+                if h[0] > best[0]:
+                    best = (h[0], h[2] if not it.get("stock") else f"{h[2]} ({h[3].lower() if h[3].startswith('R') else h[3]})")
+        cache[key] = {"ath": best[0] or None, "where": best[1], "at": NOW.isoformat(timespec="minutes")}
+    return best if best[0] else None

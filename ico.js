@@ -76,10 +76,9 @@
     const d = daysTo(e);
     return tile("Дедлайн", esc(fd(e)), `ще ${d} дн`, d <= 3 ? "hot" : "");
   };
-  const spotTxt = it => (it.spot || []).slice(0, 2).map(x => `${px(x.price)} на ${x.venue}`).join(", ");
   const listTile = it => {
     const l = it.listing || {};
-    if (l.state === "done") return tile("Лістинг", "вже торгується", esc(spotTxt(it)) || "токен запущено", "ok");
+    if (l.state === "done") return tile("Лістинг", "вже торгується", it.ath ? `пік ${esc(px(it.ath))}${it.ath_where ? " · " + esc(it.ath_where) : ""}` : "токен запущено", "ok");
     if (l.state === "confirmed") return tile("Лістинг", esc(l.date ? fd(D(l.date)) : l.q), "підтверджений" + (l.where ? ` · ${esc(l.where)}` : ""), "ok", "Дата лістингу/TGE прямо оголошена в умовах");
     if (l.state === "approx") return tile("Лістинг", esc(l.date ? fd(D(l.date)) : l.q), "орієнтовний" + (l.where ? ` · ${esc(l.where)}` : ""), "warn", "Дата орієнтовна: проєкт ще може її змінити");
     return tile("Лістинг", "не вказано", l.where ? esc(l.where) : "", "na");
@@ -95,10 +94,10 @@
   };
   const profitTile = it => {
     const x = it.profit_x;
-    if (!x) return tile("Профіт", "не визначено", it.price ? "немає ціни після лістингу" : "невідома ціна продажу", "na");
+    if (!x) return tile("Профіт", "не визначено", it.price || it.price_usd ? "немає ціни після лістингу" : "невідома ціна продажу", "na");
     const pct = Math.round((x - 1) * 100);
     return tile("Профіт", `x${x.toFixed(2)}`, `${pct >= 0 ? "+" : ""}${pct}% · ${esc(it.profit_src || "")}`, x >= 1 ? "ok" : "hot",
-      "Скільки разів змінилась ціна токена від ціни продажу. Комісії платформи враховані, лише якщо вони відомі");
+      "Максимальний профіт: у скільки разів пікова ціна (ATH) після продажу вища за ціну продажу. Комісії платформи враховані, лише якщо вони відомі");
   };
   const allocTile = it => {
     if (!it.alloc) return tile("Алокація", "не вказано", "", "na");
@@ -144,12 +143,12 @@
         ${row("TGE (запуск токена)", esc(tge))}
         ${row("Лістинг", esc((l => l.state === "done" ? "вже торгується" : l.state ? `${l.date ? fd(D(l.date)) : l.q} (${l.state === "confirmed" ? "підтверджений" : "орієнтовний"})` : "")(it.listing || {}) + ((it.listing || {}).where ? ` · ${it.listing.where}` : "")))}
         ${row("Премаркет", esc((it.premarket || []).map(x => `${x.venue}${x.price ? " " + px(x.price) : ""}`).join(", ")))}
-        ${row("Спот", esc((it.spot || []).map(x => `${x.venue} ${px(x.price)}`).join(", ")))}
+        ${row("Пік ціни (ATH)", esc(it.ath ? `${px(it.ath)}${it.ath_where ? " · " + it.ath_where : ""}` : ""))}
         ${row("Мережа", esc(it.chain))}
         ${row("FDV / капіталізація", esc([it.fdv, it.mcap].filter(Boolean).join(" / ")))}
         ${row("Алокація", esc(it.alloc ? it.alloc + (it.alloc_note ? ` (${it.alloc_note})` : "") : ""))}
         ${row("Комісія платформи", esc(it.fee))}
-        ${row("Профіт від ціни продажу", esc(it.profit_x ? `x${it.profit_x.toFixed(2)} (${it.profit_src})` : ""))}
+        ${row("Максимальний профіт", esc(it.profit_x ? `x${it.profit_x.toFixed(2)} (${it.profit_src})` : ""))}
         ${row("Інвестиції в проєкт", esc(it.funding))}
         ${row("Інвестори", esc((it.investors || []).join(", ")))}
       </table>
