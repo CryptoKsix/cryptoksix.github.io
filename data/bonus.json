@@ -77,24 +77,26 @@
    "ref": "https://invite.novapay.ua/8CcbEZOC"
   },
   {
-   "id": "creditdnipro",
-   "name": "Банк Кредит Дніпро",
-   "app": "FreeBank",
-   "cat": null,
-   "bonus": null,
-   "bonusText": "Скоро",
-   "inviter": null,
+   "id": "bankkd",
+   "name": "Банк КД",
+   "app": "bank.kd (Клірингов Дім)",
+   "cat": "spend",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": "до 200 грн",
    "steps": [
-    "Перейди за моїм посиланням і встанови застосунок",
+    "Перейди за моїм посиланням і встанови bank.kd",
     "Зареєструйся і пройди верифікацію",
-    "Умови бонусу уточнюються"
+    "Підпиши договір на пакет і отримай картку з кредитним лімітом (більше 0 грн)",
+    "Протягом 30 днів зроби покупки карткою на суму від 300 грн",
+    "100 грн прийдуть на бонусний рахунок протягом 10 днів, вивести можна будь-коли"
    ],
-   "note": "Умови реферальної програми ще уточнюються.",
-   "src": "",
-   "checked": false,
-   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/53/33/d55333e4-db2d-f08a-1242-e8d4230bccff/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/200x200bb.png",
-   "store": "https://apps.apple.com/ua/app/id1160810289",
-   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+   "note": "Не зараховуються перекази, поповнення мобільного, гаманців, зняття готівки й ставки. Бонус лише для нових клієнтів банку. При виведенні утримується 23% податку.",
+   "src": "https://clhs.com.ua/ua/referalna-prohrama",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/30/ad/d1/30add1f9-241b-c8d7-e032-f4af69cab10d/AppIcon-0-0-1x_U007ephone-0-1-85-220.jpeg/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id6743709304",
+   "ref": "https://bankkd.flku.dev/referrer/A34Pk"
   },
   {
    "id": "obank",
