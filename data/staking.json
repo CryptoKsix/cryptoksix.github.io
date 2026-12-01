@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T12:30:31Z",
+ "generated": "2026-12-01T13:00:36Z",
  "coins": [
   "USDT",
   "USDC",
@@ -82,11 +82,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 5.03,
+   "apr": 5.04,
    "days": 0,
    "kind": "flex",
-   "base": 2.03,
-   "note": "5.03% на перші 800 USDT, далі 2.03%",
+   "base": 2.04,
+   "note": "5.04% на перші 800 USDT, далі 2.04%",
    "newbie": false,
    "min": 0.01,
    "cap": 800.0,
@@ -251,11 +251,11 @@
   {
    "exchange": "Binance",
    "coin": "USDC",
-   "apr": 5.81,
+   "apr": 5.82,
    "days": 0,
    "kind": "flex",
-   "base": 2.81,
-   "note": "5.81% на перші 5 000 USDC, далі 2.81%",
+   "base": 2.82,
+   "note": "5.82% на перші 5 000 USDC, далі 2.82%",
    "newbie": false,
    "min": 0.01,
    "cap": 5000.0,
