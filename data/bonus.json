@@ -186,21 +186,22 @@
    "id": "globus",
    "name": "Глобус Банк",
    "app": "GlobusPlus",
-   "cat": null,
-   "bonus": null,
-   "bonusText": "Скоро",
-   "inviter": null,
+   "cat": "tx",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": "100 грн",
    "steps": [
     "Перейди за моїм посиланням і встанови GlobusPlus",
-    "Зареєструйся і пройди верифікацію",
-    "Умови бонусу уточнюються"
+    "Зареєструйся в застосунку",
+    "Зроби першу покупку карткою GlobusPlus",
+    "100 грн прийдуть на рахунок кешбеку картки"
    ],
-   "note": "Умови реферальної програми ще уточнюються.",
+   "note": "",
    "src": "",
-   "checked": false,
+   "checked": true,
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/00/b4/cb00b43e-b5c1-93c3-5e0d-2d83d9c76edb/AppIcon_prod-0-0-1x_U007epad-0-1-0-85-220.png/200x200bb.png",
    "store": "https://apps.apple.com/ua/app/id1511896208",
-   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+   "ref": "https://glpls.onelink.me/h7dY/542zgvoj"
   },
   {
    "id": "vst",
