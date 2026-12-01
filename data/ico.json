@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T12:12+00:00",
+ "generated": "2026-12-01T12:30+00:00",
  "count": 7,
  "sources": {
   "ICO Drops": {
@@ -65,7 +65,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Bitget"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": null,
@@ -102,14 +102,11 @@
    "status": "ended",
    "sale_url": "https://support.kraken.com/articles/anthropic-ipo-access",
    "premarket": null,
-   "spot": [
-    {
-     "venue": "Bitget (rANT)",
-     "price": 103.87
-    }
-   ],
-   "profit_x": 1.192,
-   "profit_src": "ціна акції зараз / ціна з комісією",
+   "spot": null,
+   "profit_x": 1.32,
+   "profit_src": "на піку (ATH), з комісією",
+   "ath": 115.0,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -133,7 +130,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Bitget"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": "10 USDT",
@@ -166,14 +163,11 @@
    "status": "ended",
    "sale_url": "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/",
    "premarket": null,
-   "spot": [
-    {
-     "venue": "Bitget (rANT)",
-     "price": 103.87
-    }
-   ],
-   "profit_x": 1.192,
-   "profit_src": "ціна акції зараз / ціна з комісією",
+   "spot": null,
+   "profit_x": 1.32,
+   "profit_src": "на піку (ATH), з комісією",
+   "ath": 115.0,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -197,7 +191,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Bitget"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDC",
    "min": "$100",
@@ -232,14 +226,11 @@
    "status": "ended",
    "sale_url": "https://news.bitcoin.com/exchanges/binance-wallet-500m-anthropic-ipo-xstocks-token-sale/",
    "premarket": null,
-   "spot": [
-    {
-     "venue": "Bitget (rANT)",
-     "price": 103.87
-    }
-   ],
-   "profit_x": 1.192,
-   "profit_src": "ціна акції зараз / ціна з комісією",
+   "spot": null,
+   "profit_x": 1.32,
+   "profit_src": "на піку (ATH), з комісією",
+   "ath": 115.0,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -263,7 +254,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Bitget"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": null,
@@ -297,14 +288,11 @@
    "status": "ended",
    "sale_url": "https://www.bitget.com/campaigns/anthropic-ipo",
    "premarket": null,
-   "spot": [
-    {
-     "venue": "Bitget (rANT)",
-     "price": 103.87
-    }
-   ],
-   "profit_x": 1.192,
-   "profit_src": "ціна акції зараз / ціна з комісією",
+   "spot": null,
+   "profit_x": 1.32,
+   "profit_src": "на піку (ATH), з комісією",
+   "ath": 115.0,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -328,7 +316,7 @@
     "date": null,
     "q": null,
     "state": "done",
-    "where": "Bitget"
+    "where": "Bitget ф'ючерс"
    },
    "currency": "USDT",
    "min": null,
@@ -361,14 +349,11 @@
    "status": "ended",
    "sale_url": "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short",
    "premarket": null,
-   "spot": [
-    {
-     "venue": "Bitget (rANT)",
-     "price": 103.87
-    }
-   ],
-   "profit_x": 1.251,
-   "profit_src": "ціна акції зараз / ціна IPO",
+   "spot": null,
+   "profit_x": 1.386,
+   "profit_src": "на піку (ATH)",
+   "ath": 115.0,
+   "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
   {
@@ -426,16 +411,17 @@
    "premarket": [
     {
      "venue": "Gate Pre-Market",
-     "price": 1.1116
+     "price": 1.1065
     },
     {
      "venue": "KuCoin Pre-Market",
-     "price": 1.103
+     "price": 1.0991
     }
    ],
    "spot": null,
    "profit_x": null,
    "profit_src": null,
+   "ath": null,
    "why": "великий майданчик"
   },
   {
@@ -490,18 +476,15 @@
     "https://www.theblock.co/news/markets/2026-07-10-sk-hynixs-26-5-billion-us-listing-brought-to-telegram-users-via-xstocks-407923",
     "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/"
    ],
+   "ath": 229.86,
+   "ath_where": "Bitget (rspcx)",
    "manual": true,
    "status": "ended",
    "sale_url": "https://www.theblock.co/news/markets/2026-07-10-sk-hynixs-26-5-billion-us-listing-brought-to-telegram-users-via-xstocks-407923",
    "premarket": null,
-   "spot": [
-    {
-     "venue": "Bitget (rSPCX)",
-     "price": 139.7
-    }
-   ],
-   "profit_x": 1.035,
-   "profit_src": "ціна акції зараз / ціна IPO",
+   "spot": null,
+   "profit_x": 1.703,
+   "profit_src": "на піку (ATH)",
    "why": "перевірено вручну"
   }
  ]

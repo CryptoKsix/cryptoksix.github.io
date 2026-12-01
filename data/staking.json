@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T12:12:40Z",
+ "generated": "2026-12-01T12:30:31Z",
  "coins": [
   "USDT",
   "USDC",
@@ -693,7 +693,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 2.36,
+   "apr": 2.37,
    "days": 0,
    "kind": "flex",
    "base": null,

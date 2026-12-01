@@ -18,7 +18,7 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-01T11:41:04Z",
+   "tried": "2026-12-01T12:29:06Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
@@ -30,15 +30,15 @@
    ]
   },
   "okx": {
-   "tried": "2026-12-01T11:41:15Z",
+   "tried": "2026-12-01T12:29:16Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 18,
-   "at": "2026-12-01T11:41:16Z",
+   "at": "2026-12-01T12:29:17Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-01T11:41:23Z",
+   "tried": "2026-12-01T12:29:24Z",
    "ok": true,
    "errors": [
     "fxtwitter: HTTP Error 404: Not Found",
@@ -50,7 +50,7 @@
    "at": "2026-12-01T09:47:41Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-01T11:41:32Z",
+   "tried": "2026-12-01T12:29:33Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
