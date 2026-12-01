@@ -8,7 +8,7 @@
     tx: { n: "1 транзакція / поповнення", s: "1 оплата / мобільний", c: "var(--blue)" },
     spend: { n: "Витратити ~500 грн", s: "Витратити ~500 грн", c: "var(--yel)" },
   };
-  let banks = [], cur = "all";
+  let banks = [], tips = [], cur = "all";
   const link = b => /^https?:\/\//.test(b.ref || "") ? b.ref : "https://t.me/+5u8c4GeHQU9mZjEy";
   const icon = (b, cls = "bn-ic") => `<img class="${cls}" src="${esc(b.icon)}" alt="${esc(b.name)}" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;${cls} txt&quot;>${esc(b.name[0])}</span>'">`;
   const card = b => {
@@ -30,6 +30,7 @@
     const tb = document.getElementById("bonusTotal"); if (tb) tb.innerHTML = banner;
     feed.innerHTML = `${tb ? "" : banner}<div class="bn-bar">${chips}</div>
       <div class="bn-grid">${list.length ? list.map(card).join("") : `<div class="pr-empty">У цій категорії поки нічого нема</div>`}</div>
+      ${tips.length ? `<div class="bn-tips"><h3>Поради</h3><ol>${tips.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>` : ""}
       <p class="bn-fine">Умови банки час від часу міняють, перед реєстрацією перевір їх у застосунку. Бонуси оподатковуються (ПДФО і військовий збір).</p>`;
   };
   const close = () => document.querySelectorAll(".bn-pop,.bn-pop-bg").forEach(e => e.remove());
@@ -56,6 +57,6 @@
   feed.innerHTML = `<div class="bn-grid">${'<div class="sk" style="height:200px"></div>'.repeat(8)}</div>`;
   fetch("data/bonus.json?v=" + Math.floor(Date.now() / 6e5), { cache: "no-cache" })
     .then(r => r.json())
-    .then(d => { banks = (d.banks || []).sort((a, b) => (b.bonus || 0) - (a.bonus || 0)); render(); })
+    .then(d => { tips = d.tips || []; banks = (d.banks || []).sort((a, b) => (b.bonus || 0) - (a.bonus || 0)); render(); })
     .catch(() => { feed.innerHTML = `<div class="pr-empty">Не вдалося завантажити список. Онови сторінку.</div>`; });
 })();

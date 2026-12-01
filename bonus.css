@@ -43,3 +43,6 @@
 .bn-total small{display:block;margin-top:4px;font-size:13px;font-weight:700;color:#e6e9ef}
 #p-bonus .ph{align-items:center}
 @media(max-width:700px){.bn-total{text-align:left}#bonusTotal{width:100%}}
+.bn-tips{margin-top:24px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);max-width:860px}
+.bn-tips h3{font:700 20px Manrope,sans-serif;margin:0 0 10px}
+.bn-tips ol{margin:0;padding-left:22px;display:grid;gap:8px;font-weight:600;font-size:15px;color:#e6e9ef}
