@@ -32,3 +32,5 @@
 @media(max-width:600px){.bn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bn{padding:12px}}
 @media(prefers-reduced-motion:reduce){.bn{transition:none}.bn-pop{animation:none}}
 .bn-links{display:grid;gap:8px}.bn-links .pill{justify-content:center}
+.bn-tip{margin:-6px 0 18px;padding:12px 16px;border-radius:16px;background:rgba(255,214,48,.1);border:1px solid rgba(255,214,48,.4);font-size:14.5px;font-weight:600;line-height:1.45;max-width:860px}
+.bn-tip b{display:block;color:var(--yel);font-size:13px;margin-bottom:3px}
