@@ -123,21 +123,22 @@
    "id": "caplus",
    "name": "CA+ (Креді Агріколь)",
    "app": "CA+ Digital bank",
-   "cat": null,
-   "bonus": null,
-   "bonusText": "Скоро",
+   "cat": "tx",
+   "bonus": 100,
+   "bonusText": "100 грн",
    "inviter": null,
    "steps": [
     "Перейди за моїм посиланням і встанови CA+",
-    "Зареєструйся і пройди верифікацію",
-    "Умови бонусу уточнюються"
+    "Відкрий картку та активуй її",
+    "Протягом 30 днів розрахуйся карткою на суму від 100 грн",
+    "100 грн прийдуть на твій рахунок"
    ],
-   "note": "Умови реферальної програми ще уточнюються.",
+   "note": "",
    "src": "",
-   "checked": false,
+   "checked": true,
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/15/73/381573dc-de91-408f-1f60-8ce44ea26f25/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/200x200bb.png",
    "store": "https://apps.apple.com/ua/app/id1490851662",
-   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+   "ref": "https://caplusapp.credit-agricole.ua/api/v1/rfcsv/mobile-app/referral?referralCode=LSSLXLQY4T"
   },
   {
    "id": "pumb",
