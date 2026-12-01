@@ -251,19 +251,19 @@
    "cat": "reg",
    "bonus": 150,
    "bonusText": "до 150 грн",
-   "inviter": "50–150 грн",
+   "inviter": "до 150 грн",
    "steps": [
-    "Встанови izibank саме за моїм посиланням (не з App Store напряму)",
+    "Встанови izibank саме за моїм посиланням",
     "Зареєструйся і пройди верифікацію",
     "Активуй картку",
-    "50 грн за картку без ліміту, 150 грн за кредитну"
+    "Отримаєш 150 грн за картку з кредитним лімітом або 50 грн без ліміту на кешбек-рахунок"
    ],
-   "note": "Якщо встановити з App Store, а потім перейти за посиланням, бонус може не нарахуватись.",
-   "src": "https://kosht.media/yak-otrymaty-bonus-za-zaproshennia-druha-v-izibank/",
-   "checked": false,
+   "note": "Бонусом ще +3 000 izi-балів для колеса призів (бали діють до 31.12).",
+   "src": "",
+   "checked": true,
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/af/43/76af4385-5875-e311-c0d9-35f502758efd/AppIconFortuneWheel-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/200x200bb.png",
    "store": "https://apps.apple.com/ua/app/id1539286439",
-   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+   "ref": "https://izibank.com.ua/r/ygVX"
   },
   {
    "id": "inzhur",
