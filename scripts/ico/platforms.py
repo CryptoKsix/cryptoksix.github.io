@@ -316,8 +316,30 @@ def _day(ts):
     return datetime.fromtimestamp(ts / 1000 if ts > 1e11 else ts, UTC)
 
 
+_CANDLES = {}
+
+
+def _qget(url):
+    """Швидкий запит без повторів: неіснуюча пара не повинна гальмувати весь запуск."""
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=12) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
 def _candles(ex, sym, since):
-    """[(день, high, close)] денних свічок біржі після since. sym без USDT."""
+    """[(день, high, close)] денних свічок біржі після since. sym без USDT. Кеш на запуск."""
+    k = (ex, sym, since.date())
+    if k not in _CANDLES:
+        try:
+            _CANDLES[k] = _candles_raw(ex, sym, since)
+        except Exception:  # noqa: BLE001
+            _CANDLES[k] = []
+    return _CANDLES[k]
+
+
+def _candles_raw(ex, sym, since):
+    jget = _qget
     s = int(since.timestamp())
     if ex == "Binance":
         d = jget(f"https://data-api.binance.vision/api/v3/klines?symbol={sym}USDT&interval=1d&startTime={s * 1000}&limit=1000")
@@ -357,14 +379,14 @@ def ath(it, cache):
         else:
             t = (it.get("ticker") or "").upper()
             pairs = [(ex, t) for ex in ("Binance", "Bitget", "Gate", "KuCoin", "OKX")] if len(t) >= 2 else []
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(6) as pool:
+            res = list(pool.map(lambda p: [x for x in _candles(p[0], p[1], since) if x[0] >= since], pairs))
         got = []
-        for ex, sym in pairs:
-            try:
-                cs = [x for x in _candles(ex, sym, since) if x[0] >= since]
-                if cs:
-                    got.append((max(x[1] for x in cs), cs[-1][2] if cs[-1][0] >= cs[0][0] else cs[0][2], ex, sym))
-            except Exception:  # noqa: BLE001
-                pass
+        for (ex, sym), cs in zip(pairs, res):
+            if cs:
+                last = max(cs, key=lambda x: x[0])
+                got.append((max(x[1] for x in cs), last[2], ex, sym))
         if got:
             # захист від чужого токена з тим самим тікером: лише біржі з ціною близькою до медіани
             closes = sorted(g[1] for g in got)
@@ -373,6 +395,6 @@ def ath(it, cache):
             if ok:
                 h = max(ok, key=lambda g: g[0])
                 if h[0] > best[0]:
-                    best = (h[0], h[2] if not it.get("stock") else f"{h[2]} ({h[3].lower() if h[3].startswith('R') else h[3]})")
+                    best = (h[0], h[2] if not it.get("stock") else f"{h[2]} ({("r" + h[3][1:]) if h[3].startswith("R") and h[3][1:] == it["stock"].upper() else h[3]})")
         cache[key] = {"ath": best[0] or None, "where": best[1], "at": NOW.isoformat(timespec="minutes")}
     return best if best[0] else None
