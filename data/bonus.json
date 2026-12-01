@@ -165,22 +165,22 @@
    "id": "myraif",
    "name": "MyRaif (Райффайзен)",
    "app": "MyRaif",
-   "cat": "tx",
-   "bonus": 400,
-   "bonusText": "до 400 грн",
-   "inviter": null,
+   "cat": "reg",
+   "bonus": 600,
+   "bonusText": "до 600 грн",
+   "inviter": "до 600 грн",
    "steps": [
     "Перейди за моїм посиланням і встанови MyRaif",
-    "Зареєструйся і пройди верифікацію",
-    "Відкрий картку",
-    "Зроби оплату від 200 грн"
+    "Відкрий рахунок і картку",
+    "У розділі «Кешбек» одразу з'явиться 200 грн",
+    "Розрахуйся власними коштами від 200 грн (ще +300 грн) або кредитними від 100 грн (ще +400 грн)"
    ],
-   "note": "Умови з відкритих джерел, ще перевіряємо.",
-   "src": "https://fraza.ua/groshi-ta-bonusy-za-reyestracziyu-u-2026-roczi-hto-realno-platyt/",
-   "checked": false,
+   "note": "Разом до 600 грн: 200 грн за відкриття картки і до 400 грн за першу оплату.",
+   "src": "",
+   "checked": true,
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/42/82/56/428256f7-4bf8-6974-54f5-4cb291f7b13f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
    "store": "https://apps.apple.com/ua/app/id1582978231",
-   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+   "ref": "https://mrf-static.apps.raiffeisen.ua/v1/member-get-member?adj_t=1s492itc_1szn7s6p&ref_id=15459674&adj_deep_link=app%3A%2F%2Fmember-get-member?label=ref_id15459674"
   },
   {
    "id": "globus",
