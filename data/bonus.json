@@ -29,7 +29,7 @@
    "name": "Приват24",
    "app": "Privat24",
    "cat": "reg",
-   "bonus": 150,
+   "bonus": 300,
    "bonusText": "до 300 грн",
    "inviter": "150 грн за картку",
    "steps": [
@@ -61,7 +61,7 @@
    "app": "NovaPay",
    "cat": "tx",
    "bonus": 250,
-   "bonusText": "100–250 грн",
+   "bonusText": "до 250 грн",
    "inviter": "100–250 грн",
    "steps": [
     "Перейди за моїм посиланням і встанови NovaPay",
@@ -103,8 +103,8 @@
    "name": "O.Bank",
    "app": "O.Bank UA",
    "cat": "spend",
-   "bonus": 200,
-   "bonusText": "200–400 грн",
+   "bonus": 400,
+   "bonusText": "до 400 грн",
    "inviter": "200–400 грн",
    "steps": [
     "Перейди за моїм посиланням і встанови O.Bank",
@@ -145,8 +145,8 @@
    "name": "ПУМБ",
    "app": "PUMB",
    "cat": "tx",
-   "bonus": 100,
-   "bonusText": "100–300 грн",
+   "bonus": 300,
+   "bonusText": "до 300 грн",
    "inviter": "100–300 грн",
    "steps": [
     "Перейди за моїм посиланням і встанови застосунок ПУМБ",
@@ -166,7 +166,7 @@
    "name": "MyRaif (Райффайзен)",
    "app": "MyRaif",
    "cat": "tx",
-   "bonus": 200,
+   "bonus": 400,
    "bonusText": "до 400 грн",
    "inviter": null,
    "steps": [
@@ -248,8 +248,8 @@
    "name": "izibank",
    "app": "izibank",
    "cat": "reg",
-   "bonus": 50,
-   "bonusText": "50–150 грн",
+   "bonus": 150,
+   "bonusText": "до 150 грн",
    "inviter": "50–150 грн",
    "steps": [
     "Встанови izibank саме за моїм посиланням (не з App Store напряму)",
