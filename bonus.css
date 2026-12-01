@@ -34,3 +34,7 @@
 .bn-links{display:grid;gap:8px}.bn-links .pill{justify-content:center}
 .bn-tip{margin:-6px 0 18px;padding:12px 16px;border-radius:16px;background:rgba(255,214,48,.1);border:1px solid rgba(255,214,48,.4);font-size:14.5px;font-weight:600;line-height:1.45;max-width:860px}
 .bn-tip b{display:block;color:var(--yel);font-size:13px;margin-bottom:3px}
+/* шапка розділу: читабельніший заголовок і яскравіший вступ */
+#p-bonus .ph h2{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.01em;line-height:1.15}
+#p-bonus .ph .sub{color:#e6e9ef;font-weight:600;font-size:17px;line-height:1.55;max-width:72ch}
+#p-bonus .ph .sub b{color:var(--yel)}
