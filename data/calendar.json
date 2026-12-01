@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01T05:47:03Z",
- "count": 125,
+ "generated": "2026-12-01T06:17:04Z",
+ "count": 128,
  "events": [
   {
    "id": "bitget-12560603900791:start",
@@ -25,7 +25,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$3 140",
+   "prize_usd_fmt": "$3 110",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -64,7 +64,7 @@
    "title": "Kor Protocol (KOR) Listing Campaign — 1,800,000 KOR Giveaway",
    "type": "airdrop",
    "prize": "1.8 млн KOR",
-   "prize_usd_fmt": "$180",
+   "prize_usd_fmt": "$170",
    "url": "https://www.kucoin.com/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US"
   },
   {
@@ -155,7 +155,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
-   "prize_usd_fmt": "$263 тис.",
+   "prize_usd_fmt": "$262 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -181,7 +181,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$178 тис.",
+   "prize_usd_fmt": "$160 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -207,7 +207,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$226 тис.",
+   "prize_usd_fmt": "$225 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -285,7 +285,7 @@
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
    "type": "airdrop",
    "prize": "70 000 MTX",
-   "prize_usd_fmt": "$41 120",
+   "prize_usd_fmt": "$40 460",
    "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US"
   },
   {
@@ -298,7 +298,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$93 530",
+   "prize_usd_fmt": "$92 250",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -324,7 +324,7 @@
    "title": "Get a share of 50K USDG in rewards when you trade ANTx on our DEX.",
    "type": "earn",
    "prize": "50 000 USDG",
-   "prize_usd_fmt": "$50 040",
+   "prize_usd_fmt": "$50 050",
    "url": "https://web3.okx.com/ul/S7xw1J?channelid=ACE505900"
   },
   {
@@ -497,6 +497,19 @@
    "url": "https://www.binance.com/en/support/announcement/detail/bbbab645bfef4e0b95fabc91a5567213"
   },
   {
+   "id": "bitget-12560603901899:start",
+   "promo": "bitget-12560603901899",
+   "exchange": "Bitget",
+   "kind": "start",
+   "at": "2026-12-01T06:00:00Z",
+   "approx": false,
+   "title": "Onchain trading challenge round 138 (SOL)—trade for triple rewards, with the top 100 sharing 100,000 USDT",
+   "type": "competition",
+   "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603901899"
+  },
+  {
    "id": "bitget-12560603902015:start",
    "promo": "bitget-12560603902015",
    "exchange": "Bitget",
@@ -584,7 +597,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
-   "prize_usd_fmt": "$263 тис.",
+   "prize_usd_fmt": "$262 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -649,7 +662,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$3 140",
+   "prize_usd_fmt": "$3 110",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -675,7 +688,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$226 тис.",
+   "prize_usd_fmt": "$225 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -783,6 +796,19 @@
    "url": "https://www.bitget.com/support/articles/12560603901747"
   },
   {
+   "id": "bitget-12560603901899:end",
+   "promo": "bitget-12560603901899",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-06T16:00:00Z",
+   "approx": false,
+   "title": "Onchain trading challenge round 138 (SOL)—trade for triple rewards, with the top 100 sharing 100,000 USDT",
+   "type": "competition",
+   "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603901899"
+  },
+  {
    "id": "binance-06c340f8882b42738a57dee5708be286:end",
    "promo": "binance-06c340f8882b42738a57dee5708be286",
    "exchange": "Binance",
@@ -792,7 +818,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$7 890",
+   "prize_usd_fmt": "$7 870",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
@@ -974,7 +1000,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$178 тис.",
+   "prize_usd_fmt": "$160 тис.",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -1155,7 +1181,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$93 530",
+   "prize_usd_fmt": "$92 250",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -1198,6 +1224,19 @@
    "url": "https://www.kucoin.com/announcement/en-chartcontrol-ai-x-kucoin-special-trading-competition-is-live?lang=en_US"
   },
   {
+   "id": "bitget-12560603901899:payout",
+   "promo": "bitget-12560603901899",
+   "exchange": "Bitget",
+   "kind": "payout",
+   "at": "2026-12-16T16:00:00Z",
+   "approx": true,
+   "title": "Onchain trading challenge round 138 (SOL)—trade for triple rewards, with the top 100 sharing 100,000 USDT",
+   "type": "competition",
+   "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/support/articles/12560603901899"
+  },
+  {
    "id": "binance-02d95f971d714e5ab5a429a8a8aba438:payout",
    "promo": "binance-02d95f971d714e5ab5a429a8a8aba438",
    "exchange": "Binance",
@@ -1207,7 +1246,7 @@
    "title": "Spot Trading Tournament Season 11: Trade to Share Up to 5,000,000 NIGHT Token Vouchers",
    "type": "competition",
    "prize": "5 млн NIGHT",
-   "prize_usd_fmt": "$263 тис.",
+   "prize_usd_fmt": "$262 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/02d95f971d714e5ab5a429a8a8aba438"
   },
   {
@@ -1220,7 +1259,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$226 тис.",
+   "prize_usd_fmt": "$225 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -1285,7 +1324,7 @@
    "title": "Word of the Day: Test Your Knowledge on “Trust in Binance AI” to Unlock BNB Rewards!",
    "type": "quiz",
    "prize": "14 BNB",
-   "prize_usd_fmt": "$7 890",
+   "prize_usd_fmt": "$7 870",
    "url": "https://www.binance.com/en/support/announcement/detail/06c340f8882b42738a57dee5708be286"
   },
   {
@@ -1324,7 +1363,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 920",
+   "prize_usd_fmt": "$6 910",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
@@ -1571,7 +1610,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 920",
+   "prize_usd_fmt": "$6 910",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
