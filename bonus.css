@@ -31,3 +31,4 @@
 .bn-fine{margin-top:18px;color:var(--mute);font-size:12.5px}
 @media(max-width:600px){.bn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bn{padding:12px}}
 @media(prefers-reduced-motion:reduce){.bn{transition:none}.bn-pop{animation:none}}
+.bn-links{display:grid;gap:8px}.bn-links .pill{justify-content:center}

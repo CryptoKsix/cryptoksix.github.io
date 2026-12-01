@@ -40,7 +40,7 @@
       <div class="bn-row"><div><b>Ти отримаєш</b><span>${esc(b.bonusText)}</span></div><div><b>Категорія</b><span>${cat ? esc(cat.n) : "Скоро"}</span></div></div>
       <div><h5>Що зробити</h5><ol>${(b.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
       ${b.note ? `<p class="bn-note">${esc(b.note)}${b.src ? ` <a href="${esc(b.src)}" target="_blank" rel="noopener">Джерело</a>` : ""}</p>` : ""}
-      <a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener" style="justify-content:center">Забрати бонус →</a>`;
+      ${b.links && b.links.length ? `<div class="bn-links">${b.links.map(l => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)} →</a>`).join("")}</div>` : `<a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener" style="justify-content:center">Забрати бонус →</a>`}`;
     p.querySelector(".bn-x").onclick = close;
     document.body.append(bg, p);
   };
