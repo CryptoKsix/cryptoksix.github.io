@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T15:30:46Z",
+ "generated": "2026-12-01T16:00:45Z",
  "coins": [
   "USDT",
   "USDC",
@@ -563,11 +563,11 @@
   {
    "exchange": "Binance",
    "coin": "ETH",
-   "apr": 1.12,
+   "apr": 1.13,
    "days": 0,
    "kind": "flex",
-   "base": 1.02,
-   "note": "1.12% на перші 0.2 ETH, далі 1.02%",
+   "base": 1.03,
+   "note": "1.13% на перші 0.2 ETH, далі 1.03%",
    "newbie": false,
    "min": 0.002,
    "cap": 0.2,

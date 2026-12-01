@@ -54,7 +54,7 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-01T14:59:29Z",
+   "tried": "2026-12-01T15:59:30Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 19,
@@ -66,7 +66,7 @@
    ]
   },
   "gate": {
-   "tried": "2026-12-01T15:00:23Z",
+   "tried": "2026-12-01T16:00:23Z",
    "ok": true,
    "errors": [
     "fxtwitter: HTTP Error 404: Not Found",
@@ -78,7 +78,7 @@
    "at": "2026-12-01T12:12:22Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-01T15:00:31Z",
+   "tried": "2026-12-01T16:00:31Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 20,
@@ -90,7 +90,7 @@
    ]
   },
   "WhiteBit": {
-   "tried": "2026-12-01T15:00:39Z",
+   "tried": "2026-12-01T16:00:38Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
