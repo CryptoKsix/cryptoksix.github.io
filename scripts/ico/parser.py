@@ -3,6 +3,9 @@
 Джерела:
   * ICO Drops (icodrops.com): списки Active / Upcoming / Ended + сторінка кожного проєкту
   * KuCoin Spotlight (офіційні дані біржі)
+  * Bitget, Bybit, Gate, Kraken, Telegram Wallet (Walt): офіційні оголошення майданчиків (див. platforms.py)
+  * data/ico-manual.json: перевірені вручну результати алокації (IPO Anthropic, SpaceX тощо)
+MEXC не підтримується і відкидається.
 Результат: data/ico.json (+ кеш сторінок data/ico-cache.json).
 """
 import gzip, html, json, os, re, sys, time, urllib.request
@@ -283,7 +286,7 @@ def spot_prices():
 
 
 # ---- фільтр якості: лише продажі, які варті уваги інвестора
-MAJOR_RX = re.compile(r"binance|bybit|\bokx\b|bitget|kucoin|\bgate\b|coinlist|\becho\b|sonar|legion|buidlpad|coinbase|kraken|metadao|"
+MAJOR_RX = re.compile(r"binance|bybit|\bokx\b|bitget|kucoin|\bgate\b|coinlist|\becho\b|sonar|legion|buidlpad|coinbase|kraken|metadao|telegram wallet|\bwalt\b|xstocks|"
                       r"hyperliquid|upbit|bithumb|\bhtx\b|bingx|cookie launchpad|kaito", re.I)
 VC_RX = re.compile(r"a16z|6th man|6mv|anagram|susquehanna|andreessen|paradigm|polychain|binance labs|yzi labs|coinbase ventures|multicoin|pantera|sequoia|dragonfly|"
                    r"framework|jump (crypto|trading)|galaxy|animoca|okx ventures|hack vc|delphi|electric capital|placeholder|variant|"
@@ -296,6 +299,8 @@ VC_RX = re.compile(r"a16z|6th man|6mv|anagram|susquehanna|andreessen|paradigm|po
 def quality(it):
     """(чи показувати, чому)"""
     where = " ".join(str(it.get(k) or "") for k in ("platform", "sale", "via"))
+    if it.get("manual"):
+        return True, "перевірено вручну"
     major = bool(MAJOR_RX.search(where)) or it.get("via") == "KuCoin"
     vcs = [v for v in it.get("investors") or [] if VC_RX.search(v)]
     funding = money((it.get("funding") or "").replace(" ", "")) or 0
@@ -442,6 +447,60 @@ def kucoin():
     return items
 
 
+# ---------------------------------------------------------------- майданчики напряму (platforms.py)
+PCACHE = os.path.join(ROOT, "data", "ico-platforms-cache.json")
+
+
+class _Helper:
+    """Кеш текстів оголошень (кожну сторінку качаємо раз на 6 год) і збирання картки."""
+    def text(self, cache, key, fn):
+        c = cache.get(key)
+        if c and NOW - datetime.fromisoformat(c["at"]) < DETAIL_TTL:
+            return c["text"]
+        try:
+            t = fn() or ""
+            cache[key] = {"at": iso(NOW), "text": t[:8000]}
+            return t
+        except Exception as e:
+            print("  текст оголошення не вдався:", key, e)
+            return (c or {}).get("text", "")
+
+    def item(self, platform, sale, title, text, url, published):
+        import platforms
+        return platforms.make_item(platform, sale, title, text, url, published, limits, access_tags, kind_of)
+
+
+def platform_sources():
+    """[(назва, функція, посилання)] для main()."""
+    import platforms
+    cache = load(PCACHE, {})
+    H = _Helper()
+    out = []
+    for name, fn, link in platforms.SOURCES:
+        def run(fn=fn):
+            got = [x for x in fn(cache, H) if x]
+            return platforms.merge(got)
+        out.append((name, run, link))
+    out.append(("Перевірені вручну", platforms.manual, "https://github.com/CryptoKsix/cryptoksix.github.io/blob/main/data/ico-manual.json"))
+
+    def flush():
+        keep = {k: v for k, v in cache.items() if k.startswith("_") or NOW - datetime.fromisoformat(v["at"]) < timedelta(days=30)}
+        save(PCACHE, keep)
+    return out, flush
+
+
+def same_sale(a, b):
+    """Той самий продаж на тому самому майданчику (щоб ручні дані замінили автоматичні)."""
+    na = re.sub(r"\W", "", (a.get("stock") or a.get("ticker") or a.get("name") or "").lower())
+    nb = re.sub(r"\W", "", (b.get("stock") or b.get("ticker") or b.get("name") or "").lower())
+    nm = lambda x: re.sub(r"\W", "", (x.get("name") or "").lower())
+    if not (na and (na == nb or nm(a) == nm(b))):
+        return False
+    pa = (a.get("via") or "").split()[0].lower()
+    where = " ".join(str(b.get(k) or "") for k in ("platform", "sale", "via")).lower()
+    return pa and pa in where
+
+
 # ---------------------------------------------------------------- utils
 def load(p, d):
     try:
@@ -457,11 +516,37 @@ def save(p, obj):
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":") if p.endswith("cache.json") else None, indent=None if p.endswith("cache.json") else 1)
 
 
+def stock_profit(it, books):
+    """Токенізоване IPO: профіт = поточна ціна акції / ціна, яку заплатив учасник (з комісією, якщо відома)."""
+    import platforms
+    it["premarket"], it["spot"], it["profit_x"], it["profit_src"] = None, None, None, None
+    try:
+        got = platforms.stock_price([it["stock"]], books)
+    except Exception as e:
+        print("  ціна акції:", it["stock"], e)
+        got = None
+    if got:
+        px, where = got
+        it["spot"] = [{"venue": where, "price": px}]
+        it["listing"] = {"date": None, "q": None, "state": "done", "where": where.split(" (")[0]}
+        cost = it.get("price_usd") or money(it.get("price") or "")
+        if cost:
+            it["profit_x"] = round(px / cost, 3)
+            it["profit_src"] = "ціна акції зараз / ціна з комісією" if it.get("price_usd") and it.get("fee") and "невідом" not in it["fee"] and "не вказан" not in it["fee"] else "ціна акції зараз / ціна IPO"
+
+
 def main():
     dry = "--dry" in sys.argv
     prev = load(OUT, {})
     items, status = [], {}
-    for name, fn, link in (("ICO Drops", icodrops, "https://icodrops.com/"), ("KuCoin Spotlight", kucoin, "https://www.kucoin.com/spotlight-center")):
+    srcs = [("ICO Drops", icodrops, "https://icodrops.com/"), ("KuCoin Spotlight", kucoin, "https://www.kucoin.com/spotlight-center")]
+    flush = None
+    try:
+        extra, flush = platform_sources()
+        srcs += extra
+    except Exception as e:
+        print("майданчики: помилка", repr(e))
+    for name, fn, link in srcs:
         try:
             got = fn()
             items += got
@@ -471,9 +556,22 @@ def main():
             print(f"{name}: помилка {e!r}")
             status[name] = {"ok": False, "count": 0, "link": link}
             items += [it for it in prev.get("items", []) if it.get("via") == name.split()[0] or it.get("via") == name]
+    if flush:
+        flush()
+    # MEXC не показуємо ніколи
+    items = [it for it in items if not re.search(r"\bmexc\b", " ".join(str(it.get(k) or "") for k in ("platform", "sale", "via", "url")), re.I)]
+    # ручні (перевірені) дані замінюють автоматичні картки того самого продажу
+    man = [it for it in items if it.get("manual")]
+    items = [it for it in items if it.get("manual") or not any(same_sale(m, it) for m in man)]
+    # дублікати id (одне й те саме з кількох джерел)
+    seen_ids = set()
+    items = [it for it in items if not (it["id"] in seen_ids or seen_ids.add(it["id"]))]
     # премаркет і спот
     pms, books = premarkets(), spot_prices()
     for it in items:
+        if it.get("stock"):
+            stock_profit(it, books)
+            continue
         t = (it.get("ticker") or "").upper()
         it["premarket"] = pms.get(t) if t and len(t) >= 2 else None
         spot = []
@@ -511,7 +609,7 @@ def main():
     items = kept
 
     # завершені: лише за останні 45 днів
-    items = [it for it in items if it["status"] != "ended" or (it.get("end") and datetime.fromisoformat(it["end"]) > NOW - timedelta(days=45))]
+    items = [it for it in items if it["status"] != "ended" or (it.get("end") and datetime.fromisoformat(it["end"]) > NOW - timedelta(days=it.get("keep_days") or 45))]
     order = {"active": 0, "upcoming": 1, "ended": 2}
     items.sort(key=lambda it: (order[it["status"]], it.get("end") or it.get("start") or "9999") if it["status"] != "ended"
                else (2, "~" + str(10**12 - int(datetime.fromisoformat(it["end"]).timestamp()))))

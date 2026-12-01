@@ -19,11 +19,16 @@
     "IPO": ["#f472b6", "Токенізовані акції компанії під час IPO"],
   };
   const STATUS = { active: ["Йде продаж", "#34d399"], upcoming: ["Скоро", "#38d6ff"], ended: ["Завершено", "#9aa0ad"] };
-  const st = { status: "active", kind: "all", q: "", data: null };
+  const st = { status: "active", kind: "all", plat: "all", q: "", data: null };
+  // майданчик продажу (для фільтра): MEXC не підтримується взагалі
+  const PLATS = [["Binance", /binance/i], ["Bitget", /bitget/i], ["Bybit", /bybit/i], ["Gate", /\bgate\b/i], ["Kraken", /kraken/i],
+    ["Telegram Wallet", /telegram|\bwalt\b/i], ["KuCoin", /kucoin/i], ["OKX", /\bokx\b/i]];
+  const platOf = it => { const w = [it.via, it.platform, it.sale].join(" "); const p = PLATS.find(([, rx]) => rx.test(w)); return p ? p[0] : "Інші"; };
 
   root.innerHTML = `
     <div class="pr-bar">
       <div class="pr-row" id="icStatus"></div>
+      <div class="pr-row scroll" id="icPlat"></div>
       <div class="pr-row">
         <div class="pr-row scroll" id="icKind"></div>
         <div class="pr-tools"><input id="icQ" type="search" placeholder="Пошук проєкту" autocomplete="off" aria-label="Пошук проєкту"></div>
@@ -50,8 +55,8 @@
   const fact = (k, v, tip) => v ? `<div class="ic-f"${tip ? ` title="${esc(tip)}"` : ""}><span>${k}</span><b>${esc(v)}</b></div>` : "";
   const money = it => it.raised ? ["Зібрали", it.raised] : it.goal ? ["Збирають", it.goal] : null;
   const logo = it => it.logo
-    ? `<img class="ic-logo" src="${esc(it.logo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ic-logo ph',textContent:'${esc((it.ticker || it.name || "?")[0])}'}))">`
-    : `<span class="ic-logo ph">${esc((it.ticker || it.name || "?")[0])}</span>`;
+    ? `<img class="ic-logo" src="${esc(it.logo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ic-logo ph',textContent:'${esc(((it.stock ? it.name : it.ticker) || it.name || "?")[0])}'}))">`
+    : `<span class="ic-logo ph">${esc(((it.stock ? it.name : it.ticker) || it.name || "?")[0])}</span>`;
 
   const lim = it => it.min && it.max ? `${it.min} – ${it.max}` : it.min ? `від ${it.min}` : it.max ? `до ${it.max}` : "";
   const priceVal = it => [it.price, it.valuation ? `оцінка ${it.valuation}` : it.fdv ? `FDV ${it.fdv}` : ""].filter(Boolean).join(" · ");
@@ -95,6 +100,11 @@
     return tile("Профіт", `x${x.toFixed(2)}`, `${pct >= 0 ? "+" : ""}${pct}% · ${esc(it.profit_src || "")}`, x >= 1 ? "ok" : "hot",
       "Скільки разів змінилась ціна токена від ціни продажу. Комісії платформи враховані, лише якщо вони відомі");
   };
+  const allocTile = it => {
+    if (!it.alloc) return tile("Алокація", "не вказано", "", "na");
+    const part = /частков|≈|акцій на всіх|·/.test(it.alloc) || parseFloat(it.alloc) < 100;
+    return tile("Алокація", esc(it.alloc), part ? "видали частину, решту повернули" : "видали повністю", "ok", it.alloc_note || "Яку частину заявки учасники реально отримали");
+  };
   const card = it => {
     const k = KIND[it.kind] || KIND.ICO, s = STATUS[it.status], m = money(it);
     return `<article class="ic-card" data-id="${esc(it.id)}">
@@ -106,7 +116,7 @@
         ${fact(m ? m[0] : "Збирають", m ? m[1] : "не вказано")}
         ${fact("Мін. / макс. внесок", lim(it) || "не вказано", "Скільки мінімально і максимально можна вкласти одному учаснику")}
         ${it.status === "ended" ? profitTile(it) : fact("Ціна токена", priceVal(it) || "—")}
-        ${startTile(it)}${endTile(it)}${listTile(it)}${pmTile(it)}
+        ${startTile(it)}${endTile(it)}${listTile(it)}${it.stock || it.alloc ? allocTile(it) : pmTile(it)}
       </div>
       <div class="ic-go"><button class="pill ghost ic-quick" type="button" data-q="${esc(it.id)}">Швидкі деталі</button><a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі →</a></div>
     </article>`;
@@ -137,6 +147,8 @@
         ${row("Спот", esc((it.spot || []).map(x => `${x.venue} ${px(x.price)}`).join(", ")))}
         ${row("Мережа", esc(it.chain))}
         ${row("FDV / капіталізація", esc([it.fdv, it.mcap].filter(Boolean).join(" / ")))}
+        ${row("Алокація", esc(it.alloc ? it.alloc + (it.alloc_note ? ` (${it.alloc_note})` : "") : ""))}
+        ${row("Комісія платформи", esc(it.fee))}
         ${row("Профіт від ціни продажу", esc(it.profit_x ? `x${it.profit_x.toFixed(2)} (${it.profit_src})` : ""))}
         ${row("Інвестиції в проєкт", esc(it.funding))}
         ${row("Інвестори", esc((it.investors || []).join(", ")))}
@@ -145,6 +157,7 @@
         <a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Всі деталі →</a>
         ${it.sale_url && it.sale_url !== it.url ? `<a href="${esc(it.sale_url)}" target="_blank" rel="noopener">Офіційна сторінка продажу</a>` : ""}
         ${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">Сайт проєкту</a>` : ""}
+        ${(it.sources || []).filter(u => u !== it.url).slice(0, 2).map((u, i, a) => `<a href="${esc(u)}" target="_blank" rel="noopener">Джерело${a.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}
       </div>
       <p class="ic-hint">Не фінансова порада. Перевір, чи доступний продаж для України.</p>`;
   };
@@ -178,7 +191,7 @@
 
   const list = () => {
     const q = st.q.trim().toLowerCase();
-    return st.data.items.filter(it => it.status === st.status && (st.kind === "all" || it.kind === st.kind) &&
+    return st.data.items.filter(it => it.status === st.status && (st.kind === "all" || it.kind === st.kind) && (st.plat === "all" || platOf(it) === st.plat) &&
       (!q || [it.name, it.ticker, it.platform, it.category, it.sale].join(" ").toLowerCase().includes(q)));
   };
   const render = () => {
@@ -186,16 +199,22 @@
     const cnt = s => items.filter(i => i.status === s).length;
     $("#icStatus").innerHTML = Object.entries(STATUS).map(([k, v]) =>
       `<button class="chip ic-st ${st.status === k ? "on" : ""}" data-st="${k}"><i style="background:${v[1]}"></i>${k === "ended" ? "Нещодавно завершені" : k === "upcoming" ? "Скоро" : "Йде продаж"} <small>${cnt(k)}</small></button>`).join("");
-    const pool = items.filter(i => i.status === st.status);
+    const byStatus = items.filter(i => i.status === st.status);
+    const plats = [...PLATS.map(p => p[0]), "Інші"].filter(p => byStatus.some(i => platOf(i) === p));
+    $("#icPlat").innerHTML = plats.length > 1 ? `<button class="chip ${st.plat === "all" ? "on" : ""}" data-plat="all">Усі майданчики <small>${byStatus.length}</small></button>` +
+      plats.map(p => `<button class="chip ${st.plat === p ? "on" : ""}" data-plat="${esc(p)}">${esc(p)} <small>${byStatus.filter(i => platOf(i) === p).length}</small></button>`).join("") : "";
+    const pool = byStatus.filter(i => st.plat === "all" || platOf(i) === st.plat);
     const kinds = Object.keys(KIND).filter(k => pool.some(i => i.kind === k));
     $("#icKind").innerHTML = `<button class="chip ${st.kind === "all" ? "on" : ""}" data-kind="all">Усі типи <small>${pool.length}</small></button>` +
       kinds.map(k => `<button class="chip ${st.kind === k ? "on" : ""}" data-kind="${esc(k)}" title="${esc(KIND[k][1])}"><span class="dot" style="background:${KIND[k][0]}"></span>${esc(k)} <small>${pool.filter(i => i.kind === k).length}</small></button>`).join("");
     const a = list();
-    $("#icGrid").innerHTML = a.length ? a.map(card).join("") : `<div class="pr-empty ic-empty">${st.kind !== "all" || st.q ? "За цим фільтром нічого немає." : st.status === "ended" ? "За останні 45 днів вартих уваги продажів не було." : `<b>Зараз немає ICO, вартих уваги.</b><br>Показую лише продажі на великих майданчиках (Binance, Bybit, OKX, Bitget, KuCoin, Gate, CoinList, Echo/Sonar, Legion, Buidlpad) або з сильними інвесторами, і тільки з точними датами старту та дедлайну. Щойно зʼявиться такий продаж, він автоматично буде тут.`}</div>`;
+    $("#icGrid").innerHTML = a.length ? a.map(card).join("") : `<div class="pr-empty ic-empty">${st.kind !== "all" || st.plat !== "all" || st.q ? "За цим фільтром нічого немає." : st.status === "ended" ? "За останні 45 днів вартих уваги продажів не було." : `<b>Зараз немає ICO, вартих уваги.</b><br>Показую лише продажі на великих майданчиках (Binance, Bybit, OKX, Bitget, KuCoin, Gate, Kraken, Telegram Wallet, CoinList, Echo/Sonar, Legion, Buidlpad) або з сильними інвесторами, і тільки з точними датами старту та дедлайну. Щойно зʼявиться такий продаж, він автоматично буде тут.`}</div>`;
   };
   root.addEventListener("click", e => {
     const s = e.target.closest("[data-st]");
-    if (s) { st.status = s.dataset.st; st.kind = "all"; render(); return; }
+    if (s) { st.status = s.dataset.st; st.kind = "all"; st.plat = "all"; render(); return; }
+    const pl = e.target.closest("[data-plat]");
+    if (pl) { st.plat = pl.dataset.plat; st.kind = "all"; render(); return; }
     const k = e.target.closest("[data-kind]");
     if (k) { st.kind = k.dataset.kind; render(); return; }
     const q = e.target.closest(".ic-quick");
