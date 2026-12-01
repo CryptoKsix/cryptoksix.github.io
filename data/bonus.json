@@ -1,0 +1,276 @@
+{
+ "_як_редагувати": "У полі ref заміни ВСТАВ_РЕФ_ПОСИЛАННЯ на своє реферальне посилання (https://...). Поки посилання нема, кнопка веде в App Store. cat: reg = гроші за реєстрацію, tx = 1 транзакція або поповнення мобільного, spend = витратити ~500 грн, null = умови уточнюються.",
+ "updated": "2026-12-01",
+ "banks": [
+  {
+   "id": "alliance",
+   "name": "Альянс Банк",
+   "app": "Alliance",
+   "cat": "reg",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": "100–300 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови застосунок Alliance",
+    "Зареєструйся і пройди верифікацію (Дія або паспорт)",
+    "Відкрий і активуй будь-яку картку",
+    "Бонус 100 грн нараховується після активації картки"
+   ],
+   "note": "Реєстрація лише через посилання-запрошення.",
+   "src": "https://news.finance.ua/ua/alliance-bank-onovyv-referal-nu-prohramu-do-3-000-hrn-shhomisyacya-za-zaproshennya-druziv-do-zastosunku-alliance",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/11/24/b0/1124b093-bc94-30d5-f991-eb3849c9626b/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1556455360",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "privat24",
+   "name": "Приват24",
+   "app": "Privat24",
+   "cat": "reg",
+   "bonus": 150,
+   "bonusText": "150 грн",
+   "inviter": "150 грн",
+   "steps": [
+    "Перейди за моїм посиланням «Порадь друзям»",
+    "Встанови Приват24 і зареєструйся",
+    "Оформи картку «Універсальна» або «Картка24» через посилання",
+    "150 грн кешбеку прийде в програму «Привіт»"
+   ],
+   "note": "Картка має бути новою для тебе (або не використовувалась понад 6 місяців). Програма діє до 08.04.2027.",
+   "src": "https://privatbank.ua/porad-druzyam",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/02/ca/50/02ca5014-7255-00d7-ab90-a3f1aedcb333/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1333984846",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "novapay",
+   "name": "NovaPay",
+   "app": "NovaPay",
+   "cat": "tx",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "inviter": "100–250 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови NovaPay",
+    "Зареєструйся і пройди верифікацію",
+    "Відкрий дебетову картку",
+    "Зроби оплату карткою від 100 грн (можна поповнити мобільний)",
+    "100 грн прийдуть протягом 2 годин"
+   ],
+   "note": "Якщо оформиш кредитку і заплатиш з кредитного ліміту від 100 грн, бонус 250 грн.",
+   "src": "https://novapay.ua/en/zaproshui-druziv-u-novapay/",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9a/f0/8a/9af08ac4-f40d-aafe-8087-a2982cb4c2ab/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id6449020548",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "creditdnipro",
+   "name": "Банк Кредит Дніпро",
+   "app": "FreeBank",
+   "cat": null,
+   "bonus": null,
+   "bonusText": "Скоро",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови застосунок",
+    "Зареєструйся і пройди верифікацію",
+    "Умови бонусу уточнюються"
+   ],
+   "note": "Умови реферальної програми ще уточнюються.",
+   "src": "",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/53/33/d55333e4-db2d-f08a-1242-e8d4230bccff/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1160810289",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "obank",
+   "name": "O.Bank",
+   "app": "O.Bank UA",
+   "cat": "spend",
+   "bonus": 200,
+   "bonusText": "200–400 грн",
+   "inviter": "200–400 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови O.Bank",
+    "Зареєструйся і пройди верифікацію",
+    "Випусти й активуй цифрову O.Картку або O.Картку+",
+    "Протягом 30 днів зроби покупку від 500 грн",
+    "Бонус прийде на бонусний рахунок, вивести можна від 120 грн"
+   ],
+   "note": "400 грн, якщо в картки є кредитний ліміт, 200 грн без ліміту.",
+   "src": "https://news.finance.ua/ua/onovlennya-referal-noi-prohramy-zaprosy-druziv-v-o-bank-z-1-lyutoho-2026-roku-1770723224",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/e5/c2/12e5c275-52b2-bf12-d2d5-b50043502b02/ic_app_default-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1585185939",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "caplus",
+   "name": "CA+ (Креді Агріколь)",
+   "app": "CA+ Digital bank",
+   "cat": null,
+   "bonus": null,
+   "bonusText": "Скоро",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови CA+",
+    "Зареєструйся і пройди верифікацію",
+    "Умови бонусу уточнюються"
+   ],
+   "note": "Умови реферальної програми ще уточнюються.",
+   "src": "",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/15/73/381573dc-de91-408f-1f60-8ce44ea26f25/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1490851662",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "pumb",
+   "name": "ПУМБ",
+   "app": "PUMB",
+   "cat": "tx",
+   "bonus": 100,
+   "bonusText": "100–300 грн",
+   "inviter": "100–300 грн",
+   "steps": [
+    "Перейди за моїм посиланням і встанови застосунок ПУМБ",
+    "Зареєструйся і пройди верифікацію",
+    "Оформи дебетову або кредитну картку",
+    "Зроби першу оплату карткою від 100 грн (можна поповнити мобільний)"
+   ],
+   "note": "100 грн за дебетову картку, 300 грн за кредитну.",
+   "src": "https://finance.ua/ua/goodtoknow/referalni-prohramy-vid-ukrainskykh-bankiv-u-2025-rotsi",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7e/71/88/7e7188c3-8ae6-96f0-7e5e-67a29f056ea3/AppIcon-prod-0-0-1x_U007ephone-0-1-0-P3-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1373626840",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "myraif",
+   "name": "MyRaif (Райффайзен)",
+   "app": "MyRaif",
+   "cat": "tx",
+   "bonus": 200,
+   "bonusText": "до 400 грн",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови MyRaif",
+    "Зареєструйся і пройди верифікацію",
+    "Відкрий картку",
+    "Зроби оплату від 200 грн"
+   ],
+   "note": "Умови з відкритих джерел, ще перевіряємо.",
+   "src": "https://fraza.ua/groshi-ta-bonusy-za-reyestracziyu-u-2026-roczi-hto-realno-platyt/",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/42/82/56/428256f7-4bf8-6974-54f5-4cb291f7b13f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1582978231",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "globus",
+   "name": "Глобус Банк",
+   "app": "GlobusPlus",
+   "cat": null,
+   "bonus": null,
+   "bonusText": "Скоро",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови GlobusPlus",
+    "Зареєструйся і пройди верифікацію",
+    "Умови бонусу уточнюються"
+   ],
+   "note": "Умови реферальної програми ще уточнюються.",
+   "src": "",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/00/b4/cb00b43e-b5c1-93c3-5e0d-2d83d9c76edb/AppIcon_prod-0-0-1x_U007epad-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1511896208",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "vst",
+   "name": "ВСТ Банк",
+   "app": "VST bank",
+   "cat": null,
+   "bonus": null,
+   "bonusText": "Скоро",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови VST bank",
+    "Зареєструйся і пройди верифікацію",
+    "Умови бонусу уточнюються"
+   ],
+   "note": "Умови реферальної програми ще уточнюються.",
+   "src": "",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/40/a8/6640a8f7-1fd9-00c8-10a5-08e0c1fc6fd0/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1564426981",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "abank",
+   "name": "А-Банк",
+   "app": "àbank24",
+   "cat": "reg",
+   "bonus": 50,
+   "bonusText": "50 грн",
+   "inviter": "50 грн",
+   "steps": [
+    "Перейди за моїм посиланням-запрошенням",
+    "Встанови àbank24 і зареєструйся",
+    "Оформи картку через запрошення",
+    "50 грн нараховуються після оформлення картки"
+   ],
+   "note": "Умови з відкритих джерел, ще перевіряємо.",
+   "src": "https://finance.ua/ua/goodtoknow/referalni-prohramy-vid-ukrainskykh-bankiv-u-2025-rotsi",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/96/21/8b/96218b14-76a4-2e51-584f-108f6ca84024/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1261267716",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "izibank",
+   "name": "izibank",
+   "app": "izibank",
+   "cat": "reg",
+   "bonus": 50,
+   "bonusText": "50–150 грн",
+   "inviter": "50–150 грн",
+   "steps": [
+    "Встанови izibank саме за моїм посиланням (не з App Store напряму)",
+    "Зареєструйся і пройди верифікацію",
+    "Активуй картку",
+    "50 грн за картку без ліміту, 150 грн за кредитну"
+   ],
+   "note": "Якщо встановити з App Store, а потім перейти за посиланням, бонус може не нарахуватись.",
+   "src": "https://kosht.media/yak-otrymaty-bonus-za-zaproshennia-druha-v-izibank/",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/af/43/76af4385-5875-e311-c0d9-35f502758efd/AppIconFortuneWheel-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1539286439",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  },
+  {
+   "id": "inzhur",
+   "name": "Inzhur (Інжур)",
+   "app": "Inzhur",
+   "cat": null,
+   "bonus": null,
+   "bonusText": "Скоро",
+   "inviter": null,
+   "steps": [
+    "Перейди за моїм посиланням і встанови Inzhur",
+    "Зареєструйся і пройди верифікацію",
+    "Умови бонусу уточнюються"
+   ],
+   "note": "Це не банк, а застосунок для інвестицій у нерухомість. Умови ще уточнюються.",
+   "src": "",
+   "checked": false,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/18/5e/64185e09-bdd9-3a2a-cbd9-8adc9ec3aa79/AppIcon-prod-0-0-1x_U007emarketing-0-11-0-85-220.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id6752851214",
+   "ref": "ВСТАВ_РЕФ_ПОСИЛАННЯ"
+  }
+ ]
+}
