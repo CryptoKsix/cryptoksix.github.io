@@ -307,6 +307,27 @@
    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c1/08/d1/c108d140-5cac-f1d2-2eba-f002b8f63431/monoAppLogo-0-0-1x_U007ephone-0-1-0-85-220.png/200x200bb.png",
    "store": "https://apps.apple.com/ua/app/id1287005205",
    "ref": "https://monobank.ua/r/AZTXAE"
+  },
+  {
+   "id": "sense",
+   "name": "Sense Bank",
+   "app": "Sense SuperApp",
+   "cat": "reg",
+   "bonus": 100,
+   "bonusText": "100 грн",
+   "sub": "бонусами Cash'u",
+   "inviter": null,
+   "steps": [
+    "Встанови Sense SuperApp за моїм посиланням",
+    "Зареєструйся і оформи картку Sense (можна з кредитним лімітом до 50 000 грн)",
+    "Отримай 100 бонусів Cash'u"
+   ],
+   "note": "",
+   "src": "",
+   "checked": true,
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a1/e5/64/a1e5644e-3be9-9f9e-64b1-fe2666f0061d/AppIcon-0-1x_U007ephone-0-1-0-85-220-0.png/200x200bb.png",
+   "store": "https://apps.apple.com/ua/app/id1494135206",
+   "ref": "https://app.sensebank.ua/gxhue"
   }
  ]
 }
