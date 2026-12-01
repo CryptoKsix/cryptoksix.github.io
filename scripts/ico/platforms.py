@@ -37,6 +37,9 @@ EXCL_RX = re.compile(r"launchpool|poolx|candy ?bomb|airdrop|x-?perp|perpetual|fu
                      r"voucher|red packet|lucky draw|deposit (?:and|&) trade|share your|\bmexc\b|prediction|orbit|outcomes", re.I)
 RESULT_RX = re.compile(r"allocation results?|final allocation|results? (?:of|for) (?:the )?.{0,40}(?:IPO|sale|subscription)|"
                        r"allocation (?:rate|ratio)|distribut(?:ed|ion) (?:of|has)", re.I)
+# огляди й підсумки («look back at past IPOs», «recap») — не окремий продаж
+RECAP_RX = re.compile(r"look back|recap|past IPOs|how far they rose|in review|weekly|digest|підсумк|огляд", re.I)
+GENERIC = {"past", "the", "new", "our", "this", "next", "upcoming", "ipo", "ipos", "all", "top", "last", "more", "join"}
 WINDOW_KW = re.compile(r"subscri|commit|sale|purchase|reserv|order|appl(?:y|ication)|deposit|registration|participat|window|period|round", re.I)
 
 
@@ -122,6 +125,8 @@ def make_item(platform, sale_name, title, text, url, published, limits_fn, acces
     is_result = bool(RESULT_RX.search(title))
     if is_result and not end:
         end = published
+    if RECAP_RX.search(title + " " + (text or "")[:300]) and not is_result:
+        return None
     st = status_of(start, end, published)
     if not st:
         return None
@@ -129,6 +134,9 @@ def make_item(platform, sale_name, title, text, url, published, limits_fn, acces
     kind = kind_fn(title + " " + sale_name)
     price, price_usd = price_of(full)
     lo, hi = limits_fn(full)
+    nm = name_of(title, tk)
+    if not nm or nm.lower() in GENERIC or len(nm) < 2:
+        return None
     return {
         "id": re.sub(r"\W+", "-", f"{platform}-{tk or name_of(title, tk)}").lower().strip("-"),
         "name": name_of(title, tk), "ticker": (tk[1:] if tk and kind == "IPO" and re.match(r"r[A-Z]", tk) else tk),
