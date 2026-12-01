@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -18,35 +18,35 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-01T03:46:55Z",
+   "tried": "2026-12-01T04:47:01Z",
    "ok": true,
    "method": "syndication",
    "posts": 18,
-   "at": "2026-12-01T03:46:56Z",
+   "at": "2026-12-01T04:47:02Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-01T03:47:03Z",
+   "tried": "2026-12-01T04:47:08Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
-   "at": "2026-12-01T03:47:03Z",
+   "at": "2026-12-01T04:47:08Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-01T03:47:09Z",
+   "tried": "2026-12-01T04:47:15Z",
    "ok": true,
    "errors": [],
    "method": "syndication",
    "posts": 19,
-   "at": "2026-12-01T03:47:09Z"
+   "at": "2026-12-01T04:47:16Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-01T03:47:16Z",
+   "tried": "2026-12-01T04:47:22Z",
    "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-01T03:47:16Z",
+   "at": "2026-12-01T04:47:22Z",
    "errors": []
   },
   "kucoincom": {
