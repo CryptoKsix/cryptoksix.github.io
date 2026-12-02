@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T14:32:22Z",
+ "generated": "2026-12-02T15:02:23Z",
  "coins": [
   "USDT",
   "USDC",
@@ -23,7 +23,7 @@
   },
   "KuCoin": {
    "ok": true,
-   "count": 27
+   "count": 34
   }
  },
  "offers": [
@@ -56,11 +56,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.6,
+   "apr": 10.66,
    "days": 0,
    "kind": "flex",
-   "base": 2.6,
-   "note": "10.60% до 200 USDT, далі 2.60%",
+   "base": 2.66,
+   "note": "10.66% до 200 USDT, далі 2.66%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -613,6 +613,19 @@
    "url": "https://www.kucoin.com/uk/earn"
   },
   {
+   "exchange": "KuCoin",
+   "coin": "SOL",
+   "apr": 100.0,
+   "days": 3,
+   "kind": "locked",
+   "base": null,
+   "note": "Лише для нових користувачів, сума обмежена",
+   "newbie": true,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
    "exchange": "OKX",
    "coin": "SOL",
    "apr": 5.41,
@@ -626,6 +639,32 @@
    "url": "https://www.okx.com/uk/earn/simple-earn"
   },
   {
+   "exchange": "KuCoin",
+   "coin": "SOL",
+   "apr": 4.5,
+   "days": 90,
+   "kind": "locked",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "SOL",
+   "apr": 4.2,
+   "days": 60,
+   "kind": "locked",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
    "exchange": "OKX",
    "coin": "SOL",
    "apr": 4.0,
@@ -637,6 +676,32 @@
    "min": null,
    "cap": null,
    "url": "https://www.okx.com/uk/earn/simple-earn"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "SOL",
+   "apr": 4.0,
+   "days": 0,
+   "kind": "staking",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "SOL",
+   "apr": 4.0,
+   "days": 30,
+   "kind": "locked",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
   },
   {
    "exchange": "Binance",
@@ -715,6 +780,32 @@
    "min": null,
    "cap": 2000.0,
    "url": "https://www.bitget.com/uk/earning/savings"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "SOL",
+   "apr": 2.0,
+   "days": 14,
+   "kind": "locked",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
+  },
+  {
+   "exchange": "KuCoin",
+   "coin": "SOL",
+   "apr": 0.8,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": null,
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.kucoin.com/uk/earn"
   },
   {
    "exchange": "OKX",

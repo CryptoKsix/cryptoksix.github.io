@@ -54,15 +54,15 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-02T14:01:06Z",
+   "tried": "2026-12-02T15:01:09Z",
    "ok": true,
    "method": "fxtwitter",
-   "posts": 18,
-   "at": "2026-12-02T14:01:08Z",
+   "posts": 19,
+   "at": "2026-12-02T15:01:10Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-12-02T14:01:58Z",
+   "tried": "2026-12-02T15:02:00Z",
    "ok": true,
    "errors": [
     "fxtwitter: HTTP Error 404: Not Found",
@@ -74,7 +74,7 @@
    "at": "2026-12-02T12:01:48Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-02T14:02:08Z",
+   "tried": "2026-12-02T15:02:07Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 20,
@@ -86,13 +86,13 @@
    ]
   },
   "WhiteBit": {
-   "tried": "2026-12-02T14:02:16Z",
+   "tried": "2026-12-02T15:02:15Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
    "at": "2026-12-02T11:02:01Z",
    "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
+    "fxtwitter: HTTP Error 404: Not Found",
     "nitter:nitter.tiekoetter.com: порожня стрічка",
     "nitter:xcancel.com: HTTP Error 451: "
    ]
