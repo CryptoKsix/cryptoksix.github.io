@@ -1,53 +1,53 @@
 {
- "generated": "2026-12-01T23:29:55Z",
+ "generated": "2026-12-01T23:59:55Z",
  "count": 99,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 39,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 64,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 41,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 40,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
    "count": 20,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 8,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
    "count": 10,
-   "checked": "2026-12-01T23:29:55Z",
+   "checked": "2026-12-01T23:59:55Z",
    "link": "https://whitebit.com/promotions"
   }
  },
@@ -850,7 +850,7 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Потрібна верифікація (KYC).",
    "excerpt": "BGSOL pool airdrop per user = user's effective locked BGSOL ÷ total effective locked BGSOL of all eligible participants × corresponding pool airdrop.",
    "prize": "23 000 RAY",
-   "prize_usd": 30493.4,
+   "prize_usd": 30491.1,
    "prize_usd_fmt": "$30 490",
    "start": "2026-12-01T12:00:00Z",
    "deadline": "2026-12-06T13:00:00Z",
@@ -1170,7 +1170,7 @@
    "image": "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20261110/07c85f00-a06c-4339-8ed5-52bb79254bf0.png",
    "first_seen": "2026-11-30T15:59:12Z",
    "work": "core",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "binance-act-trading-competition-dual-investment-vip-exclusive-campaign",
@@ -1210,7 +1210,7 @@
    "image": "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20261110/1c8b91d6-61dc-4cd5-a26c-cfdfca4a85c8.png",
    "first_seen": "2026-11-30T15:59:12Z",
    "work": "hide",
-   "status": "active"
+   "status": "ending"
   },
   {
    "id": "binance-720dd77bcb9c41acafc8cc1c15505b5d",
@@ -1273,7 +1273,7 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
    "excerpt": "Products and services referred to here may not be available in your region. The information on this page may be outdated. Corresponding product terms apply for the usage of each product or service. This promotion is…",
    "prize": "120 млн WLFI",
-   "prize_usd": 1704000.0,
+   "prize_usd": 1716000.0,
    "prize_usd_fmt": "$1.7 млн",
    "start": null,
    "deadline": null,
@@ -1792,8 +1792,8 @@
    "summary": "Пройди квіз або прості завдання й отримай нагороду.",
    "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Trust in Binance AI”. Read selected articles to learn more about this topic and participate in this week’s WOTD to grab…",
    "prize": "14 BNB",
-   "prize_usd": 7920.78,
-   "prize_usd_fmt": "$7 920",
+   "prize_usd": 7933.66,
+   "prize_usd_fmt": "$7 930",
    "start": "2026-11-30T00:00:00Z",
    "deadline": "2026-12-06T23:59:00Z",
    "published": "2026-11-30T02:00:05Z",
@@ -2239,7 +2239,7 @@
    "summary": "Акція біржі: деталі й умови за посиланням.",
    "excerpt": "1-ший промоперіод торгового змагання: до 04.12.2026 15:00 (за Києвом)",
    "prize": "417 CT",
-   "prize_usd": 56.09,
+   "prize_usd": 56.25,
    "prize_usd_fmt": "$56",
    "start": null,
    "deadline": null,
@@ -2373,8 +2373,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate GAIB (GAIB) being listed on KuCoin, we will be launching a campaign to give away a 2,600,000 GAIB prize pool to qualified KuCoin users!",
    "prize": "2.6 млн GAIB",
-   "prize_usd": 36264.8,
-   "prize_usd_fmt": "$36 260",
+   "prize_usd": 36288.2,
+   "prize_usd_fmt": "$36 290",
    "start": "2026-11-27T12:00:00Z",
    "deadline": "2026-12-14T08:00:00Z",
    "published": "2026-11-27T08:50:00Z",
@@ -2780,8 +2780,8 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 400 BNB in token vouchers!",
    "prize": "400 BNB",
-   "prize_usd": 226308.0,
-   "prize_usd_fmt": "$226 тис.",
+   "prize_usd": 226676.0,
+   "prize_usd_fmt": "$227 тис.",
    "start": "2026-11-26T10:00:00Z",
    "deadline": "2026-12-03T10:00:00Z",
    "published": "2026-11-26T08:00:12Z",
@@ -2866,8 +2866,8 @@
    "summary": "Акція біржі: деталі й умови за посиланням. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is excited to launch Phase 3 of the bStocks Recurring Transactions Campaign, giving eligible users more opportunities to explore bStocks through scheduled, automated purchases.",
    "prize": "50 SPCXB",
-   "prize_usd": 6836.5,
-   "prize_usd_fmt": "$6 840",
+   "prize_usd": 6829.5,
+   "prize_usd_fmt": "$6 830",
    "start": "2026-11-26T00:00:00Z",
    "deadline": "2026-12-23T23:59:00Z",
    "published": "2026-11-26T04:00:08Z",
@@ -2913,8 +2913,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate VerityAI (VERITY) being listed on KuCoin, we will be launching a campaign to give away a 92,000 VERITY prize pool to qualified KuCoin users!",
    "prize": "92 000 VERITY",
-   "prize_usd": 139628.4,
-   "prize_usd_fmt": "$140 тис.",
+   "prize_usd": 140741.6,
+   "prize_usd_fmt": "$141 тис.",
    "start": "2026-11-26T08:00:00Z",
    "deadline": "2026-12-10T08:00:00Z",
    "published": "2026-11-26T03:35:00Z",
@@ -3164,7 +3164,7 @@
    "via": "telegram",
    "community": false,
    "activity_slug": null,
-   "image": "https://cdn5.telesco.pe/file/ZSlycZrdr-FfhS_T5yl44vJrkC5R_JxC4hEbu5O9Mvv1klZfOpBbAPyk6k4Nu41EAbWxm2u9kTLPJxb_BU2cm_CS1j0UHbI_96xUEBsq7ZaKQR1Z19OQPSYlzLT4HDwRCwhpLEKhli_EFFhj0CANOopVHpyUZQAMe3oefOi6FWxfCAjCQaVLxmkjj8OVsJEaAh8A4jQs5K9MlDnpVd-tYh15MJ-yBqqMPDPkfrooWdjfwIClaXYVJr0XdozUNyW8vQFt_YPI3dZhRH3V3ZDyXAPz3lGdYp3WH9BR_B9ENxAU_tN7RyA2yCNr7tPVniYb26eOnIsMLkF2j3gea-RHCg.jpg",
+   "image": "https://cdn5.telesco.pe/file/W4ePziaYYgJ1HX1qnlrb1oYpyEvbTuZ2nI4QydsGxZkxKk7r2fQ9GfMPdzDnJCfUvPdurmm9TBmaX_RYI4OEV-3Rh0dlZOHAUhPSvUEaQz4KoIPUEawHVSILf5ixVQv6y6JAujEd16t5xO2IC4TbphSvegWSHj-ZtAHbBIfmQw07HIe_JNbs9adCvYXgj-26J7xVXClfg5pU7tSv7Gzep2LvS-nkEO2FybbnUNVabIyZEzgg7_EOP8PgZvbO2h8eDnCegEtusekYq6oqDJ41FSuyfFeNQUnR7RN2nIuqG4U81C0JDJoIHVFo-rJms8EitwO-yXGIyJWyOZoPgSnBow.jpg",
    "first_seen": "2026-11-30T12:26:50Z",
    "work": "extra",
    "status": "active"
@@ -3878,8 +3878,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate infiniFi (INFI) being listed on KuCoin, we will be launching a campaign to give away a 46,000 INFI prize pool to qualified KuCoin users!",
    "prize": "46 000 INFI",
-   "prize_usd": 2773.8,
-   "prize_usd_fmt": "$2 770",
+   "prize_usd": 2727.8,
+   "prize_usd_fmt": "$2 730",
    "start": "2026-11-17T15:30:00Z",
    "deadline": "2026-12-03T08:00:00Z",
    "published": "2026-11-17T13:34:00Z",
