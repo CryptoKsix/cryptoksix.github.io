@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T04:01:37Z",
+ "generated": "2026-12-02T04:31:46Z",
  "coins": [
   "USDT",
   "USDC",
@@ -719,7 +719,7 @@
   {
    "exchange": "Bitget",
    "coin": "BNB",
-   "apr": 1.16,
+   "apr": 3.46,
    "days": 0,
    "kind": "flex",
    "base": null,
