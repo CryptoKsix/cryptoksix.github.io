@@ -1,53 +1,53 @@
 {
- "generated": "2026-12-02T08:30:31Z",
+ "generated": "2026-12-02T09:00:34Z",
  "count": 101,
  "sources": {
   "Binance": {
    "ok": true,
    "count": 39,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://www.binance.com/en/support/announcement/list/93"
   },
   "OKX": {
    "ok": true,
    "count": 64,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://www.okx.com/help/section/announcements-latest-events"
   },
   "Bybit": {
    "ok": true,
    "count": 43,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://announcements.bybit.com/en/?category=latest_activities"
   },
   "Bitget": {
    "ok": true,
    "count": 40,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://www.bitget.com/support/sections/4413154768537"
   },
   "KuCoin": {
    "ok": true,
    "count": 19,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://www.kucoin.com/announcement/activities"
   },
   "Gate": {
    "ok": true,
    "count": 1,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://www.gate.com/announcements/activity"
   },
   "BingX": {
    "ok": true,
    "count": 8,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://bingx.com/en/support/notice-center/"
   },
   "WhiteBIT": {
    "ok": true,
    "count": 10,
-   "checked": "2026-12-02T08:30:31Z",
+   "checked": "2026-12-02T09:00:34Z",
    "link": "https://whitebit.com/promotions"
   }
  },
@@ -222,6 +222,67 @@
    "first_seen": "2026-12-02T01:30:05Z",
    "work": "core",
    "status": "active"
+  },
+  {
+   "id": "bitget-12560603902072",
+   "exchange": "Bitget",
+   "title": "Onchain trending coin trading challenge round 1—trade to share 10,000 USDT",
+   "type": "competition",
+   "type_uk": "Торговий турнір",
+   "free": false,
+   "min_cost": {
+    "usd": 10000.0,
+    "by": "volume"
+   },
+   "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
+   "excerpt": "The Bitget Onchain trending coin trading challenge is now live! Trade designated coins during the promotion to get guaranteed and leaderboard rewards.",
+   "prize": "10 000 USDT",
+   "prize_usd": 10000.0,
+   "prize_usd_fmt": null,
+   "start": "2026-12-02T09:00:00Z",
+   "deadline": "2026-12-04T16:00:00Z",
+   "published": "2026-12-02T00:00:00Z",
+   "url": "https://www.bitget.com/support/articles/12560603902072",
+   "geo": {
+    "ua": "likely",
+    "only": [],
+    "excluded": [],
+    "note": "Гео-обмежень в умовах не знайдено.",
+    "generic": false,
+    "quote": ""
+   },
+   "ua_channel": false,
+   "apr": {
+    "min": 8.0,
+    "max": 8.0,
+    "kind": "APR",
+    "why": [
+     "залежить від суми внеску: підвищений відсоток діє лише на певну суму",
+     "підвищений відсоток для нових користувачів"
+    ],
+    "lines": [],
+    "label": "8% APR"
+   },
+   "payout": "2026-12-14T16:00:00Z",
+   "payout_approx": true,
+   "winners": null,
+   "winners_count": {
+    "n": null,
+    "single": false,
+    "share": true
+   },
+   "per_user": {
+    "lo": null,
+    "hi": null,
+    "cap": 10000.0
+   },
+   "via": "official",
+   "community": false,
+   "activity_slug": null,
+   "image": null,
+   "first_seen": "2026-12-02T09:00:34Z",
+   "work": "core",
+   "status": "ending"
   },
   {
    "id": "bybit-tgc-bybitukrainiannews-6182",
@@ -1024,8 +1085,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Потрібна верифікація (KYC).",
    "excerpt": "BGSOL pool airdrop per user = user's effective locked BGSOL ÷ total effective locked BGSOL of all eligible participants × corresponding pool airdrop.",
    "prize": "23 000 RAY",
-   "prize_usd": 32052.8,
-   "prize_usd_fmt": "$32 050",
+   "prize_usd": 31323.7,
+   "prize_usd_fmt": "$31 320",
    "start": "2026-12-01T12:00:00Z",
    "deadline": "2026-12-06T13:00:00Z",
    "published": "2026-12-01T05:00:00Z",
@@ -1407,7 +1468,7 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі.",
    "excerpt": "Products and services referred to here may not be available in your region. The information on this page may be outdated. Corresponding product terms apply for the usage of each product or service. This promotion is…",
    "prize": "120 млн WLFI",
-   "prize_usd": 1692000.0,
+   "prize_usd": 1668000.0,
    "prize_usd_fmt": "$1.7 млн",
    "start": null,
    "deadline": null,
@@ -1926,8 +1987,8 @@
    "summary": "Пройди квіз або прості завдання й отримай нагороду.",
    "excerpt": "Binance is pleased to launch a new Word of the Day (WOTD) game! The theme of this week’s WOTD is “Trust in Binance AI”. Read selected articles to learn more about this topic and participate in this week’s WOTD to grab…",
    "prize": "14 BNB",
-   "prize_usd": 7984.62,
-   "prize_usd_fmt": "$7 980",
+   "prize_usd": 7943.88,
+   "prize_usd_fmt": "$7 940",
    "start": "2026-11-30T00:00:00Z",
    "deadline": "2026-12-06T23:59:00Z",
    "published": "2026-11-30T02:00:05Z",
@@ -2373,8 +2434,8 @@
    "summary": "Акція біржі: деталі й умови за посиланням.",
    "excerpt": "1-ший промоперіод торгового змагання: до 04.12.2026 15:00 (за Києвом)",
    "prize": "417 CT",
-   "prize_usd": 63.05,
-   "prize_usd_fmt": "$63",
+   "prize_usd": 61.22,
+   "prize_usd_fmt": "$61",
    "start": null,
    "deadline": null,
    "published": "2026-11-27T13:18:56Z",
@@ -2507,8 +2568,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate GAIB (GAIB) being listed on KuCoin, we will be launching a campaign to give away a 2,600,000 GAIB prize pool to qualified KuCoin users!",
    "prize": "2.6 млн GAIB",
-   "prize_usd": 36121.8,
-   "prize_usd_fmt": "$36 120",
+   "prize_usd": 36145.2,
+   "prize_usd_fmt": "$36 150",
    "start": "2026-11-27T12:00:00Z",
    "deadline": "2026-12-14T08:00:00Z",
    "published": "2026-11-27T08:50:00Z",
@@ -2596,8 +2657,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate Kinetiq (KNTQ) being listed on KuCoin, we will be launching a campaign to give away a 328,400 KNTQ prize pool to qualified KuCoin users!",
    "prize": "328 400 KNTQ",
-   "prize_usd": 79538.48,
-   "prize_usd_fmt": "$79 540",
+   "prize_usd": 79013.04,
+   "prize_usd_fmt": "$79 010",
    "start": "2026-11-27T09:00:00Z",
    "deadline": "2026-12-15T08:00:00Z",
    "published": "2026-11-27T07:36:00Z",
@@ -2914,8 +2975,8 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 400 BNB in token vouchers!",
    "prize": "400 BNB",
-   "prize_usd": 228132.0,
-   "prize_usd_fmt": "$228 тис.",
+   "prize_usd": 226968.0,
+   "prize_usd_fmt": "$227 тис.",
    "start": "2026-11-26T10:00:00Z",
    "deadline": "2026-12-03T10:00:00Z",
    "published": "2026-11-26T08:00:12Z",
@@ -3000,8 +3061,8 @@
    "summary": "Акція біржі: деталі й умови за посиланням. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is excited to launch Phase 3 of the bStocks Recurring Transactions Campaign, giving eligible users more opportunities to explore bStocks through scheduled, automated purchases.",
    "prize": "50 SPCXB",
-   "prize_usd": 6781.0,
-   "prize_usd_fmt": "$6 780",
+   "prize_usd": 6755.5,
+   "prize_usd_fmt": "$6 760",
    "start": "2026-11-26T00:00:00Z",
    "deadline": "2026-12-23T23:59:00Z",
    "published": "2026-11-26T04:00:08Z",
@@ -3047,8 +3108,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate VerityAI (VERITY) being listed on KuCoin, we will be launching a campaign to give away a 92,000 VERITY prize pool to qualified KuCoin users!",
    "prize": "92 000 VERITY",
-   "prize_usd": 125212.0,
-   "prize_usd_fmt": "$125 тис.",
+   "prize_usd": 122672.8,
+   "prize_usd_fmt": "$123 тис.",
    "start": "2026-11-26T08:00:00Z",
    "deadline": "2026-12-10T08:00:00Z",
    "published": "2026-11-26T03:35:00Z",
@@ -3232,8 +3293,8 @@
    "summary": "Торгуй у межах акції й піднімайся в лідерборді: нагороди отримують найкращі за обсягом або прибутком. Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "Binance is thrilled to launch a Spot Trading Tournament where eligible users will have a chance to share a total prize pool of 5,000,000 NIGHT (Midnight) in token vouchers!",
    "prize": "5 млн NIGHT",
-   "prize_usd": 249000.0,
-   "prize_usd_fmt": "$249 тис.",
+   "prize_usd": 247300.0,
+   "prize_usd_fmt": "$247 тис.",
    "start": "2026-11-25T10:00:00Z",
    "deadline": "2026-12-02T10:00:00Z",
    "published": "2026-11-25T09:00:19Z",
@@ -3972,8 +4033,8 @@
    "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
    "excerpt": "To celebrate infiniFi (INFI) being listed on KuCoin, we will be launching a campaign to give away a 46,000 INFI prize pool to qualified KuCoin users!",
    "prize": "46 000 INFI",
-   "prize_usd": 2534.6,
-   "prize_usd_fmt": "$2 530",
+   "prize_usd": 2493.2,
+   "prize_usd_fmt": "$2 490",
    "start": "2026-11-17T15:30:00Z",
    "deadline": "2026-12-03T08:00:00Z",
    "published": "2026-11-17T13:34:00Z",
@@ -4631,57 +4692,6 @@
    "image": null,
    "first_seen": "2026-11-30T12:23:59Z",
    "work": "hide",
-   "status": "active"
-  },
-  {
-   "id": "bitget-12560603902015",
-   "exchange": "Bitget",
-   "title": "SpaceX launches on Bitget PoolX: Stake U.S. stocks to earn a share of a 30,000 USDT airdrop",
-   "type": "airdrop",
-   "type_uk": "Аірдроп / клейм",
-   "free": false,
-   "min_cost": {
-    "usd": 25000.0,
-    "by": "volume"
-   },
-   "summary": "Виконай умови (торгівля, стейк чи реєстрація) і забери свою частку роздачі. Є окремі нагороди для нових користувачів. Потрібна верифікація (KYC). Не забудь натиснути «Join / Register» на сторінці акції.",
-   "excerpt": "Bitget Stock+ PoolX is now available for a limited time! During the promotion, eligible new users who stake designated U.S. stock rTokens will have a chance to share a total of 30,000 USDT in rewards!",
-   "prize": "30 000 USDT",
-   "prize_usd": 30000.0,
-   "prize_usd_fmt": null,
-   "start": "2026-12-01T11:00:00Z",
-   "deadline": "2026-12-15T11:00:00Z",
-   "published": "2026-11-01T00:00:00Z",
-   "url": "https://www.bitget.com/support/articles/12560603902015",
-   "geo": {
-    "ua": "likely",
-    "only": [],
-    "excluded": [],
-    "note": "Гео-обмежень в умовах не знайдено.",
-    "generic": false,
-    "quote": ""
-   },
-   "ua_channel": false,
-   "apr": null,
-   "payout": null,
-   "payout_approx": false,
-   "winners": null,
-   "winners_count": {
-    "n": null,
-    "single": false,
-    "share": true
-   },
-   "per_user": {
-    "lo": null,
-    "hi": null,
-    "cap": 10000.0
-   },
-   "via": "official",
-   "community": false,
-   "activity_slug": null,
-   "image": null,
-   "first_seen": "2026-11-30T16:00:53Z",
-   "work": "core",
    "status": "active"
   },
   {
