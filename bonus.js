@@ -13,9 +13,9 @@
   const icon = (b, cls = "bn-ic") => `<img class="${cls}" src="${esc(b.icon)}" alt="${esc(b.name)}" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;${cls} txt&quot;>${esc(b.name[0])}</span>'">`;
   const card = b => {
     const cat = CATS[b.cat];
-    return `<article class="bn">
+    return `<article class="bn">${b.age ? `<span class="bn-age${b.age < 18 ? " young" : ""}" title="Можна з ${b.age} років">${b.age}+</span>` : ""}
       <div class="bn-top">${icon(b)}<div class="bn-name"><b>${esc(b.name)}</b><small>${esc(b.app)}</small></div></div>
-      <div class="bn-sum${b.bonus ? "" : " na"}"><span>${esc(b.bonusText)}</span><small>${esc(b.sub || (b.bonus ? "тобі на картку" : "умови уточнюються"))}</small>${b.age ? `<span class="bn-age${b.age < 18 ? " young" : ""}" title="Можна з ${b.age} років">${b.age}+</span>` : ""}</div>
+      <div class="bn-sum${b.bonus ? "" : " na"}"><span>${esc(b.bonusText)}</span><small>${esc(b.sub || (b.bonus ? "тобі на картку" : "умови уточнюються"))}</small></div>
       ${cat ? `<span class="bn-cat" style="--t:${cat.c}">${esc(cat.s)}</span>` : `<span class="bn-cat" style="--t:var(--mute)">Скоро</span>`}
       <div class="bn-go"><button class="pill ghost bn-q" type="button" data-id="${esc(b.id)}">Деталі реєстрації</button><a class="pill" href="${esc(link(b))}" target="_blank" rel="noopener">Забрати</a></div>
     </article>`;
