@@ -18,28 +18,28 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-02T18:18:01Z",
+   "tried": "2026-12-02T19:18:25Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
-   "at": "2026-12-02T18:18:07Z",
+   "at": "2026-12-02T19:18:27Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-02T18:18:13Z",
+   "tried": "2026-12-02T19:18:33Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 13,
-   "at": "2026-12-02T18:18:14Z",
+   "at": "2026-12-02T19:18:35Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-02T18:18:22Z",
+   "tried": "2026-12-02T19:18:43Z",
    "ok": true,
    "errors": [],
    "method": "fxtwitter",
    "posts": 11,
-   "at": "2026-12-02T18:18:26Z"
+   "at": "2026-12-02T19:18:45Z"
   },
   "bitgetglobal": {
    "tried": "2026-12-02T18:18:33Z",
@@ -94,11 +94,12 @@
    ]
   }
  },
- "deep_checked": "2026-12-02T07:00:44Z",
+ "deep_checked": "2026-12-02T19:18:21Z",
  "methods": {
   "fxtwitter": {
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "posts": 20,
+   "ms": 1360
   },
   "syndication": {
    "ok": false,
