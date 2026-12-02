@@ -46,3 +46,8 @@
 .bn-tips{margin-top:24px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);max-width:860px}
 .bn-tips h3{font:700 20px Manrope,sans-serif;margin:0 0 10px}
 .bn-tips ol{margin:0;padding-left:22px;display:grid;gap:8px;font-weight:600;font-size:15px;color:#e6e9ef}
+.bn-age{flex:none;font:800 11.5px/1 Unbounded,sans-serif;padding:4px 6px;border-radius:7px;border:1.5px solid rgba(255,255,255,.35);color:#e6e9ef}
+.bn-age.young{border-color:var(--grn);color:var(--grn)}
+.bn-sum{position:relative}.bn-sum .bn-age{position:absolute;right:8px;bottom:8px}.bn-sum small{padding-right:40px}
+.bn-sum span.bn-age{font:800 10.5px/1 Unbounded,sans-serif;color:#e6e9ef;padding:3px 5px;bottom:7px;white-space:nowrap}
+.bn-sum span.bn-age.young{color:var(--grn)}
