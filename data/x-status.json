@@ -66,27 +66,27 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-02T06:00:34Z",
+   "tried": "2026-12-02T07:00:56Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 18,
-   "at": "2026-12-02T05:00:26Z",
+   "at": "2026-12-02T07:00:57Z",
+   "errors": []
+  },
+  "gate": {
+   "tried": "2026-12-02T07:01:47Z",
+   "ok": true,
    "errors": [
     "fxtwitter: HTTP Error 404: Not Found",
     "syndication: HTTP Error 429: Too Many Requests",
     "nitter:nitter.tiekoetter.com: порожня стрічка"
-   ]
-  },
-  "gate": {
-   "tried": "2026-12-02T06:01:26Z",
-   "ok": true,
-   "errors": [],
+   ],
    "method": "fxtwitter",
    "posts": 14,
    "at": "2026-12-02T06:01:28Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-02T06:01:34Z",
+   "tried": "2026-12-02T07:01:54Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 20,
@@ -110,12 +110,11 @@
    ]
   }
  },
- "deep_checked": "2026-12-01T18:59:54Z",
+ "deep_checked": "2026-12-02T07:00:44Z",
  "methods": {
   "fxtwitter": {
-   "ok": true,
-   "posts": 19,
-   "ms": 555
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
   },
   "syndication": {
    "ok": false,
