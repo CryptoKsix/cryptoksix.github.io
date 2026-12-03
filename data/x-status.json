@@ -18,39 +18,39 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-03T17:32:16Z",
+   "tried": "2026-12-03T18:32:25Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
    "at": "2026-12-03T17:32:17Z",
-   "errors": []
-  },
-  "okx": {
-   "tried": "2026-12-03T17:32:25Z",
-   "ok": true,
-   "method": "fxtwitter",
-   "posts": 12,
-   "at": "2026-12-03T14:32:14Z",
    "errors": [
     "fxtwitter: HTTP Error 404: Not Found",
     "syndication: HTTP Error 429: Too Many Requests",
     "nitter:nitter.tiekoetter.com: порожня стрічка"
    ]
   },
-  "Bybit_Official": {
-   "tried": "2026-12-03T17:32:36Z",
+  "okx": {
+   "tried": "2026-12-03T18:32:36Z",
    "ok": true,
+   "method": "fxtwitter",
+   "posts": 12,
+   "at": "2026-12-03T14:32:14Z",
    "errors": [
     "fxtwitter: HTTP Error 404: Not Found",
     "nitter:nitter.tiekoetter.com: порожня стрічка",
     "nitter:xcancel.com: HTTP Error 451: "
-   ],
+   ]
+  },
+  "Bybit_Official": {
+   "tried": "2026-12-03T18:32:46Z",
+   "ok": true,
+   "errors": [],
    "method": "fxtwitter",
-   "posts": 9,
-   "at": "2026-12-03T16:32:33Z"
+   "posts": 10,
+   "at": "2026-12-03T18:32:47Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-03T17:32:46Z",
+   "tried": "2026-12-03T18:32:54Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
