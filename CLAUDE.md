@@ -27,11 +27,11 @@
 | `#calendar` | Календар подій бірж | **працює** (`calendar.js/.css`, `data/calendar.json`) |
 | `#ico` | ICO / IDO / токенізовані IPO | **працює** (`ico.js/.css`, `data/ico.json`) |
 | `#staking` | Ставки Earn/стейкінгу | **працює** (`staking.js/.css`, `data/staking.json`) |
-| `#guides` | Гайди | заглушка |
+| `#guides` | Гайди | **працює** (`guides.js/.css`, `data/guides.json`: картки софту, поле `video` = YouTube-інструкція) |
 
 - `navy.html` це та сама сторінка в темно-синій темі (перемикач «Чорний / Темно-синій» внизу праворуч). **Будь-яку зміну в `index.html` повторюй у `navy.html`.** Відрізняються лише кольори в `:root`, `<title>`, `robots noindex`.
 - Після зміни CSS/JS онови `?v=YYYYMMDDHHMM` у підключенні в обох HTML (кеш браузера).
-- `pulse.js`: кружечок у шапці, коли біржі востаннє перевірялись (`data/status.json`). `visits.js`: лічильник відвідувань (сервіс Abacus).
+- `pulse.js`: кружечок у шапці, коли біржі востаннє перевірялись (`data/status.json`). `visits.js`: два лічильники внизу ліворуч на головній, «сьогодні» (ключ `day-YYYY-MM-DD` за Києвом) і «всього» (ключ `visits`), сервіс Abacus; числа коротко: 999, 1К, 1,1К, 10К.
 - Кольори: `--bg:#07080c` (navy: `#060b2e`), `--red:#ff2b22`, `--blue:#38d6ff`, `--yel:#ffd630`, `--grn:#d4ff2a`, кнопки `--cta` жовті (navy: червоні). Логотип: `logo.png`.
 
 ## Структура

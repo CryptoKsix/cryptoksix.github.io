@@ -25,7 +25,7 @@
   .ph .sub{font-size:15px}
   body{height:auto;min-height:100%}
   .themesw{position:static!important;align-self:center;margin:6px auto 18px}
-  .visits{position:static;align-self:center;margin:14px auto 0;width:max-content}
+  .visits-box{position:static;align-items:center;margin:14px auto 0;width:max-content}
   .ev{grid-template-columns:minmax(0,1fr)!important;gap:8px}
   .ev-time{display:flex;align-items:baseline;gap:8px;font-size:15px}
   .ev-time small{margin-top:0}
