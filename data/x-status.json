@@ -62,35 +62,39 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-03T17:02:23Z",
+   "tried": "2026-12-03T18:02:29Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 16,
-   "at": "2026-12-03T17:02:26Z",
+   "at": "2026-12-03T18:02:31Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-12-03T17:03:16Z",
+   "tried": "2026-12-03T18:03:21Z",
    "ok": true,
    "errors": [],
    "method": "fxtwitter",
    "posts": 13,
-   "at": "2026-12-03T17:03:21Z"
+   "at": "2026-12-03T18:03:24Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-03T17:03:27Z",
+   "tried": "2026-12-03T18:03:31Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
    "at": "2026-12-03T17:03:31Z",
-   "errors": []
+   "errors": [
+    "fxtwitter: HTTP Error 404: Not Found",
+    "syndication: HTTP Error 429: Too Many Requests",
+    "nitter:nitter.tiekoetter.com: порожня стрічка"
+   ]
   },
   "WhiteBit": {
-   "tried": "2026-12-03T17:03:36Z",
+   "tried": "2026-12-03T18:03:43Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-12-03T17:03:43Z",
+   "at": "2026-12-03T18:03:45Z",
    "errors": []
   }
  },
