@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T07:50:25Z",
+ "generated": "2026-12-03T08:20:20Z",
  "coins": [
   "USDT",
   "USDC",
@@ -23,7 +23,7 @@
   },
   "KuCoin": {
    "ok": true,
-   "count": 28
+   "count": 27
   }
  },
  "offers": [
@@ -56,11 +56,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.75,
+   "apr": 10.58,
    "days": 0,
    "kind": "flex",
-   "base": 2.75,
-   "note": "10.75% до 200 USDT, далі 2.75%",
+   "base": 2.58,
+   "note": "10.58% до 200 USDT, далі 2.58%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -406,19 +406,6 @@
   },
   {
    "exchange": "KuCoin",
-   "coin": "BTC",
-   "apr": 0.01,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": null,
-   "newbie": false,
-   "min": null,
-   "cap": null,
-   "url": "https://www.kucoin.com/uk/earn"
-  },
-  {
-   "exchange": "KuCoin",
    "coin": "ETH",
    "apr": 100.0,
    "days": 3,
@@ -719,7 +706,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 2.24,
+   "apr": 2.23,
    "days": 0,
    "kind": "flex",
    "base": null,
