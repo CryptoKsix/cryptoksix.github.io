@@ -18,15 +18,15 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-03T06:18:52Z",
+   "tried": "2026-12-03T07:19:16Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
-   "at": "2026-12-03T06:18:52Z",
+   "at": "2026-12-03T07:19:18Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-03T06:18:59Z",
+   "tried": "2026-12-03T07:19:25Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 13,
@@ -38,16 +38,12 @@
    ]
   },
   "Bybit_Official": {
-   "tried": "2026-12-03T06:19:09Z",
+   "tried": "2026-12-03T07:19:35Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
+   "errors": [],
    "method": "fxtwitter",
    "posts": 11,
-   "at": "2026-12-03T05:19:00Z"
+   "at": "2026-12-03T07:19:36Z"
   },
   "bitgetglobal": {
    "tried": "2026-12-03T06:19:17Z",
@@ -98,12 +94,12 @@
    ]
   }
  },
- "deep_checked": "2026-12-02T19:18:21Z",
+ "deep_checked": "2026-12-03T07:19:12Z",
  "methods": {
   "fxtwitter": {
    "ok": true,
    "posts": 20,
-   "ms": 1360
+   "ms": 1937
   },
   "syndication": {
    "ok": false,
