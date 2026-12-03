@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T06:20+00:00",
+ "generated": "2026-12-03T06:50+00:00",
  "count": 7,
  "sources": {
   "ICO Drops": {
@@ -103,9 +103,9 @@
    "sale_url": "https://support.kraken.com/articles/anthropic-ipo-access",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.32,
+   "profit_x": 1.348,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 115.0,
+   "ath": 117.5,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -164,9 +164,9 @@
    "sale_url": "https://www.uzdaily.uz/en/walt-opens-access-to-international-ipos-for-uzbek-investors/",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.32,
+   "profit_x": 1.348,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 115.0,
+   "ath": 117.5,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -227,9 +227,9 @@
    "sale_url": "https://news.bitcoin.com/exchanges/binance-wallet-500m-anthropic-ipo-xstocks-token-sale/",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.32,
+   "profit_x": 1.348,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 115.0,
+   "ath": 117.5,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -289,9 +289,9 @@
    "sale_url": "https://www.bitget.com/campaigns/anthropic-ipo",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.32,
+   "profit_x": 1.348,
    "profit_src": "на піку (ATH), з комісією",
-   "ath": 115.0,
+   "ath": 117.5,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -350,9 +350,9 @@
    "sale_url": "https://www.toobit.com/en-US/news/tokenized-anthropic-ipo-allocations-fall-short",
    "premarket": null,
    "spot": null,
-   "profit_x": 1.386,
+   "profit_x": 1.416,
    "profit_src": "на піку (ATH)",
-   "ath": 115.0,
+   "ath": 117.5,
    "ath_where": "Bitget ф'ючерс (ANT)",
    "why": "перевірено вручну"
   },
@@ -411,11 +411,11 @@
    "premarket": [
     {
      "venue": "Gate Pre-Market",
-     "price": 1.0928
+     "price": 1.0922
     },
     {
      "venue": "KuCoin Pre-Market",
-     "price": 1.0833
+     "price": 1.0902
     }
    ],
    "spot": null,
