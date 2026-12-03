@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:20:45Z",
+ "generated": "2026-12-03T12:50:41Z",
  "coins": [
   "USDT",
   "USDC",
@@ -82,11 +82,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.88,
+   "apr": 4.9,
    "days": 0,
    "kind": "flex",
-   "base": 1.88,
-   "note": "4.88% на перші 800 USDT, далі 1.88%",
+   "base": 1.9,
+   "note": "4.90% на перші 800 USDT, далі 1.90%",
    "newbie": false,
    "min": 0.01,
    "cap": 800.0,
@@ -615,6 +615,19 @@
   {
    "exchange": "OKX",
    "coin": "SOL",
+   "apr": 5.5,
+   "days": 0,
+   "kind": "flex",
+   "base": null,
+   "note": "Ставка змінюється щогодини залежно від попиту на позики",
+   "newbie": false,
+   "min": null,
+   "cap": null,
+   "url": "https://www.okx.com/uk/earn/simple-earn"
+  },
+  {
+   "exchange": "OKX",
+   "coin": "SOL",
    "apr": 5.41,
    "days": 0,
    "kind": "staking",
@@ -622,19 +635,6 @@
    "note": "Стейкінг у мережі Solana, виведення до 5 дн.",
    "newbie": false,
    "min": 0.01,
-   "cap": null,
-   "url": "https://www.okx.com/uk/earn/simple-earn"
-  },
-  {
-   "exchange": "OKX",
-   "coin": "SOL",
-   "apr": 5.1,
-   "days": 0,
-   "kind": "flex",
-   "base": null,
-   "note": "Ставка змінюється щогодини залежно від попиту на позики",
-   "newbie": false,
-   "min": null,
    "cap": null,
    "url": "https://www.okx.com/uk/earn/simple-earn"
   },
@@ -693,7 +693,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 2.3,
+   "apr": 2.28,
    "days": 0,
    "kind": "flex",
    "base": null,
