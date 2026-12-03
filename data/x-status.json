@@ -18,35 +18,35 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-03T21:29:08Z",
+   "tried": "2026-12-03T22:29:11Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 17,
-   "at": "2026-12-03T21:29:08Z",
+   "method": "syndication",
+   "posts": 18,
+   "at": "2026-12-03T22:29:11Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-03T21:29:16Z",
+   "tried": "2026-12-03T22:29:18Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 12,
-   "at": "2026-12-03T21:29:17Z",
+   "method": "syndication",
+   "posts": 17,
+   "at": "2026-12-03T22:29:19Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-03T21:29:25Z",
+   "tried": "2026-12-03T22:29:26Z",
    "ok": true,
    "errors": [],
-   "method": "fxtwitter",
-   "posts": 10,
-   "at": "2026-12-03T21:29:25Z"
+   "method": "syndication",
+   "posts": 17,
+   "at": "2026-12-03T22:29:26Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-03T21:29:32Z",
+   "tried": "2026-12-03T22:29:33Z",
    "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-03T21:29:32Z",
+   "at": "2026-12-03T22:29:33Z",
    "errors": []
   },
   "kucoincom": {
