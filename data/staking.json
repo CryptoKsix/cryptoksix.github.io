@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T16:33:36Z",
+ "generated": "2026-12-03T17:03:49Z",
  "coins": [
   "USDT",
   "USDC",
@@ -56,11 +56,11 @@
   {
    "exchange": "Bitget",
    "coin": "USDT",
-   "apr": 10.48,
+   "apr": 10.35,
    "days": 0,
    "kind": "flex",
-   "base": 2.48,
-   "note": "10.48% до 200 USDT, далі 2.48%",
+   "base": 2.35,
+   "note": "10.35% до 200 USDT, далі 2.35%",
    "newbie": false,
    "min": null,
    "cap": 200.0,
@@ -82,11 +82,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.89,
+   "apr": 4.87,
    "days": 0,
    "kind": "flex",
-   "base": 1.89,
-   "note": "4.89% на перші 800 USDT, далі 1.89%",
+   "base": 1.87,
+   "note": "4.87% на перші 800 USDT, далі 1.87%",
    "newbie": false,
    "min": 0.01,
    "cap": 800.0,
@@ -381,11 +381,11 @@
   {
    "exchange": "Binance",
    "coin": "BTC",
-   "apr": 0.27,
+   "apr": 0.28,
    "days": 0,
    "kind": "flex",
-   "base": 0.02,
-   "note": "0.27% на перші 0.01 BTC, далі 0.02%",
+   "base": 0.03,
+   "note": "0.28% на перші 0.01 BTC, далі 0.03%",
    "newbie": false,
    "min": 0.0015,
    "cap": 0.01,
@@ -446,7 +446,7 @@
   {
    "exchange": "KuCoin",
    "coin": "ETH",
-   "apr": 2.13,
+   "apr": 2.12,
    "days": 0,
    "kind": "staking",
    "base": null,
@@ -628,7 +628,7 @@
   {
    "exchange": "OKX",
    "coin": "SOL",
-   "apr": 5.4,
+   "apr": 4.0,
    "days": 0,
    "kind": "flex",
    "base": null,
@@ -693,7 +693,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 2.3,
+   "apr": 2.29,
    "days": 0,
    "kind": "flex",
    "base": null,
