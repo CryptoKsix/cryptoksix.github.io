@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03T12:49:15Z",
- "count": 150,
+ "generated": "2026-12-03T12:58:24Z",
+ "count": 155,
  "events": [
   {
    "id": "kucoin-351781:end",
@@ -14,6 +14,19 @@
    "prize": "1.8 млн KOR",
    "prize_usd_fmt": "$160",
    "url": "https://www.kucoin.com/announcement/en-kor-protocol-kor-listing-campaign-1800000-kor-giveaway?lang=en_US"
+  },
+  {
+   "id": "bitget-campaign-fc653d42e69044158dff66f0438ba1b7:start",
+   "promo": "bitget-campaign-fc653d42e69044158dff66f0438ba1b7",
+   "exchange": "Bitget",
+   "kind": "start",
+   "at": "2026-11-23T06:56:30Z",
+   "approx": false,
+   "title": "GetAgent: подвійні винагороди за AI-функції, до 200 U",
+   "type": "quiz",
+   "prize": "до 200 USDT у купонах",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/uk/campaigns/fc653d42e69044158dff66f0438ba1b7"
   },
   {
    "id": "binance-780b2bb98e514095aff94db557083994:start",
@@ -77,7 +90,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$79 950",
+   "prize_usd_fmt": "$78 540",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -103,7 +116,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$201 тис.",
+   "prize_usd_fmt": "$202 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -155,7 +168,7 @@
    "title": "Matrix (MTX) Listing Campaign — 70,000 MTX Giveaway",
    "type": "airdrop",
    "prize": "70 000 MTX",
-   "prize_usd_fmt": "$32 400",
+   "prize_usd_fmt": "$32 850",
    "url": "https://www.kucoin.com/announcement/en-matrix-mtx-listing-campaign-70000-mtx-giveaway?lang=en_US"
   },
   {
@@ -168,7 +181,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$54 810",
+   "prize_usd_fmt": "$55 990",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -207,7 +220,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$34 210",
+   "prize_usd_fmt": "$34 280",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -402,7 +415,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "type": "airdrop",
    "prize": "23 000 RAY",
-   "prize_usd_fmt": "$27 610",
+   "prize_usd_fmt": "$27 890",
    "url": "https://www.bitget.com/support/articles/12560603900884"
   },
   {
@@ -575,6 +588,19 @@
    "url": "https://www.bitget.com/support/articles/12560603902180"
   },
   {
+   "id": "bitget-campaign-activities:start",
+   "promo": "bitget-campaign-activities",
+   "exchange": "Bitget",
+   "kind": "start",
+   "at": "2026-12-02T13:00:00Z",
+   "approx": false,
+   "title": "CFD Super Wednesday (Round 6) | Predict Gold & Share Up to $10,000!",
+   "type": "airdrop",
+   "prize": "10 000 $",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/events/activities"
+  },
+  {
    "id": "bingx-18312678903183:end",
    "promo": "bingx-18312678903183",
    "exchange": "BingX",
@@ -597,7 +623,7 @@
    "title": "infiniFi (INFI) Listing Campaign — 46,000 INFI Giveaway",
    "type": "airdrop",
    "prize": "46 000 INFI",
-   "prize_usd_fmt": "$2 010",
+   "prize_usd_fmt": "$2 030",
    "url": "https://www.kucoin.com/announcement/en-infinifi-infi-listing-campaign-46000-infi-giveaway?lang=en_US"
   },
   {
@@ -610,7 +636,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$43 980",
+   "prize_usd_fmt": "$53 410",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -636,7 +662,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$201 тис.",
+   "prize_usd_fmt": "$202 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1"
   },
   {
@@ -649,7 +675,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$201 тис.",
+   "prize_usd_fmt": "$202 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -779,7 +805,7 @@
    "title": "Bitget PoolX is listing Raydium (RAY) : Lock BGSOL to get 23,000 RAY airdrop",
    "type": "airdrop",
    "prize": "23 000 RAY",
-   "prize_usd_fmt": "$27 610",
+   "prize_usd_fmt": "$27 890",
    "url": "https://www.bitget.com/support/articles/12560603900884"
   },
   {
@@ -1030,6 +1056,19 @@
    "url": "https://www.bitget.com/support/articles/12560603902180"
   },
   {
+   "id": "bitget-campaign-activities:end",
+   "promo": "bitget-campaign-activities",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-09T13:00:00Z",
+   "approx": false,
+   "title": "CFD Super Wednesday (Round 6) | Predict Gold & Share Up to $10,000!",
+   "type": "airdrop",
+   "prize": "10 000 $",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/events/activities"
+  },
+  {
    "id": "bitget-12560603901610:payout",
    "promo": "bitget-12560603901610",
    "exchange": "Bitget",
@@ -1078,7 +1117,7 @@
    "title": "VerityAI (VERITY) Listing Campaign — 92,000 VERITY Giveaway",
    "type": "airdrop",
    "prize": "92 000 VERITY",
-   "prize_usd_fmt": "$79 950",
+   "prize_usd_fmt": "$78 540",
    "url": "https://www.kucoin.com/announcement/en-verityai-verity-listing-campaign-92000-verity-giveaway?lang=en_US"
   },
   {
@@ -1091,7 +1130,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$201 тис.",
+   "prize_usd_fmt": "$202 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1"
   },
   {
@@ -1246,7 +1285,7 @@
    "title": "GAIB (GAIB) Listing Campaign — 2,600,000 GAIB Giveaway",
    "type": "airdrop",
    "prize": "2.6 млн GAIB",
-   "prize_usd_fmt": "$34 210",
+   "prize_usd_fmt": "$34 280",
    "url": "https://www.kucoin.com/announcement/en-gaib-gaib-listing-campaign-2600000-gaib-giveaway?lang=en_US"
   },
   {
@@ -1324,7 +1363,7 @@
    "title": "Kinetiq (KNTQ) Listing Campaign — 328,400 KNTQ Giveaway",
    "type": "airdrop",
    "prize": "328 400 KNTQ",
-   "prize_usd_fmt": "$54 810",
+   "prize_usd_fmt": "$55 990",
    "url": "https://www.kucoin.com/announcement/en-kinetiq-kntq-listing-campaign-328400-kntq-giveaway?lang=en_US"
   },
   {
@@ -1406,6 +1445,19 @@
    "url": "https://www.bitget.com/support/articles/12560603902180"
   },
   {
+   "id": "bybit-article.artb14828fa743f:end",
+   "promo": "bybit-article.artb14828fa743f",
+   "exchange": "Bybit",
+   "kind": "end",
+   "at": "2026-12-16T14:00:00Z",
+   "approx": false,
+   "title": "Legends Trading Challenge",
+   "type": "competition",
+   "prize": "100 000 USDT",
+   "prize_usd_fmt": null,
+   "url": "https://announcements.bybit.com/en/article/legends-trading-challenge--artb14828fa743f/"
+  },
+  {
    "id": "bitget-12560603901899:payout",
    "promo": "bitget-12560603901899",
    "exchange": "Bitget",
@@ -1441,7 +1493,7 @@
    "title": "Spot Trading Tournament Season 12: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$201 тис.",
+   "prize_usd_fmt": "$202 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/28ecba60435f4e35b7460e9ebc48ed48"
   },
   {
@@ -1532,7 +1584,7 @@
    "title": "Permacast (PWT) Listing Campaign — 153,400 PWT Giveaway",
    "type": "airdrop",
    "prize": "153 400 PWT",
-   "prize_usd_fmt": "$43 980",
+   "prize_usd_fmt": "$53 410",
    "url": "https://www.kucoin.com/announcement/en-permacast-pwt-listing-campaign-153400-pwt-giveaway?lang=en_US"
   },
   {
@@ -1558,7 +1610,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 870",
+   "prize_usd_fmt": "$6 880",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
@@ -1597,7 +1649,7 @@
    "title": "Spot Trading Tournament Season 14: Trade to Share Up to 400 BNB Token Vouchers",
    "type": "competition",
    "prize": "400 BNB",
-   "prize_usd_fmt": "$201 тис.",
+   "prize_usd_fmt": "$202 тис.",
    "url": "https://www.binance.com/en/support/announcement/detail/e6d30217cb274e508ef3aa9a85ad5bc1"
   },
   {
@@ -1783,6 +1835,19 @@
    "url": "https://announcements.bybit.com/en/article/bybit-p2p-earn-up-to-500-usdt-every-two-weeks-as-a-verified-advertiser-blt9ebce46368f7a280/"
   },
   {
+   "id": "bitget-campaign-fc653d42e69044158dff66f0438ba1b7:end",
+   "promo": "bitget-campaign-fc653d42e69044158dff66f0438ba1b7",
+   "exchange": "Bitget",
+   "kind": "end",
+   "at": "2026-12-31T15:59:59Z",
+   "approx": false,
+   "title": "GetAgent: подвійні винагороди за AI-функції, до 200 U",
+   "type": "quiz",
+   "prize": "до 200 USDT у купонах",
+   "prize_usd_fmt": null,
+   "url": "https://www.bitget.com/uk/campaigns/fc653d42e69044158dff66f0438ba1b7"
+  },
+  {
    "id": "binance-99195de7c4424c39a2629b245aac6c07:end",
    "promo": "binance-99195de7c4424c39a2629b245aac6c07",
    "exchange": "Binance",
@@ -1922,7 +1987,7 @@
    "title": "Binance Convert: Automate Your bStock Transactions and Share a Reward Pool of Up to 50 SPCXB",
    "type": "other",
    "prize": "50 SPCXB",
-   "prize_usd_fmt": "$6 870",
+   "prize_usd_fmt": "$6 880",
    "url": "https://www.binance.com/en/support/announcement/detail/e39a4adb1f714308949d7362cff4d046"
   },
   {
