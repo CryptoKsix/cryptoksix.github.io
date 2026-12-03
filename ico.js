@@ -65,7 +65,7 @@
   const tile = (k, v, sub, cls, tip) => `<div class="ic-f ${cls || ""}"${tip ? ` title="${esc(tip)}"` : ""}><span>${k}</span><b>${v}</b>${sub ? `<em>${sub}</em>` : ""}</div>`;
   const startTile = it => {
     const s = D(it.start);
-    if (s) return tile("Старт", esc(fd(s)), s > new Date() ? `через ${daysTo(s)} дн` : "", s > new Date() ? "soon" : "");
+    if (s) return tile("Старт", esc(fd(s)), s > new Date() ? `через ${daysTo(s)} дн` : "", s > new Date() ? "ic-soon" : "");
     const q = (it.when_txt || "").match(/Q\d,? \d{4}/);
     return tile("Старт", q ? esc(q[0].replace(",", "")) : "не вказано", q ? "орієнтовно" : "", q ? "" : "na");
   };

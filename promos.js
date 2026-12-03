@@ -235,7 +235,7 @@
     const now = Date.now();
     const st0 = it.start ? new Date(it.start) : null;
     const startHtml = st0 && +st0 > now
-      ? `<div class="pc-fact soon"><b>Старт · через ${esc(left(it.start))}</b><span>${esc(fmt.format(st0))}</span></div>`
+      ? `<div class="pc-fact pc-soon"><b>Старт · через ${esc(left(it.start))}</b><span>${esc(fmt.format(st0))}</span></div>`
       : `<div class="pc-fact"><b>Старт</b><span>${st0 ? esc(fmt.format(st0)) : "вже триває"}</span></div>`;
     const dlHtml = dl
       ? `<div class="pc-fact ${it.status === "ending" ? "hot" : ""}"><b>Дедлайн · ${esc(left(dl))}</b><span>до ${esc(fmt.format(new Date(dl)))}</span></div>`
