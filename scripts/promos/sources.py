@@ -378,7 +378,12 @@ COMMUNITY_CHANNELS = {
 CAMPAIGN_LINK = {
     "Bitget": re.compile(r"https?://(?:www\.)?bitget\.com/(?:[a-z]{2}(?:-[a-z]{2,4})?/)?(?:campaigns|events)/([A-Za-z0-9_-]{6,})", re.I),
 }
-CAMPAIGN_SKIP = re.compile(r"application-for-listing|laliga|motogp|bitget-rtoken|bitget-stock-plus|project-archimedes", re.I)  # постійні сторінки, не акції
+# постійні сторінки й загальні хаби (одна адреса на різні акції), не окремі кампанії
+CAMPAIGN_SKIP = re.compile(r"^(activities|rewards|referral|promotion|events?)$|application-for-listing|laliga|motogp|bitget-rtoken|bitget-stock-plus|project-archimedes", re.I)
+# пост із посиланням на кампанію має бути саме про винагороду, а не про ціну монети тощо
+CAMPAIGN_PROMO_RX = re.compile(r"reward|prize|bonus|airdrop|coupon|voucher|giveaway|\bwin\b|share (up to )?[\d$]|\d[\d,.]* ?(USDT|USDC|U)\b|"
+                               r"винагород|приз|бонус|купон|ваучер|аірдроп|розіграш|виграй", re.I)
+CAMPAIGN_NOISE_RX = re.compile(r"hot asset|reference price|24h change|market (update|recap)", re.I)
 
 
 def campaign_link(exchange: str, links):
@@ -403,6 +408,8 @@ def community(exchange: str, domain: str):
             ua = ch.lower() in UA_CHANNELS
             hit = COMMUNITY_RX.search(full) or (ua and UA_PROMO_RX.search(full))
             camp = campaign_link(exchange, p.get("links") or [])
+            if camp and not (CAMPAIGN_PROMO_RX.search(full) and not CAMPAIGN_NOISE_RX.search(full)):
+                camp = None
             if (hit or camp) and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(p["title"]):
                 if camp:  # одна кампанія = одна картка, хоч би скільки постів і каналів про неї писали
                     p["url"], p["id"] = camp[0], f"{exchange.lower()}-campaign-{camp[1].lower()}"
@@ -435,6 +442,8 @@ def x_community(exchange: str, domain: str):
             lines = [l.strip(" •-–—📣📢🎉🔥✅👉⚡️🚀💰🏆🎁") for l in full.split("\n") if l.strip()]
             title = clean(lines[0] if lines else full, 140)
             camp = campaign_link(exchange, p.get("links") or [])
+            if camp and not (CAMPAIGN_PROMO_RX.search(full) and not CAMPAIGN_NOISE_RX.search(full)):
+                camp = None
             if not ((COMMUNITY_RX.search(full) or camp) and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(title)):
                 continue
             link = next((l for l in p["links"] if domain in l), None) or f"https://x.com/{h}/status/{p['id']}"
