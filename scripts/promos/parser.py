@@ -32,6 +32,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "promos.json")
 CACHE = os.path.join(ROOT, "data", "promos-cache.json")
 CAL = os.path.join(ROOT, "data", "calendar.json")
+MANUAL = os.path.join(ROOT, "data", "promos-manual.json")
+# поля ручного запису, які замінюють автоматично визначені
+MANUAL_OVERRIDES = ("prize", "prize_usd", "summary", "excerpt", "type_uk", "free")
 CAL_PAST_DAYS = 14
 CAL_FUTURE_DAYS = 90
 
@@ -59,6 +62,23 @@ def load(path, default):
 
 
 EVENT_KINDS = ("start", "end", "payout", "winners")
+
+
+def load_manual(now):
+    """Ручні записи: {id, exchange, title, url, published, start, end, type, text, override{...}}."""
+    out = []
+    for m in load(MANUAL, {"items": []}).get("items", []):
+        try:
+            out.append(dict(
+                id=m["id"], exchange=m["exchange"], title=m["title"], url=m["url"],
+                published=parse_iso(m.get("published")) or now,
+                start=parse_iso(m.get("start")), end=parse_iso(m.get("end")),
+                text=m.get("text", ""), desc=m.get("desc"), image=m.get("image"),
+                force_type=m.get("type"), curated=True, no_detail=True, via="official",
+                override=m.get("override") or {}))
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] ручна акція {m.get('id')}: {e}")
+    return out
 
 
 def build_events(items, now, prev_events, failed):
@@ -128,6 +148,12 @@ def main():
                             "last_ok": old.get("checked") if old.get("ok") else old.get("last_ok"),
                             "link": SOURCE_LINKS[name]}
             print(f"[fail] {name}: {e}")
+
+    # ---- ручні акції (data/promos-manual.json): кампанії бірж, яких немає в оголошеннях
+    manual = load_manual(now)
+    if manual:
+        print(f"[ok]   ручні акції: {len(manual)}")
+    raw = manual + raw  # ручні йдуть першими, щоб перемогти автоматичний дубль з тим самим id
 
     import xsource
     xsource.save()
@@ -250,6 +276,9 @@ def main():
             "image": r.get("image"),
             "first_seen": cache[r["id"]]["seen"] if r["id"] in cache else iso(now),
         })
+        for k in MANUAL_OVERRIDES:
+            if k in (r.get("override") or {}):
+                out[-1][k] = r["override"][k]
     out += carried
     events = build_events(out, now, prev_events=load(CAL, {}).get("events", []),
                           failed={n for n, s in status.items() if not s.get("ok")})

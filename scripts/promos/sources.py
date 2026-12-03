@@ -351,7 +351,7 @@ def telegram(channel: str, exchange: str, prefer_domains=()):
             id=f"{exchange.lower()}-tg-{post.group(1).split('/')[-1]}", exchange=exchange,
             title=title, url=link, published=datetime.fromisoformat(dt.group(1)).astimezone(UTC),
             text="\n".join(lines[1:]), curated=False, via="telegram",
-            image=img.group(1) if img else None))
+            image=img.group(1) if img else None, links=links))
     return out
 
 
@@ -373,6 +373,23 @@ COMMUNITY_CHANNELS = {
 }
 
 
+# Окремі сторінки кампаній (без оголошення в довідці): посилання на них у постах офіційних каналів
+# беремо як акцію навіть без слів «розіграш/конкурс». Напр. bitget.com/uk/campaigns/<id>.
+CAMPAIGN_LINK = {
+    "Bitget": re.compile(r"https?://(?:www\.)?bitget\.com/(?:[a-z]{2}(?:-[a-z]{2,4})?/)?(?:campaigns|events)/([A-Za-z0-9_-]{6,})", re.I),
+}
+CAMPAIGN_SKIP = re.compile(r"application-for-listing|laliga|motogp|bitget-rtoken|bitget-stock-plus|project-archimedes", re.I)  # постійні сторінки, не акції
+
+
+def campaign_link(exchange: str, links):
+    rx = CAMPAIGN_LINK.get(exchange)
+    for l in links if rx else ():
+        m = rx.search(l)
+        if m and not CAMPAIGN_SKIP.search(m.group(1)):
+            return m.group(0), m.group(1)
+    return None
+
+
 def community(exchange: str, domain: str):
     out = []
     for ch in COMMUNITY_CHANNELS.get(exchange, []):
@@ -385,8 +402,13 @@ def community(exchange: str, domain: str):
             full = p["title"] + "\n" + p["text"]
             ua = ch.lower() in UA_CHANNELS
             hit = COMMUNITY_RX.search(full) or (ua and UA_PROMO_RX.search(full))
-            if hit and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(p["title"]):
-                p["id"] = p["id"].replace("-tg-", f"-tgc-{ch.lower()}-")
+            camp = campaign_link(exchange, p.get("links") or [])
+            if (hit or camp) and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(p["title"]):
+                if camp:  # одна кампанія = одна картка, хоч би скільки постів і каналів про неї писали
+                    p["url"], p["id"] = camp[0], f"{exchange.lower()}-campaign-{camp[1].lower()}"
+                    p["campaign"] = True
+                else:
+                    p["id"] = p["id"].replace("-tg-", f"-tgc-{ch.lower()}-")
                 p["curated"] = True
                 p["community"] = True
                 p["ua_channel"] = ua
@@ -412,10 +434,14 @@ def x_community(exchange: str, domain: str):
             full = p["text"]
             lines = [l.strip(" •-–—📣📢🎉🔥✅👉⚡️🚀💰🏆🎁") for l in full.split("\n") if l.strip()]
             title = clean(lines[0] if lines else full, 140)
-            if not (COMMUNITY_RX.search(full) and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(title)):
+            camp = campaign_link(exchange, p.get("links") or [])
+            if not ((COMMUNITY_RX.search(full) or camp) and not COMMUNITY_EXCL.search(full) and not WINNERS_TITLE.search(title)):
                 continue
             link = next((l for l in p["links"] if domain in l), None) or f"https://x.com/{h}/status/{p['id']}"
-            out.append(dict(id=f"{exchange.lower()}-x-{p['id']}", exchange=exchange, title=title, url=link,
+            xid = f"{exchange.lower()}-x-{p['id']}"
+            if camp:
+                link, xid = camp[0], f"{exchange.lower()}-campaign-{camp[1].lower()}"
+            out.append(dict(id=xid, exchange=exchange, title=title, url=link,
                             published=p["published"], text="\n".join(lines[1:]), curated=True, community=True,
                             via="x", image=p.get("image")))
     return out

@@ -57,6 +57,8 @@ scripts/staking/             стейкінг
 - `sources.py`: біржі Binance (CMS API + Earn), OKX (API оголошень), Bybit (`__NEXT_DATA__` сторінки оголошень), Bitget (розділи довідки), KuCoin (API), BingX (API), Gate (WebSocket оголошень, історія накопичується між запусками, бо сайт блокує сервери GitHub), WhiteBIT (Telegram).
 - Гівевеї спільнот: офіційні Telegram-канали (веб-перегляд `t.me/s/...`), зокрема **українські** (`okx_ukraine`, `bitget_ukraine`, `binance_ua_official`, `whitebit_ua_news`, `bybitukrainiannews`). Пости з них вважаються доступними для України.
 - `xsource.py`: пости з X (Twitter) без платного API: синдикація X / FxTwitter / дзеркала Nitter. Пробує в порядку, що востаннє спрацював; **двічі на день (раз на 12 год) глибока самоперевірка** способів → `data/x-status.json` (видно на сайті). За запуск оновлює лише кілька акаунтів через ліміти X.
+- Bitget: крім розділів довідки, беремо **окремі сторінки кампаній** (`bitget.com/.../campaigns/<id>`, `/events/<id>`), якщо посилання на них є в постах офіційних каналів Telegram/X (`CAMPAIGN_LINK` у `sources.py`). Такі акції часто не мають оголошення в довідці.
+- `data/promos-manual.json`: **ручні акції**, яких немає в жодному джерелі (напр. кампанія GetAgent на Bitget). Парсер додає їх як звичайні картки; `override` замінює приз, опис тощо. Той самий id (`bitget-campaign-<id>`) перемагає автоматичний дубль.
 - `geo.py`: чи доступна акція для України. `textutil.py`: дати, призи, тип акції, мін. вкладення. `render_activity.py`: дати сторінок Binance /activity через headless-браузер → `data/activity-dates.json`.
 - Ціни для перерахунку призів: публічні тикери Binance, KuCoin, Bitget, OKX, Gate, BingX.
 
