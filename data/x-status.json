@@ -66,39 +66,35 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-03T19:59:32Z",
+   "tried": "2026-12-03T20:59:28Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 16,
-   "at": "2026-12-03T18:02:31Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-03T20:59:29Z",
+   "errors": []
   },
   "gate": {
-   "tried": "2026-12-03T20:00:25Z",
+   "tried": "2026-12-03T21:00:19Z",
    "ok": true,
    "errors": [],
    "method": "fxtwitter",
    "posts": 13,
-   "at": "2026-12-03T20:00:26Z"
+   "at": "2026-12-03T21:00:20Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-03T20:00:32Z",
+   "tried": "2026-12-03T21:00:26Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
-   "at": "2026-12-03T20:00:33Z",
+   "at": "2026-12-03T21:00:27Z",
    "errors": []
   },
   "WhiteBit": {
-   "tried": "2026-12-03T19:03:37Z",
+   "tried": "2026-12-03T21:00:33Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-12-03T19:03:38Z",
+   "at": "2026-12-03T21:00:34Z",
    "errors": []
   }
  },
@@ -165,6 +161,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 7,
+ "ok": 6,
  "total": 8
 }
