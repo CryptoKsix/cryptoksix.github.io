@@ -1,7 +1,7 @@
 {
  "order": [
-  "syndication",
   "fxtwitter",
+  "syndication",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -18,39 +18,35 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-03T09:19:07Z",
+   "tried": "2026-12-03T10:19:07Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
    "at": "2026-12-03T08:19:00Z",
    "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
     "syndication: HTTP Error 429: Too Many Requests",
+    "fxtwitter: HTTP Error 404: Not Found",
     "nitter:nitter.tiekoetter.com: порожня стрічка"
    ]
   },
   "okx": {
-   "tried": "2026-12-03T09:19:15Z",
+   "tried": "2026-12-03T10:19:19Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-12-03T09:19:16Z",
+   "at": "2026-12-03T10:19:19Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-03T09:19:23Z",
+   "tried": "2026-12-03T10:19:26Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
-   "method": "syndication",
-   "posts": 19,
-   "at": "2026-12-03T08:19:16Z"
+   "errors": [],
+   "method": "fxtwitter",
+   "posts": 10,
+   "at": "2026-12-03T10:19:27Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-03T09:19:31Z",
+   "tried": "2026-12-03T10:19:34Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
