@@ -58,44 +58,36 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-04T08:00:07Z",
+   "tried": "2026-12-04T08:59:58Z",
    "ok": true,
    "method": "fxtwitter",
-   "posts": 16,
-   "at": "2026-12-04T06:59:59Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "posts": 15,
+   "at": "2026-12-04T08:59:59Z",
+   "errors": []
   },
   "gate": {
-   "tried": "2026-12-04T08:01:00Z",
+   "tried": "2026-12-04T09:00:49Z",
    "ok": true,
    "errors": [],
    "method": "fxtwitter",
-   "posts": 12,
-   "at": "2026-12-04T08:01:02Z"
+   "posts": 13,
+   "at": "2026-12-04T09:00:51Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-04T08:01:09Z",
+   "tried": "2026-12-04T09:00:56Z",
    "ok": true,
    "method": "fxtwitter",
-   "posts": 18,
-   "at": "2026-12-04T08:01:10Z",
+   "posts": 20,
+   "at": "2026-12-04T09:00:57Z",
    "errors": []
   },
   "WhiteBit": {
-   "tried": "2026-12-04T07:01:03Z",
+   "tried": "2026-12-04T09:01:02Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-12-04T06:00:58Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "syndication: HTTP Error 429: Too Many Requests",
-    "nitter:nitter.tiekoetter.com: порожня стрічка"
-   ]
+   "at": "2026-12-04T09:01:03Z",
+   "errors": []
   }
  },
  "deep_checked": "2026-12-04T07:30:06Z",
