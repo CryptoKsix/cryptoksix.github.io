@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -18,52 +18,36 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-04T18:29:44Z",
+   "tried": "2026-12-04T19:27:28Z",
    "ok": true,
    "method": "fxtwitter",
-   "posts": 16,
-   "at": "2026-12-04T17:29:45Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "syndication: HTTP Error 429: Too Many Requests",
-    "nitter:nitter.tiekoetter.com: порожня стрічка"
-   ]
+   "posts": 17,
+   "at": "2026-12-04T19:27:28Z",
+   "errors": []
   },
   "okx": {
-   "tried": "2026-12-04T18:29:53Z",
+   "tried": "2026-12-04T19:27:36Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 13,
-   "at": "2026-12-04T17:29:53Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-04T19:27:37Z",
+   "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-04T18:30:02Z",
+   "tried": "2026-12-04T19:27:44Z",
    "ok": true,
-   "errors": [
-    "fxtwitter: HTTP Error 500: Internal Server Error",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ],
-   "method": "fxtwitter",
-   "posts": 9,
-   "at": "2026-12-04T17:30:01Z"
+   "errors": [],
+   "method": "syndication",
+   "posts": 16,
+   "at": "2026-12-04T19:27:45Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-04T18:30:12Z",
-   "ok": false,
+   "tried": "2026-12-04T19:27:52Z",
+   "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-04T17:30:09Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-04T19:27:52Z",
+   "errors": []
   },
   "kucoincom": {
    "tried": "2026-12-04T18:57:34Z",
@@ -173,6 +157,6 @@
    "error": "<urlopen error [Errno -2] Name or service not known>"
   }
  },
- "ok": 7,
+ "ok": 8,
  "total": 8
 }
