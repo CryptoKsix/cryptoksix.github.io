@@ -54,7 +54,7 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-04T09:59:22Z",
+   "tried": "2026-12-04T10:59:34Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 15,
@@ -66,32 +66,28 @@
    ]
   },
   "gate": {
-   "tried": "2026-12-04T10:00:15Z",
+   "tried": "2026-12-04T11:00:28Z",
    "ok": true,
    "errors": [],
    "method": "fxtwitter",
    "posts": 12,
-   "at": "2026-12-04T10:00:16Z"
+   "at": "2026-12-04T11:00:29Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-04T10:00:22Z",
+   "tried": "2026-12-04T11:00:35Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 20,
-   "at": "2026-12-04T10:00:23Z",
+   "at": "2026-12-04T11:00:36Z",
    "errors": []
   },
   "WhiteBit": {
-   "tried": "2026-12-04T10:00:28Z",
+   "tried": "2026-12-04T11:00:41Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 14,
-   "at": "2026-12-04T09:01:03Z",
-   "errors": [
-    "fxtwitter: HTTP Error 404: Not Found",
-    "nitter:nitter.tiekoetter.com: порожня стрічка",
-    "nitter:xcancel.com: HTTP Error 451: "
-   ]
+   "at": "2026-12-04T11:00:42Z",
+   "errors": []
   }
  },
  "deep_checked": "2026-12-04T07:30:06Z",

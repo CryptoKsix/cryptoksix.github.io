@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T10:30+00:00",
+ "generated": "2026-12-04T11:00+00:00",
  "count": 7,
  "sources": {
   "ICO Drops": {
@@ -376,8 +376,8 @@
    "tokens": null,
    "tokens_pct": null,
    "valuation": null,
-   "fdv": "$1.12 B",
-   "mcap": "$180 M",
+   "fdv": "$1.13 B",
+   "mcap": "$185.12 M",
    "roi": null,
    "chain": "Binance",
    "vesting": null,
@@ -411,11 +411,11 @@
    "premarket": [
     {
      "venue": "Gate Pre-Market",
-     "price": 1.1675
+     "price": 1.1569
     },
     {
      "venue": "KuCoin Pre-Market",
-     "price": 1.1369
+     "price": 1.1994
     }
    ],
    "spot": null,
