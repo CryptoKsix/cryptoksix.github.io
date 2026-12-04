@@ -18,31 +18,31 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-04T10:29:25Z",
+   "tried": "2026-12-04T11:29:18Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 17,
-   "at": "2026-12-04T10:29:26Z",
+   "at": "2026-12-04T11:29:19Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-04T10:29:32Z",
+   "tried": "2026-12-04T11:29:26Z",
    "ok": true,
    "method": "fxtwitter",
    "posts": 13,
-   "at": "2026-12-04T10:29:32Z",
+   "at": "2026-12-04T11:29:27Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-04T10:29:39Z",
+   "tried": "2026-12-04T11:29:34Z",
    "ok": true,
    "errors": [],
    "method": "fxtwitter",
    "posts": 9,
-   "at": "2026-12-04T10:29:40Z"
+   "at": "2026-12-04T11:29:35Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-04T10:29:46Z",
+   "tried": "2026-12-04T11:29:42Z",
    "ok": false,
    "method": "syndication",
    "posts": 0,
