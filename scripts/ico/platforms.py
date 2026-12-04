@@ -304,7 +304,7 @@ def manual():
     for r in rows:
         it = {**base, **r, "manual": True}
         it["status"] = status_of(datetime.fromisoformat(it["start"]) if it.get("start") else None,
-                                 datetime.fromisoformat(it["end"]) if it.get("end") else None, NOW) or "ended"
+                                 datetime.fromisoformat(it["end"]) if it.get("end") else None, NOW) or r.get("status") or "ended"
         it.setdefault("sale_url", it.get("url"))
         out.append(it)
     return out

@@ -307,7 +307,8 @@ def quality(it):
     strong = major or bool(vcs) or funding >= 10e6
     if not strong:
         return False, "невідома платформа і немає сильних інвесторів"
-    if it["status"] in ("active", "upcoming") and not (it.get("start") and it.get("end")):
+    # великі майданчики (Legion, Binance Wallet, Sonar тощо) показуємо одразу після анонсу, навіть без дат: «Дату ще не оголосили»
+    if it["status"] in ("active", "upcoming") and not (it.get("start") and it.get("end")) and not major:
         return False, "немає точних дат старту і дедлайну"
     why = ("великий майданчик" if major else "") or (f"інвестори: {', '.join(vcs[:3])}" if vcs else f"залучено {it.get('funding')}")
     return True, why

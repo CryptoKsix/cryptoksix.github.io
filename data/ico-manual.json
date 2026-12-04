@@ -2,6 +2,33 @@
  "_note": "Перевірені вручну продажі. Парсер (scripts/ico/parser.py) додає їх до автоматичних і рахує профіт за живою ціною. price_usd: фактична ціна за 1 акцію/токен з комісією платформи. ath: підтверджена джерелом пікова ціна після продажу (парсер бере більшу з неї і свічок бірж). keep_days: скільки днів показувати після завершення (за замовчуванням 45). sources: звідки взято цифри.",
  "items": [
   {
+   "id": "manual-townsquare-legion",
+   "name": "TownSquare",
+   "ticker": "TOWN",
+   "category": "RWA",
+   "sale": "Legion Sale",
+   "kind": "ICO",
+   "platform": "Legion",
+   "via": "Legion",
+   "status": "upcoming",
+   "fdv": "≈$90M (ще не підтверджено)",
+   "vesting": "50% на TGE, решта через 6 місяців (за попередніми даними)",
+   "funding": "$16.25M",
+   "investors": [
+    "WLFI",
+    "OKX Ventures",
+    "Animoca Ventures",
+    "Auros Ventures",
+    "Amber Group"
+   ],
+   "desc": "Legion анонсував продаж токенів TownSquare: протокол токенізації реальних активів (приватне кредитування). Дати й ціну ще не оголосили, слідкуй за Legion.",
+   "url": "https://x.com/legiondotcc/status/2128508991537836127",
+   "sources": [
+    "https://x.com/legiondotcc/status/2128508991537836127",
+    "https://www.chaincatcher.com/en/article/2310042"
+   ]
+  },
+  {
    "id": "manual-anthropic-bitget",
    "name": "Anthropic",
    "ticker": "rANT",
