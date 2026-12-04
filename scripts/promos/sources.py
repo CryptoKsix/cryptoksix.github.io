@@ -331,6 +331,24 @@ def fetch_whitebit():
 
 # ---------------------------------------------------------------- Telegram (публічний веб-перегляд каналу)
 
+# Чи це сторінка конкретної акції (а не реєстрація, головна, ринок, профіль, коротке посилання на застосунок)
+PROMO_PATH_RX = re.compile(r"/(campaigns?|events?|activity|activities|promotions?|promo|competitions?|giveaway|quiz|"
+                           r"support/articles|help|announcements?|article|landing|lp|rewards?-hub|task|carnival|airdrop|launchpool|candybomb|mk-campaign|flash-earn)(/|\?|$|-)", re.I)
+NOT_PROMO_RX = re.compile(r"/(account/)?(register|signup|sign-up|login)|/aboutus|/download|/market|/trade/|/futures/|/spot/|/ul/|/join/|\?ch=", re.I)
+
+
+def promo_page(url: str) -> bool:
+    from urllib.parse import urlparse
+    u = urlparse(url)
+    path = u.path.rstrip("/")
+    if not path or NOT_PROMO_RX.search(url):
+        return False
+    # i.bybit.com: короткі посилання Bybit на сторінки кампаній; blog.*: стаття з умовами конкретної акції
+    if u.netloc == "i.bybit.com" or (u.netloc.startswith("blog.") and path.count("/") >= 2):
+        return True
+    return bool(PROMO_PATH_RX.search(path + "/"))
+
+
 def telegram(channel: str, exchange: str, prefer_domains=()):
     s = http(f"https://t.me/s/{channel}")
     out = []
@@ -343,7 +361,8 @@ def telegram(channel: str, exchange: str, prefer_domains=()):
         raw = txt.group(1)
         text = html_to_text(raw)
         links = [l for l in re.findall(r'href="(https?://[^"]+)"', raw) if "t.me/" not in l]
-        link = next((l for l in links if any(d in l for d in prefer_domains)), None) or f"https://t.me/{post.group(1)}"
+        # «До акції»: лише пряма сторінка акції; реєстрація, головна, ринок тощо не підходять, тоді ведемо на сам пост
+        link = next((l for l in links if any(d in l for d in prefer_domains) and promo_page(l)), None) or f"https://t.me/{post.group(1)}"
         lines = [l.strip(" •-–—📣📢🎉🔥✅👉⚡️🚀💰🏆🎁") for l in text.split("\n") if l.strip()]
         title = clean(lines[0] if lines else text, 140)
         img = re.search(r"background-image:url\('([^']+)'\)", block.split("tgme_widget_message_text")[0])
