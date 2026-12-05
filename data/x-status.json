@@ -50,35 +50,35 @@
    "errors": []
   },
   "kucoincom": {
-   "tried": "2026-12-05T14:33:28Z",
+   "tried": "2026-12-05T15:33:42Z",
    "ok": true,
    "method": "syndication",
    "posts": 21,
-   "at": "2026-12-05T14:33:30Z",
+   "at": "2026-12-05T15:33:42Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-12-05T14:34:20Z",
+   "tried": "2026-12-05T15:34:32Z",
    "ok": true,
    "errors": [],
    "method": "syndication",
    "posts": 15,
-   "at": "2026-12-05T14:34:20Z"
+   "at": "2026-12-05T15:34:32Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-05T14:34:26Z",
+   "tried": "2026-12-05T15:34:38Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
-   "at": "2026-12-05T14:34:27Z",
+   "at": "2026-12-05T15:34:38Z",
    "errors": []
   },
   "WhiteBit": {
-   "tried": "2026-12-05T14:34:32Z",
+   "tried": "2026-12-05T15:34:44Z",
    "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-05T14:34:34Z",
+   "at": "2026-12-05T15:34:46Z",
    "errors": []
   }
  },
