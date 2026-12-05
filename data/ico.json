@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T23:29+00:00",
+ "generated": "2026-12-04T23:59+00:00",
  "count": 11,
  "sources": {
   "ICO Drops": {
@@ -647,11 +647,11 @@
    "premarket": [
     {
      "venue": "Gate Pre-Market",
-     "price": 1.0998
+     "price": 1.092
     },
     {
      "venue": "KuCoin Pre-Market",
-     "price": 1.0964
+     "price": 1.112
     }
    ],
    "spot": null,
