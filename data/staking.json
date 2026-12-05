@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:04:42Z",
+ "generated": "2026-12-05T16:34:49Z",
  "coins": [
   "USDT",
   "USDC",
@@ -69,11 +69,11 @@
   {
    "exchange": "Binance",
    "coin": "USDT",
-   "apr": 4.59,
+   "apr": 4.58,
    "days": 0,
    "kind": "flex",
-   "base": 1.59,
-   "note": "4.59% на перші 800 USDT, далі 1.59%",
+   "base": 1.58,
+   "note": "4.58% на перші 800 USDT, далі 1.58%",
    "newbie": false,
    "min": 0.01,
    "cap": 800.0,
@@ -433,7 +433,7 @@
   {
    "exchange": "OKX",
    "coin": "ETH",
-   "apr": 2.6,
+   "apr": 2.4,
    "days": 0,
    "kind": "flex",
    "base": null,
@@ -693,7 +693,7 @@
   {
    "exchange": "Binance",
    "coin": "SOL",
-   "apr": 1.86,
+   "apr": 1.85,
    "days": 0,
    "kind": "flex",
    "base": null,
