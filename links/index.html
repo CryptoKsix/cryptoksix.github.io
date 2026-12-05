@@ -70,6 +70,8 @@ ul{list-style:none;padding:0;margin:26px 0 0;width:100%;display:flex;flex-direct
 .share{margin-top:26px;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}
 .share:hover{background:var(--card)}
 .share:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.seen{margin-top:18px;display:flex;align-items:center;gap:7px;padding:7px 14px 7px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.45);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.seen svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 footer a{color:var(--blue)}
 footer{margin-top:18px;font-size:13px;color:var(--soft);text-align:center}
 @media(prefers-reduced-motion:reduce){.burst{animation:none}.lnk{transition:none}}
@@ -86,6 +88,7 @@ footer{margin-top:18px;font-size:13px;color:var(--soft);text-align:center}
   <p class="bio" id="bio">Промки бірж, бонуси за реєстрацію, ICO та стейкінг. Обирай, де тобі зручніше стежити.</p>
   <ul id="links"></ul>
   <button class="share" id="share" type="button">Скопіювати посилання на сторінку</button>
+  <div class="seen" id="seen" title="Скільки разів відкривали цю сторінку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg><b id="seen-n">…</b></div>
   <footer id="foot"></footer>
 </main>
 <script>
@@ -164,6 +167,18 @@ document.getElementById("links").addEventListener("click", async e => {
   b.classList.toggle("ok", ok);
   setTimeout(() => { b.textContent = "Скопіювати посилання"; b.classList.remove("ok"); }, 2500);
 });
+/* лічильник переглядів: Abacus (безкоштовно, без акаунта), ключ links, один раз за сесію браузера */
+{
+  const API = "https://abacus.jasoncameron.dev/", NS = "cryptoksix-github-io", KEY = "links";
+  const out = document.getElementById("seen-n"), box = document.getElementById("seen");
+  const short = n => { n = Number(n) || 0; const f = (v, s) => String(v < 10 ? Math.floor(v * 10) / 10 : Math.floor(v)).replace(".", ",") + s; return n < 1000 ? String(n) : n < 1e6 ? f(n / 1e3, "К") : f(n / 1e6, "М"); };
+  let fresh = true;
+  try { fresh = !sessionStorage.getItem("ck_links"); if (fresh) sessionStorage.setItem("ck_links", "1"); } catch {}
+  const get = path => fetch(API + path + "/" + NS + "/" + KEY, { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  (fresh ? get("hit") : get("get").catch(() => get("hit")))
+    .then(d => { if (d && d.value != null) { out.textContent = short(d.value); box.title += ": " + Number(d.value).toLocaleString("uk-UA"); } else out.textContent = "—"; })
+    .catch(() => { out.textContent = "—"; });
+}
 const btn = document.getElementById("share");
 btn.addEventListener("click", async () => {
   const old = "Скопіювати посилання на сторінку";
