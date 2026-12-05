@@ -1,7 +1,7 @@
 {
  "order": [
-  "fxtwitter",
   "syndication",
+  "fxtwitter",
   "nitter:nitter.tiekoetter.com",
   "nitter:xcancel.com",
   "nitter:nitter.net",
@@ -58,35 +58,35 @@
    ]
   },
   "kucoincom": {
-   "tried": "2026-12-05T13:33:23Z",
+   "tried": "2026-12-05T14:33:28Z",
    "ok": true,
-   "method": "fxtwitter",
-   "posts": 17,
-   "at": "2026-12-05T13:33:24Z",
+   "method": "syndication",
+   "posts": 21,
+   "at": "2026-12-05T14:33:30Z",
    "errors": []
   },
   "gate": {
-   "tried": "2026-12-05T13:34:14Z",
+   "tried": "2026-12-05T14:34:20Z",
    "ok": true,
    "errors": [],
-   "method": "fxtwitter",
-   "posts": 14,
-   "at": "2026-12-05T13:34:16Z"
+   "method": "syndication",
+   "posts": 15,
+   "at": "2026-12-05T14:34:20Z"
   },
   "BingXOfficial": {
-   "tried": "2026-12-05T13:34:22Z",
+   "tried": "2026-12-05T14:34:26Z",
    "ok": true,
    "method": "syndication",
    "posts": 20,
-   "at": "2026-12-05T13:34:23Z",
+   "at": "2026-12-05T14:34:27Z",
    "errors": []
   },
   "WhiteBit": {
-   "tried": "2026-12-05T13:34:29Z",
+   "tried": "2026-12-05T14:34:32Z",
    "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-05T13:34:29Z",
+   "at": "2026-12-05T14:34:34Z",
    "errors": []
   }
  },
