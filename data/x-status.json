@@ -18,35 +18,35 @@
  ],
  "accounts": {
   "binance": {
-   "tried": "2026-12-05T15:03:29Z",
+   "tried": "2026-12-05T16:03:23Z",
    "ok": true,
    "method": "syndication",
    "posts": 18,
-   "at": "2026-12-05T15:03:29Z",
+   "at": "2026-12-05T16:03:23Z",
    "errors": []
   },
   "okx": {
-   "tried": "2026-12-05T15:03:37Z",
+   "tried": "2026-12-05T16:03:31Z",
    "ok": true,
    "method": "syndication",
    "posts": 17,
-   "at": "2026-12-05T15:03:37Z",
+   "at": "2026-12-05T16:03:31Z",
    "errors": []
   },
   "Bybit_Official": {
-   "tried": "2026-12-05T15:03:45Z",
+   "tried": "2026-12-05T16:03:38Z",
    "ok": true,
    "errors": [],
    "method": "syndication",
    "posts": 18,
-   "at": "2026-12-05T15:03:46Z"
+   "at": "2026-12-05T16:03:39Z"
   },
   "bitgetglobal": {
-   "tried": "2026-12-05T15:03:53Z",
+   "tried": "2026-12-05T16:03:46Z",
    "ok": true,
    "method": "syndication",
    "posts": 0,
-   "at": "2026-12-05T15:03:53Z",
+   "at": "2026-12-05T16:03:46Z",
    "errors": []
   },
   "kucoincom": {
